@@ -851,3 +851,16 @@ img, iframe, video { max-width:100%; }
   text-align: center;
   box-sizing: border-box;
 }
+
+
+/* Poprawiony układ rankingów MVP i nagrody publiczności w panelu admina */
+#tournamentAdmin .stats-admin-list .map-admin-row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;min-width:0}
+#tournamentAdmin .stats-admin-list .map-admin-row b{min-width:0;overflow-wrap:anywhere}
+#tournamentAdmin .stats-admin-list .map-admin-row span{white-space:nowrap;justify-self:end}
+@media(max-width:600px){
+ #tournamentAdmin .stats-admin-list .map-admin-row{grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}
+ #tournamentAdmin .stats-admin-list .map-admin-row span{grid-column:2;grid-row:1}
+ #tournamentAdmin .stats-admin-list .map-admin-row button{grid-row:2}
+ #tournamentAdmin .stats-admin-list .map-admin-row button:nth-of-type(1){grid-column:1}
+ #tournamentAdmin .stats-admin-list .map-admin-row button:nth-of-type(2){grid-column:2}
+}
