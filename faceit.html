@@ -32,7 +32,25 @@
  </section>
  <section class="faceit-video">
   <h2>MATERIAŁ WIDEO</h2>
-  <div class="faceit-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/irbeiK9JH-w?rel=0&modestbranding=1&controls=1&playsinline=1&iv_load_policy=3" title="Materiał wideo BLAZEPL007" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="faceit-video-frame faceit-video-placeholder" id="faceitVideo">
+    <button class="faceit-video-play" type="button" aria-label="Odtwórz materiał wideo">
+     <img src="https://img.youtube.com/vi/irbeiK9JH-w/hqdefault.jpg" alt="" loading="lazy">
+     <span class="faceit-video-play-icon" aria-hidden="true">▶</span>
+    </button>
+   </div>
+   <style>
+    .faceit-video-placeholder{background:#050505}
+    .faceit-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#050505;cursor:pointer}
+    .faceit-video-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
+    .faceit-video-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:54px;border-radius:14px;background:#e62117;color:white;font-size:30px;line-height:1;padding-left:4px;box-shadow:0 3px 18px #0008}
+    .faceit-video-play:hover .faceit-video-play-icon{filter:brightness(1.15);transform:translate(-50%,-50%) scale(1.06)}
+   </style>
+   <script>
+    document.getElementById('faceitVideo').addEventListener('click',function(){
+     this.classList.remove('faceit-video-placeholder');
+     this.innerHTML='<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/irbeiK9JH-w?si=CSi3Fdf4M5fAaPCP&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    },{once:true});
+   </script>
  </section>
  <a class="faceit-back" href="home.html">← Powrót na stronę główną</a>
 </main>
