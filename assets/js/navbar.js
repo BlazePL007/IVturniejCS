@@ -21,12 +21,13 @@
    account.textContent=signed?'KONTO':'LOGOWANIE';
    account.href=signed?'account.html':'login.html';
    adminBtn.classList.add('hidden');
-   if(signed){
+   if(signed && page!=='account.html'){
     const n=++seq;
     try{const {data,error}=await db.rpc('is_admin_member');if(n===seq&&!error&&data===true)adminBtn.classList.remove('hidden')}catch(_){}
    }else{seq++}
   };
-  db.auth.getSession().then(({data})=>update(data.session));
+  // Supabase emits INITIAL_SESSION on subscription; using getSession() as well
+  // would run the same admin check twice on every signed-in page load.
   db.auth.onAuthStateChange((_event,session)=>update(session));
  };
  // navbar.js jest wczytywany w <head>, a Supabase w dalszej części strony.
