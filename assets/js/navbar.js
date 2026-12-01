@@ -26,8 +26,12 @@
     try{const {data,error}=await db.rpc('is_admin_member');if(n===seq&&!error&&data===true)adminBtn.classList.remove('hidden')}catch(_){}
    }else{seq++}
   };
-  // Supabase emits INITIAL_SESSION on subscription; using getSession() as well
-  // would run the same admin check twice on every signed-in page load.
+  // Read the persisted session explicitly, then keep the navbar synchronized
+  // with sign-in, sign-out and token refresh events.
+  db.auth.getSession().then(({data,error})=>{
+   if(error) throw error;
+   update(data?.session||null);
+  }).catch(error=>console.warn('Nie udało się odczytać sesji Supabase:',error));
   db.auth.onAuthStateChange((_event,session)=>update(session));
  };
  // navbar.js jest wczytywany w <head>, a Supabase w dalszej części strony.
