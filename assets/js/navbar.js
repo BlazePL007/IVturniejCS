@@ -13,37 +13,21 @@
  toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));});
  if(admin||auth)return;
  const initAuthNav=()=>{
-  const account=host.querySelector('#accountNavBtn'),adminBtn=host.querySelector('#adminNavBtn');
-  if(!account||!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY){
-   console.warn('Navbar: brak biblioteki lub konfiguracji Supabase.');
-   return;
-  }
-  const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{
-   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
-  });
-  let seq=0;
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY)return;
+  const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
+  const account=host.querySelector('#accountNavBtn'),adminBtn=host.querySelector('#adminNavBtn');let seq=0;
   const update=async session=>{
    const signed=!!session?.user;
    account.textContent=signed?'KONTO':'LOGOWANIE';
    account.href=signed?'account.html':'login.html';
-   account.setAttribute('aria-label',signed?'Przejdź do konta':'Zaloguj się');
    adminBtn.classList.add('hidden');
-   const n=++seq;
-   if(signed){
-    // Nie blokuj aktualizacji przycisku konta sprawdzaniem uprawnień administratora.
-    Promise.resolve().then(async()=>{
-     try{
-      const {data,error}=await db.rpc('is_admin_member');
-      if(n===seq&&!error&&data===true)adminBtn.classList.remove('hidden');
-     }catch(_){}
-    });
-   }
+   if(signed && page!=='account.html'){
+    const n=++seq;
+    try{const {data,error}=await db.rpc('is_admin_member');if(n===seq&&!error&&data===true)adminBtn.classList.remove('hidden')}catch(_){}
+   }else{seq++}
   };
-  // Odczyt istniejącej sesji jest konieczny przy wejściu na stronę z już zapisanym logowaniem.
-  db.auth.getSession().then(({data,error})=>{
-   if(error)console.warn('Navbar: nie udało się odczytać sesji Supabase.',error);
-   update(data?.session||null);
-  }).catch(error=>console.warn('Navbar: błąd odczytu sesji.',error));
+  // Supabase emits INITIAL_SESSION on subscription; using getSession() as well
+  // would run the same admin check twice on every signed-in page load.
   db.auth.onAuthStateChange((_event,session)=>update(session));
  };
  // navbar.js jest wczytywany w <head>, a Supabase w dalszej części strony.

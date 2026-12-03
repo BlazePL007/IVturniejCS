@@ -5,23 +5,10 @@
 <title>FACEIT | BLAZEPL007</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
-<style>
-.faceit-page{max-width:980px;margin:0 auto;padding:34px 18px 56px}
-.faceit-hero{text-align:center;padding:30px 22px;margin-bottom:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#17131a,#101015)}
-.faceit-hero h1{margin:0 0 10px;font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:.02em}
-.faceit-hero p{max-width:650px;margin:0 auto 22px;color:var(--muted);line-height:1.65}
-.faceit-hub{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:8px;background:#ff6a00;color:#111;font-weight:900;text-decoration:none;transition:filter .2s,transform .2s}
-.faceit-hub:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.faceit-video{padding:18px;border:1px solid var(--line);border-radius:14px;background:#101015}
-.faceit-video h2{margin:0 0 14px;font-size:25px}
-.faceit-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#050505}
-.faceit-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.faceit-back{display:inline-block;margin-top:20px;color:var(--muted);text-decoration:none}
-.faceit-back:hover{color:#ffad24}
-</style>
+<link href="assets/css/style.css?v=10" rel="stylesheet"/>
+
 </head>
-<body>
+<body class="iv-page-faceit">
 <div id="site-navbar"></div><script src="assets/js/navbar.js?v=9"></script>
 <main class="faceit-page">
  <section class="faceit-hero">
@@ -38,13 +25,7 @@
      <span class="faceit-video-play-icon" aria-hidden="true">▶</span>
     </button>
    </div>
-   <style>
-    .faceit-video-placeholder{background:#050505}
-    .faceit-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#050505;cursor:pointer}
-    .faceit-video-play img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
-    .faceit-video-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:54px;border-radius:14px;background:#e62117;color:white;font-size:30px;line-height:1;padding-left:4px;box-shadow:0 3px 18px #0008}
-    .faceit-video-play:hover .faceit-video-play-icon{filter:brightness(1.15);transform:translate(-50%,-50%) scale(1.06)}
-   </style>
+   
    <script>
     document.getElementById('faceitVideo').addEventListener('click',function(){
      this.classList.remove('faceit-video-placeholder');

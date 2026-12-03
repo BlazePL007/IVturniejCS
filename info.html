@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link href="assets/css/style.css?v=10" rel="stylesheet"/>
 </head>
-<body>
+<body class="iv-page-info">
 <div id="site-navbar"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="assets/js/navbar.js?v=9"></script>
 <main class="wrap info-page">
   <section>
@@ -101,8 +101,6 @@
         <li>Procedura odbywa się na platformie FACEIT, a nie bezpośrednio w grze.</li>
         <li>Zawodnicy proszeni są o zainstalowanie aplikacji FACEIT Anti-Cheat powiązanej z kontem FACEIT.</li>
         <li>Każda drużyna może poprosić o przełożenie meczu najpóźniej 2 godziny przed planowanym rozpoczęciem.</li>
-        <li>Nieusprawiedliwione niestawiennictwo drużyny na zaplanowaną godzinę meczu może skutkować walkowerem jednej mapy lub całego spotkania. Od planowanej godziny rozpoczęcia meczu obowiązuje maksymalnie 20 minut na stawienie się i rozpoczęcie rozgrywki. Po upływie tego czasu nieobecna drużyna przegrywa pierwszą mapę walkowerem. Kolejne 20 minut zwłoki skutkuje walkowerem drugiej mapy, a tym samym całego spotkania.</li>
-        <li>Jeśli walkower zostanie zatwierdzony, a mimo to rozegrany zostanie mecz towarzyski, liczone są rozegrane mapy oraz punkty nagrody oglądających — na konto drużyny, która miała planowo rozegrać to spotkanie.</li>
         <li>Jeżeli drużyna chce skorzystać z rezerwowego z powodu nieobecności zawodnika, musi zgłosić to organizatorowi najpóźniej 30 minut przed meczem.</li>
         <li>Rezerwowego należy zgłosić przy zapisach lub najpóźniej przed rozpoczęciem turnieju.</li>
       </ul>
@@ -143,7 +141,7 @@
     <article class="panel">
       <ul class="info-list">
         <li>Każda transmisja meczu musi być prowadzona z opóźnieniem (delayem) wynoszącym minimum 2 minuty względem rozgrywki.</li>
-        <li><div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;width:100%"><span style="flex:1;min-width:220px">Podczas całej transmisji musi być widoczny baner turnieju. Baner powinien znajdować się w widocznym miejscu transmisji, np. jako element overlay.</span><a class="btn" href="assets/turniej-banner.png" download="baner-turnieju.png" style="white-space:nowrap;flex-shrink:0">POBIERZ BANER ↓</a></div></li>
+        <li><div class="iv-inline-info-1"><span class="iv-inline-info-2">Podczas całej transmisji musi być widoczny baner turnieju. Baner powinien znajdować się w widocznym miejscu transmisji, np. jako element overlay.</span><a class="btn iv-inline-info-3" href="assets/turniej-banner.png" download="baner-turnieju.png">POBIERZ BANER ↓</a></div></li>
         <li>Osoba prowadząca transmisję odpowiada za zachowanie wymaganego opóźnienia oraz obecność i widoczność banera turnieju.</li>
       </ul>
       <div class="notice">Nieprzestrzeganie zasad streamowania może skutkować konsekwencjami ze strony organizatora.</div>
@@ -190,26 +188,5 @@
 
 </script>
 <footer><div class="wrap foot"><span>© 2026 BLAZEPL007 · IV TURNIEJ CS</span><span>Counter-Strike 2 · Informacje i regulamin</span></div></footer>
-<style>
-.info-page{padding-bottom:20px}
-.info-hero{padding:28px;margin-top:12px;border-color:#8a4b16;background:linear-gradient(125deg,#2b1a0d,#17171d 68%)}
-.info-hero h3{font-size:clamp(34px,5vw,54px);margin:13px 0;color:#ffad24}
-.info-hero p{max-width:760px;color:#d4c8b8;line-height:1.7;font-size:13px}
-.info-date-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
-.info-date-grid div{padding:13px;background:#0d0d11;border:1px solid #60401f}
-.info-date-grid small{display:block;color:#e5a03a;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
-.info-date-grid strong{font-size:12px;line-height:1.5}
-.info-section{padding-top:18px}
-.info-card-title{font-size:25px;margin-bottom:13px;color:#ffad24}.info-card-title s{opacity:.55;text-decoration-thickness:2px;color:#d4c8b8}
-.info-step{font-size:9px;font-weight:900;letter-spacing:2px;color:#e9a03a;margin-bottom:10px}
-.info-list{padding-left:19px;margin:10px 0;color:#d0c9c0;font-size:12px;line-height:1.8}
-.info-list li{padding-left:4px;margin:5px 0}
-.info-panel-spaced{margin-top:14px}
-.info-prizes{display:grid;gap:0}
-.info-prizes div{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #ffffff18;font-size:12px}
-.info-prizes div:last-child{border-bottom:0}
-.info-prizes strong{color:#ffad24;text-align:right}
-@media(max-width:850px){.info-date-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.info-date-grid{grid-template-columns:1fr}.info-hero{padding:18px}.info-prizes div{align-items:flex-start;flex-direction:column;gap:5px}.info-prizes strong{text-align:left}}
-</style>
+
 </body></html>
