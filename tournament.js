@@ -1,11 +1,14 @@
 /* Publiczny renderer turnieju. Wymaga supabase-config.js oraz Supabase JS v2. */
 (()=>{
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const db=window.supabase?.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ const freshFetch=(input,init={})=>fetch(input,{...init,cache:'no-store'});
+ const db=window.supabase?.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{global:{fetch:freshFetch}});
  const root=document.getElementById('tournamentPublic'); if(!db||!root)return;
  const fmt=n=>Number.isFinite(+n)?+n:0;
  const pageKind=location.pathname.toLowerCase().endsWith('bracket.html')?'bracket':'results';
- let teamLogosById={},teamLogosByName={};
+ let teamLogosById={},teamLogosByName={},teamNamesById=Object.create(null);
+ const currentTeamName=(id,fallback)=>id!=null&&teamNamesById[String(id)]?teamNamesById[String(id)]:(fallback||'');
+ const syncNames=state=>{(state.groups||[]).forEach(g=>(g.teams||[]).forEach(t=>{t.name=currentTeamName(t.id,t.name)}));(state.matches||[]).forEach(m=>{m.team1=currentTeamName(m.team1Id,m.team1);m.team2=currentTeamName(m.team2Id,m.team2)});(state.playoffs||[]).forEach(m=>{m.team1=currentTeamName(m.team1Id,m.team1);m.team2=currentTeamName(m.team2Id,m.team2);m.winnerName=currentTeamName(m.winnerId,m.winnerName);m.loserName=currentTeamName(m.loserId,m.loserName)});(state.finalStandings||[]).forEach(r=>{r.name=currentTeamName(r.teamId||r.id,r.name)});return state;};
  const teamLogo=(id,name)=>{const url=teamLogosById[id]||teamLogosByName[String(name||'').trim().toLocaleLowerCase('pl-PL')];return url?`<img class="table-team-logo" src="${safe(url)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="table-team-logo-placeholder">${safe(String(name||'?').slice(0,1).toUpperCase())}</span>`};
  const teamCell=(id,name)=>`<span class="table-team-cell">${teamLogo(id,name)}<span>${safe(name)}</span></span>`;
  const mapNamesLine=m=>{const names=[...new Set((m.maps||[]).map(x=>String(x?.name||'').trim()).filter(Boolean))];return names.length?`<small class="result-map-names">MAPY: ${names.map(safe).join(' · ')}</small>`:''};
@@ -94,5 +97,19 @@
   if(allDone){const qualifiers=groups.flatMap(g=>g.rows.slice(0,2).map((r,i)=>({...r,group:g.name,place:i+1})));html+='<h3 style="margin-top:28px">AWANS DO FAZY PUCHAROWEJ</h3><div class="teamlist">'+qualifiers.map(q=>`<div class="teamcard"><div><small>${safe(q.group)} · ${q.place}. MIEJSCE</small><strong class="result-teams">${teamCell(q.id,q.name)}</strong></div></div>`).join('')+'</div>';}
   root.innerHTML=html;
  }
- Promise.all([db.from('tournament_state').select('state').eq('id',1).maybeSingle(),db.from('teams').select('id,name,logo_url').eq('status','approved')]).then(([stateRes,teamsRes])=>{if(stateRes.error){root.textContent='Nie udało się pobrać danych turnieju: '+stateRes.error.message;return}if(!teamsRes.error){(teamsRes.data||[]).forEach(t=>{if(t.logo_url){teamLogosById[t.id]=t.logo_url;teamLogosByName[String(t.name||'').trim().toLocaleLowerCase('pl-PL')]=t.logo_url;}})}render(stateRes.data?.state||{});}).catch(e=>{root.textContent='Nie udało się pobrać danych turnieju: '+e.message;});
+ Promise.all([
+  db.from('tournament_state').select('state').eq('id',1).maybeSingle(),
+  // Pobieramy wszystkie drużyny, nie tylko zatwierdzone. Dzięki temu nazwa jest
+  // zawsze rozwiązywana z aktualnego rekordu teams po ID.
+  db.from('teams').select('id,name,logo_url')
+ ]).then(([stateRes,teamsRes])=>{
+  if(stateRes.error){root.textContent='Nie udało się pobrać danych turnieju: '+stateRes.error.message;return;}
+  if(teamsRes.error){root.textContent='Nie udało się pobrać aktualnych nazw drużyn: '+teamsRes.error.message;return;}
+  (teamsRes.data||[]).forEach(t=>{
+   const id=String(t.id);
+   teamNamesById[id]=String(t.name||'');
+   if(t.logo_url){teamLogosById[id]=t.logo_url;teamLogosByName[String(t.name||'').trim().toLocaleLowerCase('pl-PL')]=t.logo_url;}
+  });
+  render(syncNames(stateRes.data?.state||{}));
+ }).catch(e=>{root.textContent='Nie udało się pobrać danych turnieju: '+e.message;});
 })();
