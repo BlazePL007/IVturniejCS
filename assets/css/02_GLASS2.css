@@ -1114,3 +1114,53 @@ main.wrap table td{
   #tournamentPublic .group-table th,
   #tournamentPublic .group-table td{padding:10px 7px!important}
 }
+
+
+/* TWITCH PLAYER FIX — zachowanie pełnego obrazu 16:9 bez obcinania */
+@media (min-width: 851px) {
+  #twitch-live .twitch-embed {
+    grid-template-columns: minmax(0, 2.55fr) minmax(300px, 0.95fr) !important;
+    align-items: stretch !important;
+  }
+
+  #twitch-live .twitch-player {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+  }
+
+  #twitch-live .twitch-player iframe {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+  }
+
+  #twitch-live .twitch-chat {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+  }
+
+  #twitch-live .twitch-chat iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* Na węższych ekranach player zachowuje proporcje 16:9 */
+@media (max-width: 850px) {
+  #twitch-live .twitch-player {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  #twitch-live .twitch-player iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
