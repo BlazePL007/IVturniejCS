@@ -151,6 +151,17 @@ let approvedTournamentTeams=[];
 async function getTournament(){const {data,error}=await db.from("tournament_state").select("state").eq("id",1).maybeSingle();if(error)throw error;tournamentState=data?.state||{teamCount:16,groups:[],matches:[],standingsOverrides:{},playoffs:[],playoffsClosed:false};if(typeof tournamentState.playoffsClosed!=="boolean")tournamentState.playoffsClosed=false;return tournamentState}
 async function saveTournament(){const {error}=await db.from("tournament_state").upsert({id:1,state:tournamentState,updated_at:new Date().toISOString()});if(error)throw error}
 function groupStats(){return tournamentState.groups.map(g=>{const rows=g.teams.map(t=>({id:t.id,name:t.name,M:0,W:0,R:0,P:0,rf:0,ra:0,Pkt:0}));tournamentState.matches.filter(m=>m.group===g.name&&m.played).forEach(m=>{const a=rows.find(x=>x.id===m.team1Id),b=rows.find(x=>x.id===m.team2Id);if(!a||!b)return;a.M++;b.M++;let aw=0,bw=0;(m.maps||[]).forEach(x=>{if(x.a>x.b)aw++;else if(x.b>x.a)bw++;a.rf+=+x.a;a.ra+=+x.b;b.rf+=+x.b;b.ra+=+x.a});if(aw>bw){a.W++;b.P++}else if(bw>aw){b.W++;a.P++}else{a.R++;b.R++}a.Pkt+=aw;b.Pkt+=bw});rows.forEach(r=>{const o=tournamentState.standingsOverrides?.[r.id];if(o)Object.keys(o).forEach(k=>r[k]=Number(o[k])||0);r.diff=r.rf-r.ra});rows.sort((a,b)=>b.Pkt-a.Pkt||b.diff-a.diff||b.rf-a.rf||a.name.localeCompare(b.name,"pl"));return {name:g.name,rows,teams:Array.isArray(g.teams)?g.teams:[]}})}
+function syncTournamentNamesFromTeams(){
+ const names=new Map((approvedTournamentTeams||[]).map(t=>[String(t.id),String(t.name||'')]));
+ let changed=false;
+ const setName=(obj,key,idKey)=>{if(!obj||obj[idKey]==null)return;const current=names.get(String(obj[idKey]));if(current&&obj[key]!==current){obj[key]=current;changed=true;}};
+ (tournamentState.groups||[]).forEach(g=>(g.teams||[]).forEach(t=>setName(t,'name','id')));
+ (tournamentState.matches||[]).forEach(m=>{setName(m,'team1','team1Id');setName(m,'team2','team2Id');});
+ (tournamentState.playoffs||[]).forEach(m=>{setName(m,'team1','team1Id');setName(m,'team2','team2Id');setName(m,'winnerName','winnerId');setName(m,'loserName','loserId');});
+ (tournamentState.finalStandings||[]).forEach(r=>setName(r,'name','teamId'));
+ (tournamentState.mvpAwards||[]).forEach(r=>setName(r,'team','teamId'));
+ return changed;
+}
 async function loadTournament(){try{
  await getTournament();
  const {data:reg,error:regError}=await db.from("tournament_registration").select("id,is_open,closes_at,manual_override").eq("id",1).single();
@@ -159,6 +170,7 @@ async function loadTournament(){try{
  const {data,error}=await db.from("teams").select("id,name").eq("status","approved").order("created_at");
  if(error)throw error;
  approvedTournamentTeams=data||[];
+ if(syncTournamentNamesFromTeams())await saveTournament();
  renderTournamentAdmin();
  $("#tournamentTeamCount").value=String(tournamentState.teamCount||16)
  }catch(e){$("#tournamentAdmin").textContent="Błąd pobierania danych turnieju: "+e.message;say($("#tournamentStatus"),"Sprawdź konfigurację turnieju i tabelę tournament_registration w Supabase.","error")}}
