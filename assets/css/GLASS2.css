@@ -1164,3 +1164,62 @@ main.wrap table td{
     height: 100% !important;
   }
 }
+
+
+/* Tabele grupowe — bez poziomego przewijania, delikatnie więcej miejsca */
+#tournamentPublic .group-table {
+  padding: 25px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+#tournamentPublic .group-table .table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+#tournamentPublic .group-table table {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+}
+
+#tournamentPublic .group-table th,
+#tournamentPublic .group-table td {
+  padding-left: 9px !important;
+  padding-right: 9px !important;
+  white-space: nowrap !important;
+}
+
+#tournamentPublic .group-table th:first-child,
+#tournamentPublic .group-table td:first-child {
+  width: 40% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+}
+
+#tournamentPublic .group-table th:not(:first-child),
+#tournamentPublic .group-table td:not(:first-child) {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+@media (max-width: 850px) {
+  #tournamentPublic .group-table {
+    padding: 17px !important;
+  }
+
+  #tournamentPublic .group-table th,
+  #tournamentPublic .group-table td {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    font-size: 11px !important;
+  }
+
+  #tournamentPublic .group-table th:first-child,
+  #tournamentPublic .group-table td:first-child {
+    width: 38% !important;
+  }
+}
