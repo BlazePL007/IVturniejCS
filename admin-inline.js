@@ -109,7 +109,7 @@ $("#manualTeamForm").addEventListener("submit",async e=>{
   e.target.reset();say(status,"Drużyna została dodana i zatwierdzona. Nie przypisano jej do konta ani grupy.","ok");await loadTeams();
  }catch(err){say(status,err.message||"Nie udało się dodać drużyny.","error")}finally{btn.disabled=false}
 });
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["submissions","tournament","users","admins"].forEach(k=>$("#"+k+"Tab").classList.toggle("hidden",b.dataset.tab!==k));if(b.dataset.tab==="tournament")loadTournament();if(b.dataset.tab==="users")loadRegisteredUsers()});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["submissions","tournament","users","admins","appearance"].forEach(k=>$("#"+k+"Tab").classList.toggle("hidden",b.dataset.tab!==k));if(b.dataset.tab==="tournament")loadTournament();if(b.dataset.tab==="users")loadRegisteredUsers();if(b.dataset.tab==="appearance")loadSiteTheme()});
 async function loadRegisteredUsers(){
  const box=$("#usersList"),status=$("#usersStatus");box.textContent="Pobieranie listy użytkowników…";status.textContent="";
  const {data,error}=await db.rpc("admin_list_registered_users");
@@ -125,6 +125,24 @@ $("#addAdmin").onclick=async()=>{const email=$("#newAdminEmail").value.trim();if
 $("#adminsList").addEventListener("click",async e=>{const b=e.target.closest("[data-remove]");if(!b)return;if(!await uiConfirm("Odebrać uprawnienia temu administratorowi?"))return;const {error}=await db.rpc("remove_admin",{target_user_id:b.dataset.remove});if(error)say($("#adminStatus"),error.message,"error");else{say($("#adminStatus"),"Uprawnienia odebrane.","ok");loadAdmins()}});
 $("#logout").onclick=async()=>{await db.auth.signOut();location.href="login.html"};
 db?.auth.onAuthStateChange(()=>{});
+// --- Globalny wybór motywu strony ---
+async function loadSiteTheme(){
+ const select=$("#siteThemeSelect"),status=$("#siteThemeStatus"); if(!select)return;
+ const {data,error}=await db.from("site_settings").select("theme").eq("id",1).maybeSingle();
+ if(error){say(status,"Nie udało się pobrać motywu: "+error.message,"error");return;}
+ select.value=["glass","glass2"].includes(data?.theme)?data.theme:"default";
+}
+$("#saveSiteTheme")?.addEventListener("click",async()=>{
+ const select=$("#siteThemeSelect"),status=$("#siteThemeStatus"),button=$("#saveSiteTheme");
+ try{
+  const theme=select.value; if(!["default","glass","glass2"].includes(theme))throw new Error("Nieprawidłowy motyw.");
+  button.disabled=true;say(status,"Zapisywanie ustawienia…");
+  const {error}=await db.from("site_settings").upsert({id:1,theme,updated_at:new Date().toISOString()},{onConflict:"id"});
+  if(error)throw error;
+  say(status,"Motyw zapisany. Odśwież stronę, aby zobaczyć zmianę.","ok");
+ }catch(e){say(status,e.message||"Nie udało się zapisać motywu.","error");}finally{button.disabled=false;}
+});
+
 init();
 
 // --- Turniej: dane w jednej publicznie czytelnej pozycji Supabase ---

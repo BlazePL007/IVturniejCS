@@ -11,7 +11,7 @@
 <p class="status" id="passwordDialogStatus"></p>
 <div class="iv-inline-account-20"><button class="btn" id="savePasswordBtn" type="submit">ZAPISZ NOWE HASŁO</button><button class="btn ghost" id="cancelPasswordBtn" type="button">ANULUJ</button></div>
 </form>
-</dialog><footer><div class="wrap foot"><span>© 2026 BLAZEPL007 · TURNIEJ CS2</span><a href="home.html">Powrót na stronę główną</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>const $=s=>document.querySelector(s),safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+</dialog><footer><div class="wrap foot"><span>© 2026 BLAZEPL007 · TURNIEJ CS2</span><a href="home.html">Powrót na stronę główną</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="assets/js/theme-loader.js?v=1"></script><script>const $=s=>document.querySelector(s),safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const configured=window.SUPABASE_URL && window.SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_") && !window.SUPABASE_PUBLISHABLE_KEY.includes("WSTAW_TUTAJ");
 const db=configured&&window.supabase?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}}):null;let currentUser=null;
 function msg(el,t,k=""){el.textContent=t;el.className="status "+k}
