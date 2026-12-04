@@ -780,3 +780,68 @@ body{
 main.wrap{
   padding-top:55px!important;
 }
+
+
+/* =========================================================
+   GLASS 2 — DROBNE POPRAWKI CZYTELNOŚCI
+   Bazuje na przesłanym 02_GLASS2(1).css.
+   Nie zmienia położenia elementów ani logiki strony.
+   ========================================================= */
+
+/* Nagłówek główny: dodatkowy luz na dole liter, szczególnie „ę”.
+   Nadpisanie jest ograniczone do hero, aby nie zmieniać innych nagłówków. */
+.hero h1{
+  line-height:.98!important;
+  padding-bottom:.035em!important;
+}
+
+/* Baner: delikatne powiększenie bez zmiany jego proporcji.
+   Skalowanie jest wyłączone na węższych ekranach. */
+@media(min-width:761px){
+  .hero-art{
+    transform:scale(1.025);
+    transform-origin:center center;
+  }
+}
+
+/* Wyniki: karty grup i tabele nieco większe, ale nadal mieszczą się
+   w obecnym układzie dwóch kolumn. */
+.group-table{
+  padding:24px!important;
+}
+.group-table table{
+  font-size:13.5px!important;
+}
+.group-table th,
+.group-table td{
+  padding:14px 7px!important;
+}
+.group-table tbody tr{
+  height:48px!important;
+}
+
+/* Terminarz / drabinka: lekko większe kafle spotkań i odstępy. */
+.rounds{
+  gap:16px!important;
+}
+.rounds .round{
+  padding:14px!important;
+}
+.rounds .match{
+  padding:14px!important;
+  margin:11px 0!important;
+}
+.rounds .teamline{
+  padding:8px 0!important;
+  font-size:12.5px!important;
+}
+
+/* Na telefonach nie powiększamy banera poza szerokość kolumny,
+   a tabele zachowują dotychczasowe dopasowanie. */
+@media(max-width:760px){
+  .hero-art{transform:none!important}
+  .group-table{padding:16px!important}
+  .group-table th,
+  .group-table td{padding:8px 4px!important}
+  .rounds .round{padding:10px!important}
+}
