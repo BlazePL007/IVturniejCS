@@ -8,22 +8,22 @@
  const item=(file,label)=>page===file?'':`<a href="${file}">${label}</a>`;
  const faceit=item('faceit.html','FACEIT');
  const links=admin?[item('admin.html','PANEL'),item('home.html','STRONA GŁÓWNA'),item('teams.html','DRUŻYNY'),item('stats.html','STATYSTYKI'),item('info.html','INFORMACJE'),item('archive.html','ARCHIWUM'),faceit].join(''):[(auth?'':item('home.html','STRONA GŁÓWNA')),item('bracket.html','DRABINKA'),item('results.html','TERMINARZ I WYNIKI'),item('teams.html','DRUŻYNY'),item('stats.html','STATYSTYKI'),item('info.html','INFORMACJE'),item('archive.html','ARCHIWUM'),faceit].join('');
- host.innerHTML=`<nav class="site-nav ${admin?'admin-nav':auth?'auth-nav':'public-nav'}"><div class="wrap inner">${brand}<button class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false">☰</button><div class="navlinks">${links}</div><div class="nav-actions">${admin?'<button class="btn ghost" id="logout" type="button">WYLOGUJ</button>':auth?'<a class="btn ghost" href="home.html">STRONA GŁÓWNA</a>':'<a class="btn" id="accountNavBtn" href="login.html">LOGOWANIE</a><a class="btn ghost hidden" id="adminNavBtn" href="admin.html">ADMIN PANEL</a>'}</div></div></nav>`;
+ host.innerHTML=`<nav class="site-nav ${admin?'admin-nav':auth?'auth-nav':'public-nav'}"><div class="wrap inner">${brand}<button class="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false">☰</button><div class="navlinks">${links}</div><div class="nav-actions">${admin?'<button class="btn ghost" id="logout" type="button">WYLOGUJ</button>':auth?'<a class="btn ghost" id="accountNavBtn" href="home.html">STRONA GŁÓWNA</a>':'<a class="btn" id="accountNavBtn" href="login.html">LOGOWANIE</a><a class="btn ghost hidden" id="adminNavBtn" href="admin.html">ADMIN PANEL</a>'}</div></div></nav>`;
  const toggle=host.querySelector('.nav-toggle'),nav=host.querySelector('.site-nav');
  toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',String(open));});
- if(admin||auth)return;
+ if(admin)return;
  const initAuthNav=()=>{
   if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY)return;
   const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
   const account=host.querySelector('#accountNavBtn'),adminBtn=host.querySelector('#adminNavBtn');let seq=0;
   const update=async session=>{
    const signed=!!session?.user;
-   account.textContent=signed?'KONTO':'LOGOWANIE';
-   account.href=signed?'account.html':'login.html';
-   adminBtn.classList.add('hidden');
-   if(signed && page!=='account.html'){
+   account.textContent=signed?'KONTO':(auth?'STRONA GŁÓWNA':'LOGOWANIE');
+   account.href=signed?'account.html':(auth?'home.html':'login.html');
+   adminBtn?.classList.add('hidden');
+   if(signed && adminBtn && page!=='account.html'){
     const n=++seq;
-    try{const {data,error}=await db.rpc('is_admin_member');if(n===seq&&!error&&data===true)adminBtn.classList.remove('hidden')}catch(_){}
+    try{const {data,error}=await db.rpc('is_admin_member');if(n===seq&&!error&&data===true)adminBtn?.classList.remove('hidden')}catch(_){}
    }else{seq++}
   };
   // Supabase emits INITIAL_SESSION on subscription; using getSession() as well

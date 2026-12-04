@@ -265,3 +265,90 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan)!important;out
     display: flex !important;
   }
 }
+
+
+/* FIX: stabilny navbar na FACEIT, drużynach i drabince */
+@media (min-width: 1101px) {
+  #site-navbar .site-nav .inner {
+    display:flex!important; flex-wrap:nowrap!important; align-items:center!important;
+    gap:clamp(8px,.9vw,18px)!important; max-width:1760px!important;
+    width:calc(100% - 48px)!important;
+  }
+  #site-navbar .site-nav .brand { flex:0 0 auto!important; min-width:max-content!important; }
+  #site-navbar .site-nav .navlinks {
+    display:flex!important; flex:1 1 0!important; min-width:0!important;
+    flex-wrap:nowrap!important; justify-content:space-evenly!important;
+    align-items:center!important; gap:clamp(2px,.35vw,8px)!important;
+  }
+  #site-navbar .site-nav .navlinks a {
+    flex:0 1 auto!important; min-width:0!important; white-space:nowrap!important;
+    padding:10px clamp(4px,.55vw,10px)!important; font-size:clamp(9px,.68vw,12px)!important;
+  }
+  #site-navbar .site-nav .nav-actions { flex:0 0 auto!important; margin-left:0!important; white-space:nowrap!important; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #site-navbar .site-nav .inner { flex-wrap:wrap!important; }
+  #site-navbar .site-nav .nav-toggle { display:block!important; margin-left:auto!important; }
+  #site-navbar .site-nav .navlinks { display:none!important; }
+  #site-navbar .site-nav.menu-open .navlinks {
+    display:flex!important; flex:0 0 100%!important; order:4!important;
+    flex-direction:column!important; align-items:stretch!important;
+  }
+}
+@media (max-width: 760px) {
+  #site-navbar .site-nav .inner { flex-wrap:wrap!important; }
+  #site-navbar .site-nav .navlinks { display:none!important; }
+  #site-navbar .site-nav.menu-open .navlinks {
+    display:flex!important; flex:0 0 100%!important; order:4!important;
+    flex-direction:column!important; align-items:stretch!important;
+  }
+}
+/* Podświetlenie linków na hover w Glass 1 */
+#site-navbar .site-nav .navlinks a {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  border:1px solid transparent!important; border-radius:10px!important;
+  transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+#site-navbar .site-nav .navlinks a:hover,
+#site-navbar .site-nav .navlinks a:focus-visible {
+  color:#fff!important; background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.24)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.10)!important;
+  transform:translateY(-1px)!important;
+}
+/* FACEIT: oddech pod przyklejonym navbar-em */
+body.iv-page-faceit .faceit-page { padding-top:clamp(38px,4vw,64px)!important; }
+/* QR 2FA: wyraźny, stały rozmiar i białe tło */
+body.iv-page-account #accountMfaQr.iv-inline-account-5 {
+  display:inline-block!important; width:max-content!important; max-width:100%!important;
+  padding:12px!important; margin:12px 0!important; background:#fff!important; border-radius:6px!important;
+}
+body.iv-page-account #accountQrCode {
+  width:190px!important; height:190px!important; min-width:190px!important; min-height:190px!important;
+  display:grid!important; place-items:center!important; background:#fff!important;
+}
+body.iv-page-account #accountQrCode img,
+body.iv-page-account #accountQrCode canvas {
+  display:block!important; width:190px!important; height:190px!important; max-width:none!important;
+}
+
+
+/* Konto: QR Supabase oraz zielony status po konfiguracji 2FA */
+body.iv-page-account #accountMfaQr {
+  display: inline-block;
+  max-width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  background: #fff;
+  border-radius: 6px;
+}
+body.iv-page-account #accountQrImg {
+  display: block;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+}
+body.iv-page-account #accountMfaStatus.status.ok {
+  color: #79d98b !important;
+  font-weight: 700;
+}
