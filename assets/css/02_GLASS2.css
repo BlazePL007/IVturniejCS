@@ -441,3 +441,342 @@ footer{background:#080a0c!important;border-top:1px solid rgba(255,145,35,.2)!imp
   }
   .site-nav .nav-actions{flex:0 0 auto!important;margin-left:auto!important}
 }
+
+
+/* GLASS2 UPDATE — zaokrąglenia jak w Glass 1 + górny dock */
+@media(min-width:901px){
+  #site-navbar{
+    position:sticky!important;
+    top:10px!important;
+    z-index:1100!important;
+    padding:0 16px!important;
+    background:transparent!important;
+  }
+  #site-navbar .site-nav,
+  #site-navbar nav.site-nav{
+    width:min(1500px,calc(100% - 24px))!important;
+    max-width:1500px!important;
+    margin:0 auto!important;
+    padding:8px 18px!important;
+    border:1px solid rgba(188,204,238,.18)!important;
+    border-radius:22px!important;
+    background:rgba(7,11,21,.82)!important;
+    box-shadow:0 14px 42px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.07)!important;
+    backdrop-filter:blur(26px) saturate(170%)!important;
+    -webkit-backdrop-filter:blur(26px) saturate(170%)!important;
+  }
+  .site-nav .inner{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:clamp(10px,1.3vw,20px)!important;
+    min-width:0!important;
+  }
+  .site-nav .brand{flex:0 0 auto!important}
+  .site-nav .navlinks{
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-wrap:nowrap!important;
+    justify-content:center!important;
+    gap:clamp(2px,.45vw,8px)!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .site-nav .navlinks a{
+    flex:0 1 auto!important;
+    white-space:nowrap!important;
+    padding:10px clamp(6px,.75vw,12px)!important;
+    font-size:clamp(9px,.72vw,11px)!important;
+  }
+  .site-nav .nav-actions{
+    flex:0 0 auto!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:10px!important;
+    margin-left:12px!important;
+    padding-left:12px!important;
+    border-left:1px solid rgba(188,204,238,.16)!important;
+  }
+  .site-nav .nav-actions .btn,
+  .site-nav .nav-actions a,
+  .site-nav .nav-actions button{
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+    min-width:max-content!important;
+    padding:10px 13px!important;
+    font-size:10px!important;
+  }
+  .site-nav:after{display:none!important}
+}
+
+/* Glass 1-style rounded cards, controls and archive panels */
+.panel,.card,.info-hero,.team-card,.stat-card,.match-card,.archive-card{
+  border-radius:20px!important;
+}
+.hero-art,.hero-banner-img{border-radius:24px!important}
+input,select,textarea,.field input,.field textarea{border-radius:12px!important}
+.tourney-accordion{border-radius:18px!important}
+.archive-edition-card{border-radius:16px!important}
+.archive-format-tag{border-radius:999px!important}
+.match-preview-panel{border-radius:12px!important}
+@media(max-width:900px){
+  #site-navbar{position:sticky!important;top:0!important;padding:0!important}
+  #site-navbar .site-nav{width:100%!important;max-width:none!important;margin:0!important;border-radius:0 0 18px 18px!important}
+}
+
+
+/* ARCHIWUM — dopasowanie tabeli składów bez poziomego przewijania.
+   Pierwsza sekcja archiwum to DRUŻYNY; HTML i dane pozostają bez zmian. */
+#archiveContent .tourney-accordion:first-of-type .tourney-content{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+}
+#archiveContent .tourney-accordion:first-of-type .tourney-content .table-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+#archiveContent .tourney-accordion:first-of-type .tourney-content table{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+  border-collapse:collapse!important;
+}
+#archiveContent .tourney-accordion:first-of-type .tourney-content th,
+#archiveContent .tourney-accordion:first-of-type .tourney-content td{
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  padding:10px 9px!important;
+}
+#archiveContent .tourney-accordion:first-of-type .tourney-content th:nth-child(1),
+#archiveContent .tourney-accordion:first-of-type .tourney-content td:nth-child(1){width:18%!important}
+#archiveContent .tourney-accordion:first-of-type .tourney-content th:nth-child(2),
+#archiveContent .tourney-accordion:first-of-type .tourney-content td:nth-child(2){width:17%!important}
+#archiveContent .tourney-accordion:first-of-type .tourney-content th:nth-child(3),
+#archiveContent .tourney-accordion:first-of-type .tourney-content td:nth-child(3){width:32.5%!important}
+#archiveContent .tourney-accordion:first-of-type .tourney-content th:nth-child(4),
+#archiveContent .tourney-accordion:first-of-type .tourney-content td:nth-child(4){width:32.5%!important}
+@media(max-width:700px){
+  #archiveContent .tourney-accordion:first-of-type .tourney-content{padding-left:6px!important;padding-right:6px!important}
+  #archiveContent .tourney-accordion:first-of-type .tourney-content th,
+  #archiveContent .tourney-accordion:first-of-type .tourney-content td{
+    font-size:12px!important;
+    padding:8px 5px!important;
+  }
+}
+
+
+/* GLASS2 — górny dock (układ jak w Bottom Dock, tylko przy górnej krawędzi).
+   Nadpisuje bazowe reguły nawigacji z style.css. */
+#site-navbar{
+  position:relative!important;
+  z-index:1100!important;
+}
+#site-navbar .site-nav{
+  position:sticky!important;
+  top:10px!important;
+  z-index:1100!important;
+  width:fit-content!important;
+  max-width:calc(100% - 28px)!important;
+  margin:10px auto 0!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:22px!important;
+  background:rgba(13,13,19,.88)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  backdrop-filter:blur(18px)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+#site-navbar .site-nav .inner{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(12px,1.5vw,24px)!important;
+  width:max-content!important;
+  max-width:calc(100vw - 52px)!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:10px 16px!important;
+}
+#site-navbar .site-nav .brand{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+#site-navbar .site-nav .nav-toggle{
+  display:none!important;
+}
+#site-navbar .site-nav .navlinks{
+  display:flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(9px,1.35vw,20px)!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  font-size:clamp(10px,.9vw,12px)!important;
+}
+#site-navbar .site-nav .navlinks a{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+#site-navbar .site-nav .nav-actions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  margin:0 0 0 2px!important;
+  padding:0 0 0 14px!important;
+  border-left:1px solid rgba(255,255,255,.15)!important;
+}
+#site-navbar .site-nav .nav-actions .btn{
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  white-space:nowrap!important;
+  margin:0!important;
+}
+
+/* Na węższych ekranach zachowaj rozwijane menu, zamiast ściskać przyciski. */
+@media(max-width:1100px){
+  #site-navbar .site-nav{
+    width:calc(100% - 24px)!important;
+    max-width:calc(100% - 24px)!important;
+  }
+  #site-navbar .site-nav .inner{
+    width:100%!important;
+    max-width:100%!important;
+    flex-wrap:wrap!important;
+  }
+  #site-navbar .site-nav .nav-toggle{
+    display:block!important;
+    flex:0 0 auto!important;
+    margin-left:auto!important;
+  }
+  #site-navbar .site-nav .navlinks{
+    display:none!important;
+    order:5!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    white-space:normal!important;
+  }
+  #site-navbar .site-nav.menu-open .navlinks{
+    display:flex!important;
+  }
+  #site-navbar .site-nav .navlinks a{
+    display:block!important;
+    width:100%!important;
+    padding:12px 8px!important;
+    border-top:1px solid rgba(255,255,255,.1)!important;
+  }
+  #site-navbar .site-nav .nav-actions{
+    margin-left:0!important;
+    padding-left:10px!important;
+  }
+}
+@media(max-width:520px){
+  #site-navbar .site-nav .inner{gap:8px!important;padding:9px 10px!important}
+  #site-navbar .site-nav .brand{gap:8px!important}
+  #site-navbar .site-nav .brand small{letter-spacing:1px!important}
+  #site-navbar .site-nav .nav-actions{gap:6px!important;padding-left:8px!important}
+  #site-navbar .site-nav .nav-actions .btn{padding:9px 10px!important;font-size:10px!important}
+}
+
+
+/* FIX: odstęp między logotypem BLAZEPL007 a pierwszą pozycją menu.
+   Brand jest linkiem z logo i osobnym blokiem tekstu — oba elementy
+   muszą zachować pełną szerokość i nie mogą być ściskane przez navlinks. */
+#site-navbar .site-nav .inner{
+  column-gap:26px!important;
+}
+#site-navbar .site-nav .brand{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  gap:10px!important;
+  margin:0 12px 0 0!important;
+  position:relative!important;
+  z-index:2!important;
+}
+#site-navbar .site-nav .brand > div:last-child{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  white-space:nowrap!important;
+  line-height:1.15!important;
+}
+#site-navbar .site-nav .brand small{
+  display:block!important;
+  white-space:nowrap!important;
+}
+#site-navbar .site-nav .navlinks{
+  position:relative!important;
+  z-index:1!important;
+  flex:0 1 auto!important;
+  margin-left:8px!important;
+  padding-left:4px!important;
+}
+@media(max-width:1100px){
+  #site-navbar .site-nav .inner{column-gap:10px!important}
+  #site-navbar .site-nav .brand{margin-right:0!important}
+  #site-navbar .site-nav .navlinks{margin-left:0!important;padding-left:0!important}
+}
+
+
+/* GLASS2 — dock przypięty do okna podczas przewijania (jak Bottom Dock).
+   Używamy fixed, a nie sticky, żeby pasek pozostawał widoczny na całej stronie. */
+#site-navbar{
+  position:static!important;
+  height:0!important;
+  min-height:0!important;
+  z-index:1200!important;
+}
+#site-navbar .site-nav{
+  position:fixed!important;
+  top:12px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:12000!important;
+  margin:0!important;
+  width:max-content!important;
+  max-width:calc(100vw - 28px)!important;
+}
+@media(max-width:1100px){
+  #site-navbar .site-nav{
+    top:8px!important;
+    left:12px!important;
+    right:12px!important;
+    transform:none!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+}
+
+
+/* Mały odstęp pod przypiętym dockiem — treść strony nie zaczyna się tuż pod paskiem. */
+body{
+  padding-top:18px!important;
+}
+
+
+/* WIĘKSZY ODSTĘP: treść strony ma zaczynać się wyraźnie pod fixed dockiem.
+   Navbar ma ok. 78 px wysokości; 55 px dodatkowego luzu oddziela go od nagłówka. */
+main.wrap{
+  padding-top:55px!important;
+}
