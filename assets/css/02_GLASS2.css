@@ -1011,3 +1011,106 @@ main.wrap table td{
     padding:14px!important;
   }
 }
+
+
+/* =========================================================
+   GLASS 2 — DOPRACOWANIE NA PODSTAWIE PODGLĄDU PUBLICZNEJ STRONY
+   ========================================================= */
+/* Znak „ę” w drugim wierszu nagłówka potrzebuje dodatkowego
+   miejsca na ogonek — zwiększamy wysokość linii i dolny oddech. */
+.iv-page-home .hero h1{
+  line-height:1.20!important;
+  padding-top:.04em!important;
+  padding-bottom:.22em!important;
+  margin-bottom:.12em!important;
+  overflow:visible!important;
+}
+.iv-page-home .hero h1 span{
+  display:inline-block!important;
+  line-height:1.20!important;
+  padding-bottom:.10em!important;
+  overflow:visible!important;
+}
+
+/* Szersza kompozycja strony — bliżej proporcji wcześniejszego motywu. */
+.wrap{
+  max-width:1500px!important;
+  padding-left:clamp(28px,3.2vw,52px)!important;
+  padding-right:clamp(28px,3.2vw,52px)!important;
+}
+
+/* Większy baner: więcej miejsca w prawej kolumnie hero. */
+@media(min-width:851px){
+  .iv-page-home .hero{
+    grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)!important;
+    gap:clamp(34px,3.4vw,58px)!important;
+  }
+  .iv-page-home .hero-art{
+    min-height:330px!important;
+    padding:0!important;
+  }
+  .iv-page-home .hero-banner-img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+}
+
+/* Większy panel Twitcha: zachowujemy proporcję player/czat,
+   ale zwiększamy wysokość obu części. */
+#twitch-live .twitch-player,
+#twitch-live .twitch-chat{
+  height:min(74vw,840px)!important;
+  min-height:570px!important;
+}
+#twitch-live .twitch-embed{
+  grid-template-columns:minmax(0,3fr) minmax(340px,1.12fr)!important;
+  gap:16px!important;
+}
+
+/* Tabele grupowe: więcej szerokości i czytelniejsze odstępy.
+   Nie wymuszamy poziomego przewijania na desktopie. */
+#tournamentPublic .group-tables{
+  gap:22px!important;
+}
+#tournamentPublic .group-table{
+  padding:28px!important;
+}
+#tournamentPublic .group-table .table-scroll{
+  overflow-x:auto!important;
+}
+#tournamentPublic .group-table table{
+  width:100%!important;
+  min-width:610px!important;
+  table-layout:auto!important;
+  font-size:14px!important;
+}
+#tournamentPublic .group-table th,
+#tournamentPublic .group-table td{
+  padding:15px 11px!important;
+}
+#tournamentPublic .group-table th:first-child,
+#tournamentPublic .group-table td:first-child{
+  min-width:225px!important;
+  width:43%!important;
+}
+#tournamentPublic .group-table th:not(:first-child),
+#tournamentPublic .group-table td:not(:first-child){
+  min-width:43px!important;
+}
+#tournamentPublic .group-table tbody tr{height:52px!important}
+
+@media(max-width:850px){
+  .wrap{padding-left:20px!important;padding-right:20px!important}
+  #twitch-live .twitch-embed{grid-template-columns:minmax(0,1fr)!important}
+  #twitch-live .twitch-player{height:auto!important;aspect-ratio:16/9!important;min-height:0!important}
+  #twitch-live .twitch-chat{height:520px!important;min-height:520px!important}
+}
+@media(max-width:760px){
+  .iv-page-home .hero h1{line-height:1.18!important;padding-bottom:.18em!important}
+  .iv-page-home .hero h1 span{line-height:1.18!important;padding-bottom:.08em!important}
+  #tournamentPublic .group-table{padding:17px!important}
+  #tournamentPublic .group-table table{min-width:560px!important}
+  #tournamentPublic .group-table th,
+  #tournamentPublic .group-table td{padding:10px 7px!important}
+}
