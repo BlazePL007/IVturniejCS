@@ -7,17 +7,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="assets/css/style.css?v=10" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
-<body class="iv-page-info">
-<div id="site-navbar"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="assets/js/theme-loader.js?v=6"></script><script src="assets/js/navbar.js?v=11"></script>
+<body>
+<div id="site-navbar"></div><script src="assets/js/navbar.js?v=7"></script>
 <main class="wrap info-page">
   <section>
     <div class="head"><div>
       <div class="eyebrow">IV TURNIEJ W CS · BLAZEPL007</div>
       <h2>INFORMACJE I REGULAMIN</h2>
       <p>Najważniejsze informacje dla drużyn i zawodników biorących udział w turnieju.</p>
-    </div><a class="btn" href="team-register.html">ZGŁOŚ DRUŻYNĘ →</a></div>
+    </div><a class="btn" href="register.html">ZGŁOŚ DRUŻYNĘ →</a></div>
     <div class="info-hero panel">
       <div class="eyebrow">DO ZOBACZENIA NA MAPACH COUNTER-STRIKE 2</div>
       <h3>IV TURNIEJ W CS</h3>
@@ -61,25 +61,25 @@
     <div class="grid2">
       <article class="panel">
         <div class="info-step">FAZA GRUPOWA</div>
-        <h3 class="info-card-title" id="infoGroupTitle">4 grupy · każdy z każdym</h3>
-        <div id="infoGroupDescription"><p>Zakładany format turnieju to 16 drużyn podzielonych na cztery grupy. W każdej grupie drużyny rozgrywają mecze systemem każdy z każdym.</p>
+        <h3 class="info-card-title">4 grupy · każdy z każdym</h3>
+        <p>Zakładany format turnieju to 16 drużyn podzielonych na cztery grupy. W każdej grupie drużyny rozgrywają mecze systemem każdy z każdym.</p>
         <ul class="info-list">
           <li>Mecze BO2 – rozgrywane są dwie mapy.</li>
           <li>Za wygraną mapę drużyna otrzymuje 1 punkt.</li>
           <li>Przy remisie na mapie każda drużyna otrzymuje po 1 punkcie.</li>
           <li>Dwie najlepsze drużyny z każdej grupy awansują do fazy pucharowej.</li>
-        </ul></div>
+        </ul>
       </article>
       <article class="panel">
         <div class="info-step">FAZA PUCHAROWA</div>
-        <h3 class="info-card-title" id="infoPlayoffTitle">Play-offy BO3</h3>
-        <div id="infoPlayoffDescription"><p>W fazie pucharowej mecze rozgrywane są do dwóch wygranych map (BO3).</p>
+        <h3 class="info-card-title">Play-offy BO3</h3>
+        <p>W fazie pucharowej mecze rozgrywane są do dwóch wygranych map (BO3).</p>
         <ul class="info-list">
           <li>Ćwierćfinały: zwycięzcy grup grają z wicemistrzami grup przeciwnych (A1–B2, B1–A2 itd.).</li>
           <li>Następnie rozgrywane są półfinały.</li>
           <li>Przegrani półfinałów grają o 3. miejsce.</li>
           <li>Zwycięzcy półfinałów spotykają się w finale.</li>
-        </ul></div>
+        </ul>
       </article>
     </div>
     <article class="panel info-panel-spaced">
@@ -119,74 +119,51 @@
       <article class="panel">
         <h3 class="info-card-title">Nagrody drużynowe</h3>
         <div class="info-prizes">
-          <div><span>1. miejsce</span><strong>110 zł / zawodnika</strong></div>
-          <div><span>2. miejsce</span><strong>60 zł / zawodnika</strong></div>
+          <div><span>1. miejsce</span><strong>100 zł / zawodnika</strong></div>
+          <div><span>2. miejsce</span><strong>55 zł / zawodnika</strong></div>
           <div><span>3. miejsce</span><strong>40 zł / zawodnika</strong></div>
         </div>
-        <p class="note">* pula nagród dla wszystkich medalistów wzrosła o 10zł dla każdego z piętnastu medalistów.</p>
       </article>
     </div>
     <article class="panel info-panel-spaced">
       <h3 class="info-card-title">Nagrody indywidualne</h3>
       <div class="info-prizes">
-        <div><span>MVP turnieju</span><strong>70 zł</strong></div>
-        <div><span>Nagroda publiczności</span><strong>70 zł</strong></div>
+        <div><span>MVP turnieju</span><strong>60 zł</strong></div>
+        <div><span>Nagroda publiczności</span><strong>60 zł</strong></div>
       </div>
       <p class="note">MVP otrzymuje zawodnik z największą liczbą wyróżnień MVP rund podczas meczów. W głosowaniu na nagrodę publiczności biorą udział widzowie transmisji (nie zawodnicy); po każdym spotkaniu mogą oddać jeden głos. Głosować mogą osoby obserwujące kanał od co najmniej 3 miesięcy.</p>
     </article>
   </section>
 
   <section class="info-section">
-    <div class="head"><div><div class="eyebrow">05 · TRANSMISJE</div><h2>ZASADY STREAMOWANIA</h2></div></div>
-    <article class="panel">
-      <ul class="info-list">
-        <li>Każda transmisja meczu musi być prowadzona z opóźnieniem (delayem) wynoszącym minimum 2 minuty względem rozgrywki.</li>
-        <li><div class="iv-inline-info-1"><span class="iv-inline-info-2">Podczas całej transmisji musi być widoczny baner turnieju. Baner powinien znajdować się w widocznym miejscu transmisji, np. jako element overlay.</span><a class="btn iv-inline-info-3" href="assets/turniej-banner.png" download="baner-turnieju.png">POBIERZ BANER ↓</a></div></li>
-        <li>Osoba prowadząca transmisję odpowiada za zachowanie wymaganego opóźnienia oraz obecność i widoczność banera turnieju.</li>
-      </ul>
-      <div class="notice">Nieprzestrzeganie zasad streamowania może skutkować konsekwencjami ze strony organizatora.</div>
-    </article>
-  </section>
-
-  <section class="info-section">
-    <div class="head"><div><div class="eyebrow">06 · KONTAKT</div><h2>MASZ PYTANIA?</h2></div></div>
+    <div class="head"><div><div class="eyebrow">05 · KONTAKT</div><h2>MASZ PYTANIA?</h2></div></div>
     <div class="twitch">
       <div><h3>BLAZEPL007</h3><p>W sprawach zgłoszeń, zmian w składzie i organizacji meczów skontaktuj się z organizatorem przez Discord, Steam lub stronę BlazePL007 na Facebooku.</p></div>
       <a class="btn" href="https://www.twitch.tv/blazepl007" target="_blank" rel="noopener">TWITCH BLAZEPL007 ↗</a>
     </div>
   </section>
 </main>
-<script>
-(async()=>{
-  const groupTitle=document.getElementById('infoGroupTitle');
-  const groupDescription=document.getElementById('infoGroupDescription');
-  const playoffTitle=document.getElementById('infoPlayoffTitle');
-  const playoffDescription=document.getElementById('infoPlayoffDescription');
-  if(!groupTitle||!groupDescription||!playoffTitle||!playoffDescription||!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY)return;
-  try{
-    const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-    const {data,error}=await db.from('tournament_state').select('state').eq('id',1).maybeSingle();
-    if(error)throw error;
-    const count=Number(data?.state?.teamCount)||16;
-    const groups=count/4, groupMatches=groups*6;
-    const qualifiers=count===12?8:count===8?4:count/2;
-    const groupLabel=`${groups} ${groups===1?'grupa':groups===2||groups===3||groups===4?'grupy':'grup'} po 4`;
-    let qualification='Dwie najlepsze drużyny z każdej grupy awansują do fazy pucharowej.';
-    let playoffLabel='Ćwierćfinały';
-    let playoffDetails='';
-    if(count===8){qualification='Dwie najlepsze drużyny z każdej grupy awansują do półfinałów.';playoffLabel='Półfinały';playoffDetails='<li>Półfinały: A1–B2 oraz B1–A2.</li><li>Zwycięzcy półfinałów grają w finale.</li><li>Przegrani półfinałów grają o 3. miejsce.</li>';}
-    else if(count===12){qualification='Dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc (łącznie 8 zespołów) awansują do fazy pucharowej.';playoffDetails='<li>Do ćwierćfinałów awansuje 8 drużyn: TOP 2 z każdej grupy oraz 2 najlepsze drużyny z 3. miejsc.</li><li>Dwie najlepsze drużyny z 3. miejsc są porównywane według punktów, bilansu rund i liczby wygranych rund.</li><li>Rozstawienie ćwierćfinałów jest ustalane na podstawie wyników fazy grupowej.</li><li>Zwycięzcy ćwierćfinałów awansują do półfinałów.</li><li>Przegrani półfinałów grają o 3. miejsce, a zwycięzcy w finale.</li>';}
-    else if(count===32){playoffLabel='1/8 finału i dalsze rundy';playoffDetails='<li>Do 1/8 finału awansują po dwie najlepsze drużyny z każdej grupy.</li><li>Następnie rozgrywane są ćwierćfinały i półfinały.</li><li>Przegrani półfinałów grają o 3. miejsce, a zwycięzcy w finale.</li>';}
-    else{playoffDetails='<li>Ćwierćfinały: zwycięzcy grup grają z wicemistrzami grup przeciwnych.</li><li>Zwycięzcy ćwierćfinałów awansują do półfinałów.</li><li>Przegrani półfinałów grają o 3. miejsce.</li><li>Zwycięzcy półfinałów spotykają się w finale.</li>';}
-    groupTitle.innerHTML=count!==16?`<s>4 GRUPY</s> · ${groups} ${groups===1?'GRUPA':groups===2||groups===3||groups===4?'GRUPY':'GRUP'} · KAŻDY Z KAŻDYM`:`4 GRUPY · KAŻDY Z KAŻDYM`;
-    const formatChangeNote=count!==16?`<p><s>Pierwotnie zakładany format: 16 drużyn podzielonych na 4 grupy.</s></p><p class="note">Z powodu liczby zgłoszonych drużyn format turnieju został zmieniony z 16 na ${count} drużyn.</p>`:'';
-    groupDescription.innerHTML=`${formatChangeNote}<p>Turniej obejmuje ${count} drużyn podzielonych na ${groups} grup. W każdej grupie drużyny rozgrywają mecze systemem każdy z każdym.</p><ul class="info-list"><li>Mecze BO2 – rozgrywane są dwie mapy.</li><li>Za wygraną mapę drużyna otrzymuje 1 punkt.</li><li>Przy remisie na mapie każda drużyna otrzymuje po 1 punkcie.</li><li>${qualification}</li><li>Łącznie w fazie grupowej: ${groupMatches} meczów.</li></ul>`;
-    playoffTitle.textContent=playoffLabel+' · '+qualifiers+' drużyn';
-    playoffDescription.innerHTML=`<p>W fazie pucharowej mecze rozgrywane są do dwóch wygranych map (BO3).</p><ul class="info-list">${playoffDetails}</ul>`;
-  }catch(e){console.warn('Nie udało się zaktualizować formatu w informacjach:',e);}
-})();
-
-</script>
 <footer><div class="wrap foot"><span>© 2026 BLAZEPL007 · IV TURNIEJ CS</span><span>Counter-Strike 2 · Informacje i regulamin</span></div></footer>
-
+<style>
+.info-page{padding-bottom:20px}
+.info-hero{padding:28px;margin-top:12px;border-color:#8a4b16;background:linear-gradient(125deg,#2b1a0d,#17171d 68%)}
+.info-hero h3{font-size:clamp(34px,5vw,54px);margin:13px 0;color:#ffad24}
+.info-hero p{max-width:760px;color:#d4c8b8;line-height:1.7;font-size:13px}
+.info-date-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.info-date-grid div{padding:13px;background:#0d0d11;border:1px solid #60401f}
+.info-date-grid small{display:block;color:#e5a03a;font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.info-date-grid strong{font-size:12px;line-height:1.5}
+.info-section{padding-top:18px}
+.info-card-title{font-size:25px;margin-bottom:13px;color:#ffad24}
+.info-step{font-size:9px;font-weight:900;letter-spacing:2px;color:#e9a03a;margin-bottom:10px}
+.info-list{padding-left:19px;margin:10px 0;color:#d0c9c0;font-size:12px;line-height:1.8}
+.info-list li{padding-left:4px;margin:5px 0}
+.info-panel-spaced{margin-top:14px}
+.info-prizes{display:grid;gap:0}
+.info-prizes div{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #ffffff18;font-size:12px}
+.info-prizes div:last-child{border-bottom:0}
+.info-prizes strong{color:#ffad24;text-align:right}
+@media(max-width:850px){.info-date-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.info-date-grid{grid-template-columns:1fr}.info-hero{padding:18px}.info-prizes div{align-items:flex-start;flex-direction:column;gap:5px}.info-prizes strong{text-align:left}}
+</style>
 </body></html>
