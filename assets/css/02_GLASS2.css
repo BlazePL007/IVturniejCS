@@ -845,3 +845,61 @@ main.wrap{
   .group-table td{padding:8px 4px!important}
   .rounds .round{padding:10px!important}
 }
+
+
+/* =========================================================
+   GLASS 2 — POPRAWKI NA WERSJI PUBLICZNEJ
+   Oparte na aktualnym 02_GLASS2(2).css.
+   ========================================================= */
+
+/* HERO: nie obcinaj dolnej części polskich znaków (np. „ę”).
+   Zostawiamy tę samą wielkość i położenie nagłówka. */
+.hero h1{
+  line-height:1.02!important;
+  padding-top:.02em!important;
+  padding-bottom:.08em!important;
+  overflow:visible!important;
+}
+.hero h1 span{
+  display:inline-block;
+  padding-bottom:.025em;
+}
+
+/* Baner: powiększenie samego obrazka, a nie całej kolumny,
+   dzięki czemu nie przesuwamy pozostałych elementów hero. */
+.hero-art{
+  overflow:visible!important;
+}
+.hero-banner-img{
+  display:block;
+  width:100%;
+  height:auto;
+  transform:scale(1.045);
+  transform-origin:center center;
+}
+
+/* Wyniki i terminarz: subtelnie większe komórki tabel.
+   Nie zmieniamy szerokości kolumn ani układu strony. */
+main.wrap table td,
+main.wrap table th{
+  padding:12px 9px!important;
+}
+main.wrap table td{
+  line-height:1.35!important;
+}
+
+/* Mniejsze ekrany: baner bez skalowania poza dostępną szerokość,
+   tabele zachowują kompaktowe odstępy. */
+@media(max-width:760px){
+  .hero h1{
+    line-height:1.04!important;
+    padding-bottom:.06em!important;
+  }
+  .hero-banner-img{
+    transform:none!important;
+  }
+  main.wrap table td,
+  main.wrap table th{
+    padding:9px 6px!important;
+  }
+}
