@@ -903,3 +903,111 @@ main.wrap table td{
     padding:9px 6px!important;
   }
 }
+
+
+/* =========================================================
+   PUBLICZNA WERSJA — KOREKTA HERO, WYNIKÓW I TERMINARZA
+   Selektory potwierdzone w home.html oraz tournament.js.
+   ========================================================= */
+
+/* Nagłówek: Barlow Condensed potrzebuje większej wysokości linii,
+   żeby dolne znaki, szczególnie „ę”, nie były przycinane. */
+.iv-page-home .hero h1,
+.hero h1{
+  line-height:1.08!important;
+  padding-top:.025em!important;
+  padding-bottom:.10em!important;
+  overflow:visible!important;
+}
+.iv-page-home .hero h1 span,
+.hero h1 span{
+  display:inline-block;
+  padding-bottom:.035em;
+}
+
+/* Baner: zwiększamy realnie jego udział w siatce hero.
+   Nie używamy transform na obrazku, więc nie jest przycinany. */
+.iv-page-home .hero{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  gap:clamp(28px,3.5vw,50px)!important;
+}
+.iv-page-home .hero-art{
+  width:100%!important;
+  min-width:0!important;
+}
+.iv-page-home .hero-banner-img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  transform:none!important;
+}
+
+/* Wyniki fazy grupowej — dokładne klasy generowane przez tournament.js. */
+#tournamentPublic .group-tables{
+  gap:20px!important;
+}
+#tournamentPublic .group-table{
+  padding:25px!important;
+}
+#tournamentPublic .group-table h3{
+  margin-bottom:18px!important;
+}
+#tournamentPublic .group-table table{
+  font-size:14px!important;
+}
+#tournamentPublic .group-table th{
+  font-size:12px!important;
+  padding:15px 8px!important;
+}
+#tournamentPublic .group-table td{
+  font-size:13px!important;
+  padding:15px 8px!important;
+}
+#tournamentPublic .group-table tbody tr{
+  height:49px!important;
+}
+
+/* Terminarz / faza pucharowa — nieznacznie większe karty spotkań. */
+#tournamentPublic .playoff-rounds{
+  gap:18px!important;
+}
+#tournamentPublic .playoff-round{
+  padding:18px!important;
+}
+#tournamentPublic .playoff-round .results{
+  gap:13px!important;
+}
+#tournamentPublic .playoff-round .result{
+  padding:17px!important;
+  min-height:84px!important;
+}
+#tournamentPublic .playoff-round .result strong{
+  font-size:13px!important;
+}
+
+/* Na mniejszych ekranach utrzymujemy pojedynczą kolumnę i kompaktowe tabele. */
+@media(max-width:760px){
+  .iv-page-home .hero{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:25px!important;
+  }
+  .iv-page-home .hero h1,
+  .hero h1{
+    line-height:1.08!important;
+    padding-bottom:.08em!important;
+  }
+  #tournamentPublic .group-table{
+    padding:17px!important;
+  }
+  #tournamentPublic .group-table th{
+    padding:10px 5px!important;
+    font-size:11px!important;
+  }
+  #tournamentPublic .group-table td{
+    padding:10px 5px!important;
+    font-size:12px!important;
+  }
+  #tournamentPublic .playoff-round{
+    padding:14px!important;
+  }
+}
