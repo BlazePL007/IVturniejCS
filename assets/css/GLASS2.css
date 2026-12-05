@@ -1223,3 +1223,46 @@ main.wrap table td{
     width: 38% !important;
   }
 }
+
+/* =========================================================
+   GLASS 2 — OSTATNIE POPRAWKI: FACEIT + TERMINARZ
+   Zmiany dotyczą wyłącznie motywu Glass 2.
+   ========================================================= */
+
+/* FACEIT: dodatkowy odstęp między przypiętym dockiem a głównym oknem. */
+.faceit-page{
+  padding-top:82px!important;
+}
+
+/* TERMINARZ: wynik meczu ma mieścić się w karcie bez poziomego scrolla. */
+#tournamentPublic .group-matches-panel,
+#tournamentPublic .group-matches-panel .results,
+#tournamentPublic .group-matches-panel .result{
+  min-width:0!important;
+  max-width:100%!important;
+}
+#tournamentPublic .group-matches-panel .results{
+  width:100%!important;
+  overflow-x:hidden!important;
+}
+#tournamentPublic .group-matches-panel .result{
+  width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+#tournamentPublic .group-matches-panel .result > div:first-child{
+  min-width:0!important;
+  max-width:100%!important;
+}
+#tournamentPublic .group-matches-panel .result-teams{
+  min-width:0!important;
+  max-width:100%!important;
+  flex-wrap:wrap!important;
+  overflow:visible!important;
+}
+#tournamentPublic .group-matches-panel .result-scoreblock{
+  min-width:0!important;
+  max-width:100%!important;
+  flex-shrink:1!important;
+  overflow-wrap:anywhere!important;
+}
