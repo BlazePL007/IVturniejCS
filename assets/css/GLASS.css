@@ -223,10 +223,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan)!important;out
   .site-nav .nav-actions{flex:0 0 auto!important;margin-left:auto!important}
 }
 
-
-
-
-/* ARCHIWUM*/
+/* ARCHIWUM: szerszy obszar treści i tabela dopasowana do szerokości
+   ekranu — bez poziomego przewijania. */
 body:has(.archive-edition-head) .wrap,
 body:has(.archive-edition-card) .wrap{
   max-width:1500px!important;
@@ -300,7 +298,7 @@ body:has(.archive-edition-card) td:nth-child(4){width:15%}
 
 
 /* =========================================================
-  DRABINKA: WIĘKSZY ODSTĘP BRAND / MENU / KONTO
+   DRABINKA: WIĘKSZY ODSTĘP BRAND / MENU / KONTO
    Zakres wyłącznie podstrony Drabinka (bracket.html).
    ========================================================= */
 @media(min-width:1101px){
@@ -325,4 +323,62 @@ body:has(.archive-edition-card) td:nth-child(4){width:15%}
     margin-left:clamp(10px,1.2vw,20px)!important;
     gap:10px!important;
   }
+}
+
+
+/* =========================================================
+   ARCHIWUM: SZERSZA TABELA BEZ POZIOMEGO SCROLLA
+   Dotyczy wyłącznie podstrony archive.html.
+   ========================================================= */
+body.iv-page-archive main.wrap,
+body.iv-page-archive main.wrap > section,
+body.iv-page-archive #archiveContent,
+body.iv-page-archive #archiveContent > .panel{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+body.iv-page-archive main.wrap{
+  width:min(96vw,1780px)!important;
+  max-width:1780px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.iv-page-archive .table-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+}
+body.iv-page-archive .tourney-content{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+body.iv-page-archive .tourney-content table{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  table-layout:fixed!important;
+}
+body.iv-page-archive .tourney-content th,
+body.iv-page-archive .tourney-content td{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+/* Tabela drużyn: więcej miejsca na rezerwowych i długie składy. */
+body.iv-page-archive .tourney-content th:nth-child(1),
+body.iv-page-archive .tourney-content td:nth-child(1){width:17%!important}
+body.iv-page-archive .tourney-content th:nth-child(2),
+body.iv-page-archive .tourney-content td:nth-child(2){width:12%!important}
+body.iv-page-archive .tourney-content th:nth-child(3),
+body.iv-page-archive .tourney-content td:nth-child(3){width:48%!important}
+body.iv-page-archive .tourney-content th:nth-child(4),
+body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
+@media(max-width:760px){
+  body.iv-page-archive main.wrap{width:100%!important;max-width:100%!important}
+  body.iv-page-archive .tourney-content th,
+  body.iv-page-archive .tourney-content td{font-size:11px!important;padding:8px 6px!important}
 }
