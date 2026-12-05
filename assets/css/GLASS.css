@@ -222,3 +222,83 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan)!important;out
   }
   .site-nav .nav-actions{flex:0 0 auto!important;margin-left:auto!important}
 }
+
+
+/* =========================================================
+   GLASS 1 — POPRAWKI ARCHIWUM + NAVBAR NA PODSTRONIE FACEIT
+   Bez zmian w wyglądzie pozostałych przycisków nawigacji.
+   ========================================================= */
+
+/* ARCHIWUM: szerszy obszar treści i tabela dopasowana do szerokości
+   ekranu — bez poziomego przewijania. */
+body:has(.archive-edition-head) .wrap,
+body:has(.archive-edition-card) .wrap{
+  max-width:1500px!important;
+  width:100%!important;
+}
+body:has(.archive-edition-head) .table-scroll,
+body:has(.archive-edition-card) .table-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+}
+body:has(.archive-edition-head) table,
+body:has(.archive-edition-card) table{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+}
+body:has(.archive-edition-head) th,
+body:has(.archive-edition-head) td,
+body:has(.archive-edition-card) th,
+body:has(.archive-edition-card) td{
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+body:has(.archive-edition-head) th:nth-child(1),
+body:has(.archive-edition-head) td:nth-child(1),
+body:has(.archive-edition-card) th:nth-child(1),
+body:has(.archive-edition-card) td:nth-child(1){width:18%}
+body:has(.archive-edition-head) th:nth-child(2),
+body:has(.archive-edition-head) td:nth-child(2),
+body:has(.archive-edition-card) th:nth-child(2),
+body:has(.archive-edition-card) td:nth-child(2){width:13%}
+body:has(.archive-edition-head) th:nth-child(3),
+body:has(.archive-edition-head) td:nth-child(3),
+body:has(.archive-edition-card) th:nth-child(3),
+body:has(.archive-edition-card) td:nth-child(3){width:54%}
+body:has(.archive-edition-head) th:nth-child(4),
+body:has(.archive-edition-head) td:nth-child(4),
+body:has(.archive-edition-card) th:nth-child(4),
+body:has(.archive-edition-card) td:nth-child(4){width:15%}
+
+/* FACEIT: korekta odstępów wyłącznie w navbarze tej podstrony.
+   Nie zmieniamy kolorów, kształtów ani typografii pozostałych linków. */
+@media(min-width:1101px){
+  body:has(.faceit-page) #site-navbar .site-nav .inner{
+    gap:clamp(10px,1vw,16px)!important;
+  }
+  body:has(.faceit-page) #site-navbar .site-nav .brand{
+    flex:0 0 auto!important;
+    margin-right:clamp(4px,.5vw,9px)!important;
+  }
+  body:has(.faceit-page) #site-navbar .site-nav .brand .logo{
+    flex:0 0 40px!important;
+    width:40px!important;
+    height:40px!important;
+  }
+  body:has(.faceit-page) #site-navbar .site-nav .navlinks{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    justify-content:center!important;
+    gap:2px!important;
+  }
+  body:has(.faceit-page) #site-navbar .site-nav .nav-actions{
+    flex:0 0 auto!important;
+    margin-left:clamp(8px,1vw,14px)!important;
+    gap:8px!important;
+  }
+}
