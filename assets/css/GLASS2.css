@@ -1266,3 +1266,28 @@ main.wrap table td{
   flex-shrink:1!important;
   overflow-wrap:anywhere!important;
 }
+
+
+/* GLASS 2 — podświetlenie elementów navbaru takie jak przy przyciskach strony.
+   Tylko efekt hover/focus; bez zmiany rozmiarów i rozmieszczenia menu. */
+#site-navbar .site-nav .navlinks a{
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  transition:color .18s ease,background .18s ease,border-color .18s ease,
+             box-shadow .18s ease,transform .18s ease!important;
+}
+#site-navbar .site-nav .navlinks a:hover,
+#site-navbar .site-nav .navlinks a:focus-visible{
+  color:#fff!important;
+  background:rgba(255,145,35,.12)!important;
+  border-color:rgba(255,157,65,.42)!important;
+  box-shadow:0 5px 16px rgba(216,91,8,.18),inset 0 1px rgba(255,190,115,.08)!important;
+  transform:translateY(-2px)!important;
+}
+#site-navbar .site-nav .nav-actions .btn:hover,
+#site-navbar .site-nav .nav-actions a:hover,
+#site-navbar .site-nav .nav-actions button:hover{
+  filter:brightness(1.12)!important;
+  box-shadow:0 9px 24px rgba(216,91,8,.25)!important;
+  transform:translateY(-2px)!important;
+}
