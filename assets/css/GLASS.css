@@ -194,137 +194,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan)!important;out
 
 
 
-/* NAVBAR PATCH — desktop bez zawijania menu do drugiego wiersza */
-@media(min-width:901px){
+/* =========================================================
+   NAVBAR — JEDEN, RÓWNY UKŁAD NA WSZYSTKICH PODSTRONACH
+   Odstępy wzorowane na widoku Archiwum. Bez wyjątków dla
+   Drabinki, Drużyn, FACEIT ani stanu zalogowania.
+   ========================================================= */
+@media(min-width:1101px){
   .site-nav .inner{
+    display:flex!important;
     flex-wrap:nowrap!important;
-    gap:clamp(8px,1.25vw,18px)!important;
+    align-items:center!important;
+    gap:clamp(8px,1vw,14px)!important;
   }
-  .site-nav .brand,
-  .site-nav .navlinks,
-  .site-nav .nav-actions{
-    flex-wrap:nowrap!important;
-    min-width:0!important;
+  .site-nav .brand{
+    flex:0 0 auto!important;
+    min-width:max-content!important;
+    margin-right:clamp(2px,.35vw,7px)!important;
   }
-  .site-nav .brand{flex:0 0 auto!important}
   .site-nav .navlinks{
     display:flex!important;
     flex:1 1 auto!important;
-    white-space:nowrap!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
     justify-content:center!important;
-    gap:clamp(3px,.55vw,9px)!important;
+    gap:clamp(2px,.35vw,6px)!important;
+    white-space:nowrap!important;
   }
   .site-nav .navlinks a{
-    white-space:nowrap!important;
-    padding-left:clamp(6px,.7vw,11px)!important;
-    padding-right:clamp(6px,.7vw,11px)!important;
-    font-size:clamp(10px,.82vw,13px)!important;
-  }
-  .site-nav .nav-actions{flex:0 0 auto!important;margin-left:auto!important}
-}
-
-/* ARCHIWUM: szerszy obszar treści i tabela dopasowana do szerokości
-   ekranu — bez poziomego przewijania. */
-body:has(.archive-edition-head) .wrap,
-body:has(.archive-edition-card) .wrap{
-  max-width:1500px!important;
-  width:100%!important;
-}
-body:has(.archive-edition-head) .table-scroll,
-body:has(.archive-edition-card) .table-scroll{
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  overflow-x:hidden!important;
-}
-body:has(.archive-edition-head) table,
-body:has(.archive-edition-card) table{
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  table-layout:fixed!important;
-}
-body:has(.archive-edition-head) th,
-body:has(.archive-edition-head) td,
-body:has(.archive-edition-card) th,
-body:has(.archive-edition-card) td{
-  min-width:0!important;
-  overflow-wrap:anywhere!important;
-  word-break:normal!important;
-}
-body:has(.archive-edition-head) th:nth-child(1),
-body:has(.archive-edition-head) td:nth-child(1),
-body:has(.archive-edition-card) th:nth-child(1),
-body:has(.archive-edition-card) td:nth-child(1){width:18%}
-body:has(.archive-edition-head) th:nth-child(2),
-body:has(.archive-edition-head) td:nth-child(2),
-body:has(.archive-edition-card) th:nth-child(2),
-body:has(.archive-edition-card) td:nth-child(2){width:13%}
-body:has(.archive-edition-head) th:nth-child(3),
-body:has(.archive-edition-head) td:nth-child(3),
-body:has(.archive-edition-card) th:nth-child(3),
-body:has(.archive-edition-card) td:nth-child(3){width:54%}
-body:has(.archive-edition-head) th:nth-child(4),
-body:has(.archive-edition-head) td:nth-child(4),
-body:has(.archive-edition-card) th:nth-child(4),
-body:has(.archive-edition-card) td:nth-child(4){width:15%}
-
-/* FACEIT */
-@media(min-width:1101px){
-  body:has(.faceit-page) #site-navbar .site-nav .inner{
-    gap:clamp(10px,1vw,16px)!important;
-  }
-  body:has(.faceit-page) #site-navbar .site-nav .brand{
-    flex:0 0 auto!important;
-    margin-right:clamp(4px,.5vw,9px)!important;
-  }
-  body:has(.faceit-page) #site-navbar .site-nav .brand .logo{
-    flex:0 0 40px!important;
-    width:40px!important;
-    height:40px!important;
-  }
-  body:has(.faceit-page) #site-navbar .site-nav .navlinks{
-    flex:1 1 auto!important;
+    flex:0 1 auto!important;
     min-width:0!important;
-    justify-content:center!important;
-    gap:2px!important;
+    white-space:nowrap!important;
+    padding:11px clamp(6px,.55vw,9px)!important;
+    font-size:clamp(9px,.72vw,11px)!important;
   }
-  body:has(.faceit-page) #site-navbar .site-nav .nav-actions{
+  .site-nav .nav-actions{
+    display:flex!important;
     flex:0 0 auto!important;
-    margin-left:clamp(8px,1vw,14px)!important;
+    align-items:center!important;
     gap:8px!important;
+    margin-left:clamp(4px,.6vw,10px)!important;
   }
 }
-
-
-/* =========================================================
-   DRABINKA: WIĘKSZY ODSTĘP BRAND / MENU / KONTO
-   Zakres wyłącznie podstrony Drabinka (bracket.html).
-   ========================================================= */
-@media(min-width:1101px){
-  body.iv-page-bracket #site-navbar .site-nav .inner{
-    gap:clamp(14px,1.45vw,24px)!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .brand{
-    flex:0 0 auto!important;
-    margin-right:clamp(8px,1vw,16px)!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .navlinks{
-    flex:1 1 auto!important;
-    min-width:0!important;
-    justify-content:center!important;
-    gap:clamp(5px,.65vw,11px)!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .navlinks a{
-    white-space:nowrap!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .nav-actions{
-    flex:0 0 auto!important;
-    margin-left:clamp(10px,1.2vw,20px)!important;
-    gap:10px!important;
-  }
-}
-
 
 /* =========================================================
    ARCHIWUM: SZERSZA TABELA BEZ POZIOMEGO SCROLLA
@@ -381,145 +292,4 @@ body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
   body.iv-page-archive main.wrap{width:100%!important;max-width:100%!important}
   body.iv-page-archive .tourney-content th,
   body.iv-page-archive .tourney-content td{font-size:11px!important;padding:8px 6px!important}
-}
-
-
-/* =========================================================
-   NAVBAR — POPRAWKA PO ZALOGOWANIU + DRUŻYNY + REJESTRACJA
-   Tylko układ na podstronach wskazanych przez użytkownika.
-   Nie zmienia wyglądu ani kolejności linków.
-   ========================================================= */
-@media (min-width: 1351px){
-  body.iv-page-bracket #site-navbar .site-nav .inner,
-  body.iv-page-teams #site-navbar .site-nav .inner,
-  body.iv-page-team-register #site-navbar .site-nav .inner{
-    display:flex!important;
-    align-items:center!important;
-    flex-wrap:nowrap!important;
-    width:100%!important;
-    max-width:1780px!important;
-    gap:clamp(12px,1.05vw,20px)!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .brand,
-  body.iv-page-teams #site-navbar .site-nav .brand,
-  body.iv-page-team-register #site-navbar .site-nav .brand{
-    display:flex!important;
-    align-items:center!important;
-    flex:0 0 clamp(225px,15vw,270px)!important;
-    min-width:0!important;
-    margin:0 clamp(8px,1vw,18px) 0 0!important;
-    gap:12px!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .brand>div:last-child,
-  body.iv-page-teams #site-navbar .site-nav .brand>div:last-child,
-  body.iv-page-team-register #site-navbar .site-nav .brand>div:last-child{
-    min-width:0!important;
-    white-space:nowrap!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .navlinks,
-  body.iv-page-teams #site-navbar .site-nav .navlinks,
-  body.iv-page-team-register #site-navbar .site-nav .navlinks{
-    display:flex!important;
-    flex:1 1 0!important;
-    min-width:0!important;
-    flex-wrap:nowrap!important;
-    align-items:center!important;
-    justify-content:space-evenly!important;
-    gap:clamp(2px,.35vw,7px)!important;
-    overflow:visible!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .navlinks a,
-  body.iv-page-teams #site-navbar .site-nav .navlinks a,
-  body.iv-page-team-register #site-navbar .site-nav .navlinks a{
-    flex:0 1 auto!important;
-    min-width:0!important;
-    padding:10px clamp(5px,.55vw,10px)!important;
-    font-size:clamp(9px,.68vw,12px)!important;
-    letter-spacing:.045em!important;
-    white-space:nowrap!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .nav-actions,
-  body.iv-page-teams #site-navbar .site-nav .nav-actions,
-  body.iv-page-team-register #site-navbar .site-nav .nav-actions{
-    display:flex!important;
-    flex:0 0 auto!important;
-    align-items:center!important;
-    justify-content:flex-end!important;
-    gap:8px!important;
-    margin:0 0 0 clamp(8px,.8vw,15px)!important;
-    white-space:nowrap!important;
-  }
-
-  body.iv-page-bracket #site-navbar .site-nav .nav-actions .btn,
-  body.iv-page-teams #site-navbar .site-nav .nav-actions .btn,
-  body.iv-page-team-register #site-navbar .site-nav .nav-actions .btn{
-    flex:0 0 auto!important;
-    white-space:nowrap!important;
-    padding:11px clamp(12px,.9vw,17px)!important;
-  }
-}
-
-/* Przy szerokości pośredniej menu przechodzi w czytelny układ rozwijany,
-   zamiast nachodzić na logo lub przyciski konta. */
-@media (min-width:761px) and (max-width:1350px){
-  body.iv-page-bracket #site-navbar .site-nav .inner,
-  body.iv-page-teams #site-navbar .site-nav .inner,
-  body.iv-page-team-register #site-navbar .site-nav .inner{
-    display:flex!important;
-    flex-wrap:wrap!important;
-    gap:10px 16px!important;
-    padding-top:10px!important;
-    padding-bottom:10px!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .brand,
-  body.iv-page-teams #site-navbar .site-nav .brand,
-  body.iv-page-team-register #site-navbar .site-nav .brand{
-    flex:0 1 auto!important;
-    margin-right:0!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .nav-toggle,
-  body.iv-page-teams #site-navbar .site-nav .nav-toggle,
-  body.iv-page-team-register #site-navbar .site-nav .nav-toggle{
-    display:block!important;
-    margin-left:auto!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .navlinks,
-  body.iv-page-teams #site-navbar .site-nav .navlinks,
-  body.iv-page-team-register #site-navbar .site-nav .navlinks{
-    display:none!important;
-    order:3!important;
-    flex:0 0 100%!important;
-    width:100%!important;
-    flex-direction:column!important;
-    align-items:stretch!important;
-    gap:4px!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav.menu-open .navlinks,
-  body.iv-page-teams #site-navbar .site-nav.menu-open .navlinks,
-  body.iv-page-team-register #site-navbar .site-nav.menu-open .navlinks{
-    display:flex!important;
-  }
-  body.iv-page-bracket #site-navbar .site-nav .nav-actions,
-  body.iv-page-teams #site-navbar .site-nav .nav-actions,
-  body.iv-page-team-register #site-navbar .site-nav .nav-actions{
-    flex:0 0 auto!important;
-    margin-left:0!important;
-  }
-}
-
-/* Rejestracja drużyny: navbar ma pozostać niezależny od szerokiej siatki formularza. */
-body.iv-page-team-register #site-navbar,
-body.iv-page-team-register #site-navbar .site-nav{
-  width:100%!important;
-  max-width:100%!important;
-  overflow:visible!important;
-}
-body.iv-page-team-register main.wrap,
-body.iv-page-team-register #teamSection{
-  min-width:0!important;
 }
