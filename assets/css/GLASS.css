@@ -382,3 +382,144 @@ body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
   body.iv-page-archive .tourney-content th,
   body.iv-page-archive .tourney-content td{font-size:11px!important;padding:8px 6px!important}
 }
+
+
+/* =========================================================
+   NAVBAR — POPRAWKA PO ZALOGOWANIU + DRUŻYNY + REJESTRACJA
+   Tylko układ na podstronach wskazanych przez użytkownika.
+   Nie zmienia wyglądu ani kolejności linków.
+   ========================================================= */
+@media (min-width: 1351px){
+  body.iv-page-bracket #site-navbar .site-nav .inner,
+  body.iv-page-teams #site-navbar .site-nav .inner,
+  body.iv-page-team-register #site-navbar .site-nav .inner{
+    display:flex!important;
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+    width:100%!important;
+    max-width:1780px!important;
+    gap:clamp(12px,1.05vw,20px)!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .brand,
+  body.iv-page-teams #site-navbar .site-nav .brand,
+  body.iv-page-team-register #site-navbar .site-nav .brand{
+    display:flex!important;
+    align-items:center!important;
+    flex:0 0 clamp(225px,15vw,270px)!important;
+    min-width:0!important;
+    margin:0 clamp(8px,1vw,18px) 0 0!important;
+    gap:12px!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .brand>div:last-child,
+  body.iv-page-teams #site-navbar .site-nav .brand>div:last-child,
+  body.iv-page-team-register #site-navbar .site-nav .brand>div:last-child{
+    min-width:0!important;
+    white-space:nowrap!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .navlinks,
+  body.iv-page-teams #site-navbar .site-nav .navlinks,
+  body.iv-page-team-register #site-navbar .site-nav .navlinks{
+    display:flex!important;
+    flex:1 1 0!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-evenly!important;
+    gap:clamp(2px,.35vw,7px)!important;
+    overflow:visible!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .navlinks a,
+  body.iv-page-teams #site-navbar .site-nav .navlinks a,
+  body.iv-page-team-register #site-navbar .site-nav .navlinks a{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    padding:10px clamp(5px,.55vw,10px)!important;
+    font-size:clamp(9px,.68vw,12px)!important;
+    letter-spacing:.045em!important;
+    white-space:nowrap!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .nav-actions,
+  body.iv-page-teams #site-navbar .site-nav .nav-actions,
+  body.iv-page-team-register #site-navbar .site-nav .nav-actions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+    margin:0 0 0 clamp(8px,.8vw,15px)!important;
+    white-space:nowrap!important;
+  }
+
+  body.iv-page-bracket #site-navbar .site-nav .nav-actions .btn,
+  body.iv-page-teams #site-navbar .site-nav .nav-actions .btn,
+  body.iv-page-team-register #site-navbar .site-nav .nav-actions .btn{
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+    padding:11px clamp(12px,.9vw,17px)!important;
+  }
+}
+
+/* Przy szerokości pośredniej menu przechodzi w czytelny układ rozwijany,
+   zamiast nachodzić na logo lub przyciski konta. */
+@media (min-width:761px) and (max-width:1350px){
+  body.iv-page-bracket #site-navbar .site-nav .inner,
+  body.iv-page-teams #site-navbar .site-nav .inner,
+  body.iv-page-team-register #site-navbar .site-nav .inner{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:10px 16px!important;
+    padding-top:10px!important;
+    padding-bottom:10px!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .brand,
+  body.iv-page-teams #site-navbar .site-nav .brand,
+  body.iv-page-team-register #site-navbar .site-nav .brand{
+    flex:0 1 auto!important;
+    margin-right:0!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .nav-toggle,
+  body.iv-page-teams #site-navbar .site-nav .nav-toggle,
+  body.iv-page-team-register #site-navbar .site-nav .nav-toggle{
+    display:block!important;
+    margin-left:auto!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .navlinks,
+  body.iv-page-teams #site-navbar .site-nav .navlinks,
+  body.iv-page-team-register #site-navbar .site-nav .navlinks{
+    display:none!important;
+    order:3!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:4px!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav.menu-open .navlinks,
+  body.iv-page-teams #site-navbar .site-nav.menu-open .navlinks,
+  body.iv-page-team-register #site-navbar .site-nav.menu-open .navlinks{
+    display:flex!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .nav-actions,
+  body.iv-page-teams #site-navbar .site-nav .nav-actions,
+  body.iv-page-team-register #site-navbar .site-nav .nav-actions{
+    flex:0 0 auto!important;
+    margin-left:0!important;
+  }
+}
+
+/* Rejestracja drużyny: navbar ma pozostać niezależny od szerokiej siatki formularza. */
+body.iv-page-team-register #site-navbar,
+body.iv-page-team-register #site-navbar .site-nav{
+  width:100%!important;
+  max-width:100%!important;
+  overflow:visible!important;
+}
+body.iv-page-team-register main.wrap,
+body.iv-page-team-register #teamSection{
+  min-width:0!important;
+}
