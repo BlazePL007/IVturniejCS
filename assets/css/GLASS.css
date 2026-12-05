@@ -302,3 +302,32 @@ body:has(.archive-edition-card) td:nth-child(4){width:15%}
     gap:8px!important;
   }
 }
+
+
+/* =========================================================
+   GLASS 1 — DRABINKA: WIĘKSZY ODSTĘP BRAND / MENU / KONTO
+   Zakres wyłącznie podstrony Drabinka (bracket.html).
+   ========================================================= */
+@media(min-width:1101px){
+  body.iv-page-bracket #site-navbar .site-nav .inner{
+    gap:clamp(14px,1.45vw,24px)!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .brand{
+    flex:0 0 auto!important;
+    margin-right:clamp(8px,1vw,16px)!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .navlinks{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    justify-content:center!important;
+    gap:clamp(5px,.65vw,11px)!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .navlinks a{
+    white-space:nowrap!important;
+  }
+  body.iv-page-bracket #site-navbar .site-nav .nav-actions{
+    flex:0 0 auto!important;
+    margin-left:clamp(10px,1.2vw,20px)!important;
+    gap:10px!important;
+  }
+}
