@@ -190,13 +190,26 @@ function buildInitialPlayoffs(){
  const standings=groupStats();
  const by=Object.fromEntries(standings.map(g=>[g.name.replace('Grupa ','').trim(),g.rows]));
  if(tournamentState.teamCount===8){return [makePlayoffMatch('SF',1,by.A[0],by.B[1]),makePlayoffMatch('SF',2,by.B[0],by.A[1])];}
- if(tournamentState.teamCount===12){
+ if(Number(tournamentState.teamCount)===12){
   const compare=(a,b)=>(b.Pkt-a.Pkt)||(b.diff-a.diff)||(b.rf-a.rf)||a.name.localeCompare(b.name,'pl');
-  const winners=standings.map(g=>({...g.rows[0],group:g.name,groupPlace:1})).sort(compare);
-  const runners=standings.map(g=>({...g.rows[1],group:g.name,groupPlace:2})).sort(compare);
-  const thirds=standings.map(g=>({...g.rows[2],group:g.name,groupPlace:3})).sort(compare).slice(0,2);
-  const seeds=[...winners,...runners,...thirds];
-  return [makePlayoffMatch('QF',1,seeds[0],seeds[7]),makePlayoffMatch('QF',2,seeds[1],seeds[6]),makePlayoffMatch('QF',3,seeds[2],seeds[5]),makePlayoffMatch('QF',4,seeds[3],seeds[4])];
+  const thirdPlaces=standings.map(g=>({...g.rows[2],group:g.name.replace(/^Grupa\\s+/i,'').trim(),groupPlace:3})).sort(compare);
+  const qualifiedThirds=thirdPlaces.slice(0,2);
+  if(qualifiedThirds.length!==2)throw new Error('Nie udało się ustalić dwóch najlepszych drużyn z 3. miejsc.');
+  const thirdByGroup=Object.fromEntries(qualifiedThirds.map(t=>[t.group,t]));
+  const a1=by.A?.[0],a2=by.A?.[1],b1=by.B?.[0],b2=by.B?.[1],c1=by.C?.[0],c2=by.C?.[1];
+  const aThird=thirdByGroup.A,bThird=thirdByGroup.B,cThird=thirdByGroup.C;
+  const leftOpponent=bThird||cThird;
+  const rightOpponent=aThird||cThird;
+  if(!a1||!a2||!b1||!b2||!c1||!c2||!leftOpponent||!rightOpponent||leftOpponent.id===rightOpponent.id)
+   throw new Error('Nie można ułożyć drabinki 12 drużyn według ustalonego schematu.');
+  // Schemat: lewa strona A1–(B3/C3), C1–A2;
+  // prawa strona B1–(A3/C3), B2–C2.
+  return [
+   makePlayoffMatch('QF',1,a1,leftOpponent),
+   makePlayoffMatch('QF',2,c1,a2),
+   makePlayoffMatch('QF',3,b1,rightOpponent),
+   makePlayoffMatch('QF',4,b2,c2)
+  ];
  }
  if(tournamentState.teamCount===16){return [makePlayoffMatch('QF',1,by.A[0],by.B[1]),makePlayoffMatch('QF',2,by.B[0],by.A[1]),makePlayoffMatch('QF',3,by.C[0],by.D[1]),makePlayoffMatch('QF',4,by.D[0],by.C[1])];}
  const out=[];const pairs=[['A','B'],['B','A'],['C','D'],['D','C'],['E','F'],['F','E'],['G','H'],['H','G']];pairs.forEach((p,i)=>out.push(makePlayoffMatch('R16',i+1,by[p[0]][0],by[p[1]][1])));return out;
@@ -208,7 +221,7 @@ function buildNextPlayoffRound(round){
  else if(round==='SF'&&!tournamentState.playoffs.some(m=>m.round==='FINAL')){const a=ordered[0],b=ordered[1];if(a&&b){next.push(makePlayoffMatch('FINAL',1,{id:a.winnerId,name:a.winnerName},{id:b.winnerId,name:b.winnerName}));next.push({id:`po_THIRD_1_${Date.now()}`,stage:'playoff',round:'THIRD',index:1,team1Id:a.loserId,team1:a.loserName,team2Id:b.loserId,team2:b.loserName,maps:[{a:null,b:null},{a:null,b:null},{a:null,b:null}],played:false,winnerId:null,winnerName:null});}}
  if(next.length)tournamentState.playoffs.push(...next);
 }
-async function finishGroupStage(){if(!canFinishGroupStage())throw new Error('Nie można zakończyć fazy grupowej: sprawdź, czy wszystkie mecze mają komplet wyników i każda grupa ma 4 drużyny.');if(!await uiConfirm('Zakończyć fazę grupową i utworzyć automatyczną drabinkę? Kolejność w tabelach zostanie zamrożona dla par play-off.'))return;tournamentState.playoffs=buildInitialPlayoffs();await saveTournament();renderTournamentAdmin();say($('#tournamentStatus'),'Faza grupowa zakończona. Utworzono drabinkę fazy pucharowej.','ok');}
+async function finishGroupStage(){if(Array.isArray(tournamentState.playoffs)&&tournamentState.playoffs.length)throw new Error('Drabinka już istnieje. Nie zostanie nadpisana, aby zachować wpisane wyniki play-off.');if(!canFinishGroupStage())throw new Error('Nie można zakończyć fazy grupowej: sprawdź, czy wszystkie mecze mają komplet wyników i każda grupa ma 4 drużyny.');if(!await uiConfirm('Zakończyć fazę grupową i utworzyć automatyczną drabinkę? Kolejność w tabelach zostanie zamrożona dla par play-off.'))return;tournamentState.playoffs=buildInitialPlayoffs();await saveTournament();renderTournamentAdmin();say($('#tournamentStatus'),'Faza grupowa zakończona. Utworzono drabinkę fazy pucharowej.','ok');}
 async function reopenGroupStage(){if(!await uiConfirm('Cofnąć zakończenie fazy grupowej? Cała drabinka i wyniki play-off zostaną usunięte.'))return;tournamentState.playoffs=[];tournamentState.playoffsClosed=false;await saveTournament();renderTournamentAdmin();say($('#tournamentStatus'),'Faza grupowa ponownie otwarta. Drabinka została usunięta.','ok');}
 function calculateFinalStandings(){const ps=tournamentState.playoffs||[];const byRound=r=>ps.filter(m=>m.round===r).sort((a,b)=>a.index-b.index);const final=byRound('FINAL')[0],third=byRound('THIRD')[0];if(!final?.winnerId||!third?.winnerId)throw new Error('Brakuje rozstrzygniętego finału lub meczu o 3. miejsce.');const out=[{place:1,teamId:final.winnerId,name:final.winnerName},{place:2,teamId:final.loserId,name:final.loserName},{place:3,teamId:third.winnerId,name:third.winnerName},{place:4,teamId:third.loserId,name:third.loserName}];const qf=byRound('QF'),r16=byRound('R16');qf.forEach(m=>{if(m.loserId)out.push({place:0,teamId:m.loserId,name:m.loserName,_tier:5})});r16.forEach(m=>{if(m.loserId)out.push({place:0,teamId:m.loserId,name:m.loserName,_tier:9})});const placed=new Set(out.map(x=>x.teamId));const groupRows=groupStats().flatMap(g=>g.rows.map((r,i)=>({...r,group:g.name,groupPlace:i+1}))).filter(r=>!placed.has(r.id));groupRows.sort((a,b)=>a.groupPlace-b.groupPlace||b.Pkt-a.Pkt||b.diff-a.diff||b.rf-a.rf||a.name.localeCompare(b.name,'pl'));groupRows.forEach(r=>out.push({place:0,teamId:r.id,name:r.name,_tier:r.groupPlace<=2?99:17+r.groupPlace}));const eliminated=out.filter(x=>!x.place).sort((a,b)=>(a._tier||99)-(b._tier||99));eliminated.forEach((x,i)=>x.place=i+5);return out.sort((a,b)=>a.place-b.place).map(({place,teamId,name})=>({place,teamId,name}));}
 async function closePlayoffStage(){const ps=Array.isArray(tournamentState.playoffs)?tournamentState.playoffs:[];if(!ps.length)throw new Error('Nie utworzono jeszcze drabinki.');if(ps.some(m=>!m.played||!m.winnerId))throw new Error('Nie można zamknąć fazy pucharowej: najpierw wpisz wyniki wszystkich meczów, w tym finału i meczu o 3. miejsce.');if(!await uiConfirm('Zamknąć fazę pucharową? Edycja terminów i wyników zostanie zablokowana, a klasyfikacja końcowa zostanie opublikowana.'))return;tournamentState.finalStandings=calculateFinalStandings();tournamentState.playoffsClosed=true;await saveTournament();renderTournamentAdmin();say($('#tournamentStatus'),'Faza pucharowa zamknięta. Opublikowano klasyfikację końcową.','ok');}

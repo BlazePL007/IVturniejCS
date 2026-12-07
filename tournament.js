@@ -27,6 +27,9 @@
   if(pageKind==='bracket'){
    html+='<div class="public-playoffs">';
    html+='<div class="head"><div><div class="eyebrow">DECYDUJĄCE MECZE</div><h2>FAZA PUCHAROWA</h2><p>Drabinka turniejowa · BO3</p></div></div>';
+   if(Number(state.teamCount)===12||(state.groups||[]).length===3){
+    html+='<div class="panel bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc. O tym, które zespoły z 3. miejsc awansują, decydują punkty, bilans rund i liczba wygranych rund.</p></div>';
+   }
    if(playoffMatches.length){
     html+='<div class="playoff-rounds">';
     order.filter(r=>playoffMatches.some(m=>m.round===r)).forEach(r=>{
