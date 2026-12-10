@@ -428,15 +428,20 @@ body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>
 }
 
 
-/* PUBLICZNA DRABINKA — Glass 1: lawendowe akcenty; tylko strona bracket */
-body.iv-page-bracket{--bracket-bg:#0b1020;--bracket-panel:rgba(18,25,43,.94);--bracket-line:rgba(167,139,250,.24);--bracket-accent:#b9a7f4;--bracket-pale:#c4b5fd;--bracket-muted:#9aa8c2;--bracket-text:#f4f7ff;--bracket-card:#111a2b;color:var(--bracket-text)!important;}
-body.iv-page-bracket .bracket-column>h3{color:#c4b5fd!important;text-align:center!important;font-weight:900!important;margin:0 0 12px!important;text-shadow:0 0 18px rgba(139,92,246,.18)!important;}
-body.iv-page-bracket .bracket-layout{gap:18px!important;margin:26px 0 32px!important;}
-body.iv-page-bracket .bracket-column{gap:18px!important;}
-body.iv-page-bracket .bracket-match{background:linear-gradient(145deg,rgba(24,33,54,.96),rgba(13,19,33,.96))!important;border:1px solid rgba(167,139,250,.25)!important;padding:15px 13px!important;}
-body.iv-page-bracket .bracket-slot{min-height:38px!important;padding:7px 0!important;color:#f4f7ff!important;}
-body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid rgba(167,139,250,.2)!important;}
-body.iv-page-bracket .bracket-slot>b,body.iv-page-bracket .bracket-match-score,body.iv-page-bracket .bracket-schedule-card strong span,body.iv-page-bracket .bracket-schedule-card>b{color:#c4b5fd!important;border-color:#b9a7f4!important;}
-body.iv-page-bracket .bracket-schedule{margin-top:30px!important;padding:20px!important;background:rgba(18,25,43,.94)!important;border-color:rgba(167,139,250,.24)!important;}
-body.iv-page-bracket .bracket-schedule-grid{gap:12px!important;}
-body.iv-page-bracket .bracket-schedule-card{background:rgba(8,12,22,.55)!important;border-color:rgba(167,139,250,.2)!important;color:#f4f7ff!important;}
+/* DRABINKA — komplet selektorów publicznych i prywatnego podglądu admina · GLASS 1 */
+body.iv-page-bracket,body.iv-page-admin{--bracket-bg:#0b1020!important;--bracket-panel:rgba(18,25,43,.96)!important;--bracket-line:rgba(167,139,250,.42)!important;--bracket-accent:#b9a7f4!important;--bracket-pale:#d2c4ff!important;--bracket-muted:#aaa5c0!important;--bracket-text:#f4f2ff!important;--bracket-card:#151c30!important}
+body.iv-page-admin .bracket-board{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(170px,.85fr) minmax(190px,.9fr) minmax(170px,.85fr) minmax(190px,1fr)!important;gap:18px!important;align-items:center!important;width:100%!important;min-width:0!important}
+body.iv-page-admin .bracket-side,body.iv-page-admin .bracket-mid,body.iv-page-admin .bracket-center{min-width:0!important}
+body.iv-page-admin .bracket-side{display:flex!important;flex-direction:column!important;gap:44px!important}
+body.iv-page-admin .bracket-side h3,body.iv-page-admin .bracket-mid h3,body.iv-page-admin .final-label{color:var(--bracket-accent)!important}
+body.iv-page-admin .bracket-center{display:flex!important;flex-direction:column!important;gap:14px!important}
+body.iv-page-admin .match-card,body.iv-page-bracket .bracket-match{background:linear-gradient(145deg,#19213a,#11182b)!important;border:1px solid var(--bracket-line)!important;border-radius:11px!important;color:var(--bracket-text)!important;box-shadow:0 10px 26px rgba(0,0,0,.28)!important}
+body.iv-page-admin .match-card>small,body.iv-page-bracket .bracket-match>small{color:var(--bracket-muted)!important}
+body.iv-page-admin .team,body.iv-page-bracket .bracket-slot{color:var(--bracket-text)!important}
+body.iv-page-admin .team+.team,body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid var(--bracket-line)!important}
+body.iv-page-admin .team b,body.iv-page-bracket .bracket-slot>b{border:1px solid var(--bracket-pale)!important;color:var(--bracket-pale)!important;background:rgba(185,167,244,.08)!important}
+body.iv-page-admin .final,body.iv-page-bracket .bracket-final .bracket-match{border-color:var(--bracket-accent)!important}
+body.iv-page-admin .final>small,body.iv-page-admin .schedule-match strong i,body.iv-page-admin .schedule-match>b,body.iv-page-bracket .bracket-match-score,body.iv-page-bracket .bracket-schedule-card>b,body.iv-page-bracket .bracket-schedule-card strong span{color:var(--bracket-accent)!important}
+body.iv-page-admin .playoff-schedule-dock,body.iv-page-admin .schedule-match,body.iv-page-bracket .bracket-schedule,body.iv-page-bracket .bracket-schedule-card{background:#11182b!important;border:1px solid var(--bracket-line)!important;color:var(--bracket-text)!important}
+@media(max-width:1050px){body.iv-page-admin .bracket-board{grid-template-columns:repeat(5,minmax(150px,1fr))!important;gap:10px!important;overflow-x:auto!important}}
+@media(max-width:760px){body.iv-page-admin .bracket-board{grid-template-columns:1fr 1fr!important;gap:16px!important;overflow:visible!important}body.iv-page-admin .bracket-center{grid-column:1/-1!important;grid-row:2!important;max-width:430px!important;width:100%!important;justify-self:center!important}body.iv-page-admin .bracket-side.left{grid-column:1!important;grid-row:1!important}body.iv-page-admin .bracket-side.right{grid-column:2!important;grid-row:1!important}body.iv-page-admin .bracket-mid.left-mid{grid-column:1!important;grid-row:3!important}body.iv-page-admin .bracket-mid.right-mid{grid-column:2!important;grid-row:3!important}body.iv-page-admin .bracket-side{gap:16px!important}}
