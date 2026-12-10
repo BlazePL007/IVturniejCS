@@ -427,129 +427,45 @@ body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>
  body.iv-page-admin .team strong{font-size:10px!important}
 }
 
-
-/* Motyw Glass 1 — wyłącznie publiczna drabinka */
-body.iv-page-bracket{
-  --bracket-panel:rgba(15,24,48,.94);
-  --bracket-card:rgba(30,43,76,.88);
-  --bracket-line:rgba(164,166,255,.28);
-  --bracket-muted:#b8c2e8;
-  --bracket-accent:#b7a5ff;
-}
-/* =========================================================
-   PUBLICZNA DRABINKA — wygląd oparty na bracket-preview.zip
-   Wspólne klasy publicznego renderera (bracket-layout itd.).
-   Nie zmienia logiki ani danych turnieju.
-   ========================================================= */
-body.iv-page-bracket .public-playoffs{
-  width:100%; min-width:0; padding:22px!important;
-  background:var(--bracket-panel,var(--panel,#15171a))!important;
-  border:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.22)))!important;
-  border-radius:16px!important;
-}
-body.iv-page-bracket .public-playoffs>.head{margin-bottom:20px}
-body.iv-page-bracket .public-playoffs>.head h2{
-  margin:0 0 5px; font:900 clamp(28px,4vw,46px)/1 'Barlow Condensed',Impact,sans-serif;
-  letter-spacing:.01em; text-transform:uppercase;
-}
-body.iv-page-bracket .public-playoffs>.head p{margin:8px 0 0;color:var(--bracket-muted,var(--muted,#999))}
-body.iv-page-bracket .bracket-format-note{
-  margin:0 0 28px!important;padding:18px 20px!important;
-  border:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.22)))!important;
-  border-radius:14px!important;background:var(--bracket-card,var(--panel,#17191b))!important;
-}
-body.iv-page-bracket .bracket-format-note p{margin:10px 0;line-height:1.55}
+/* ===== PUBLICZNA DRABINKA — dopasowanie do podglądu administratora =====
+   Wyłącznie wygląd publicznej fazy pucharowej; bez zmian w innych częściach strony. */
 body.iv-page-bracket .bracket-layout{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,.88fr) minmax(0,.92fr) minmax(0,.88fr) minmax(0,1fr)!important;
-  grid-auto-flow:row;align-items:center;gap:16px;
-  margin:24px 0 28px;min-width:0;
+  gap:18px!important;
+  margin:28px 0 34px!important;
+  align-items:center!important;
 }
-body.iv-page-bracket .bracket-column{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
+body.iv-page-bracket .bracket-column{
+  gap:20px!important;
+}
 body.iv-page-bracket .bracket-column>h3{
-  text-align:center;color:var(--bracket-accent,var(--accent,#ffad24))!important;
-  font:900 clamp(18px,2vw,27px)/1.1 'Barlow Condensed',Impact,sans-serif!important;
-  letter-spacing:.025em;margin:0 0 18px;text-transform:uppercase;
+  color:var(--bracket-accent,var(--accent,#ffad24))!important;
+  text-align:center!important;
+  font-family:'Barlow Condensed',Oswald,Impact,sans-serif!important;
+  font-size:clamp(20px,2.1vw,29px)!important;
+  font-weight:900!important;
+  line-height:1.05!important;
+  letter-spacing:.02em!important;
+  margin:0 0 22px!important;
 }
-body.iv-page-bracket .bracket-qf.bracket-left{grid-column:1}
-body.iv-page-bracket .bracket-sf.bracket-left{grid-column:2}
-body.iv-page-bracket .bracket-final{grid-column:3}
-body.iv-page-bracket .bracket-sf.bracket-right{grid-column:4}
-body.iv-page-bracket .bracket-qf.bracket-right{grid-column:5}
-body.iv-page-bracket .bracket-r16.bracket-left{grid-column:1}
-body.iv-page-bracket .bracket-r16.bracket-right{grid-column:5}
 body.iv-page-bracket .bracket-match{
-  min-width:0;padding:13px 12px;
-  border:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.22)))!important;
-  border-radius:11px!important;background:var(--bracket-card,var(--panel,#17191b))!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+  padding:13px 12px!important;
+  border-radius:11px!important;
 }
 body.iv-page-bracket .bracket-match>small{
-  display:block;color:var(--bracket-muted,var(--muted,#999))!important;
-  font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:9px;text-transform:uppercase;
+  margin-bottom:9px!important;
 }
 body.iv-page-bracket .bracket-slot{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  min-height:36px;padding:6px 0;font-size:12px;font-weight:700;min-width:0;
+  min-height:36px!important;
+  gap:9px!important;
 }
-body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.18)))}
-body.iv-page-bracket .bracket-slot>b{
-  flex:0 0 auto;min-width:28px;padding:5px 6px;text-align:center;
-  border:1px solid var(--bracket-accent,var(--accent,#ffad24));border-radius:6px;
-  color:var(--bracket-accent,var(--accent,#ffad24));
-}
-body.iv-page-bracket .bracket-slot .table-team-cell{min-width:0;flex:1;overflow:hidden}
-body.iv-page-bracket .bracket-slot .table-team-cell>span:last-child{
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-body.iv-page-bracket .bracket-match-score{
-  padding-top:7px;color:var(--bracket-accent,var(--accent,#ffad24));
-  font-weight:800;font-size:11px;text-align:right;
-}
-body.iv-page-bracket .bracket-final{display:flex;flex-direction:column;justify-content:center;gap:14px}
-body.iv-page-bracket .bracket-final>h3{font-size:11px;letter-spacing:1.5px;margin:0 0 0}
-body.iv-page-bracket .bracket-final .bracket-match:not(.bracket-third){
-  border-color:var(--bracket-accent,var(--accent,#ffad24))!important;
-}
-body.iv-page-bracket .bracket-third{margin-top:0;text-align:center}
-body.iv-page-bracket .bracket-third .bracket-slot{justify-content:center;color:var(--bracket-muted,var(--muted,#999))}
 body.iv-page-bracket .bracket-schedule{
-  margin-top:26px;padding:17px 16px;
-  border:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.22)))!important;
-  border-radius:12px!important;background:var(--bracket-card,var(--panel,#17191b))!important;
+  margin-top:28px!important;
 }
-body.iv-page-bracket .bracket-schedule h2{
-  margin:3px 0 14px;font:900 clamp(25px,3vw,40px)/1 'Barlow Condensed',Impact,sans-serif;
-  text-transform:uppercase;
+@media(max-width:900px){
+  body.iv-page-bracket .bracket-layout{gap:14px!important;margin:22px 0 28px!important}
+  body.iv-page-bracket .bracket-column>h3{font-size:clamp(18px,2.4vw,24px)!important;margin-bottom:16px!important}
 }
-body.iv-page-bracket .bracket-schedule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-body.iv-page-bracket .bracket-schedule-card{
-  display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;
-  border:1px solid var(--bracket-line,var(--line,rgba(255,173,36,.18)))!important;
-  border-radius:8px!important;background:rgba(0,0,0,.20)!important;font-size:11px;
-}
-body.iv-page-bracket .bracket-schedule-card small{color:var(--bracket-muted,var(--muted,#999))}
-body.iv-page-bracket .bracket-schedule-card strong{overflow-wrap:anywhere;line-height:1.4}
-body.iv-page-bracket .bracket-schedule-card strong span,
-body.iv-page-bracket .bracket-schedule-card>b{color:var(--bracket-accent,var(--accent,#ffad24))}
-@media(max-width:1050px){
-  body.iv-page-bracket .bracket-layout{gap:10px}
-  body.iv-page-bracket .bracket-match{padding:10px 8px}
-  body.iv-page-bracket .bracket-slot{font-size:11px}
-  body.iv-page-bracket .bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-  body.iv-page-bracket .public-playoffs{padding:14px!important}
-  body.iv-page-bracket .bracket-layout{grid-template-columns:1fr!important;gap:14px}
-  body.iv-page-bracket .bracket-qf.bracket-left,
-  body.iv-page-bracket .bracket-sf.bracket-left,
-  body.iv-page-bracket .bracket-final,
-  body.iv-page-bracket .bracket-sf.bracket-right,
-  body.iv-page-bracket .bracket-qf.bracket-right,
-  body.iv-page-bracket .bracket-r16.bracket-left,
-  body.iv-page-bracket .bracket-r16.bracket-right{grid-column:1!important}
-  body.iv-page-bracket .bracket-column{gap:12px}
-  body.iv-page-bracket .bracket-column>h3{margin:0 0 5px}
-  body.iv-page-bracket .bracket-schedule{padding:13px 10px}
-  body.iv-page-bracket .bracket-schedule-grid{grid-template-columns:1fr}
+@media(max-width:600px){
+  body.iv-page-bracket .bracket-column>h3{font-size:20px!important;margin-bottom:12px!important}
+  body.iv-page-bracket .bracket-match{padding:10px!important}
 }
