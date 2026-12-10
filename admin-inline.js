@@ -180,30 +180,12 @@ function canFinishGroupStage(){
 }
 function playoffRoundLabel(round){return ({R16:'1/8 finału',QF:'Ćwierćfinały',SF:'Półfinały',FINAL:'Finał',THIRD:'Mecz o 3. miejsce'})[round]||round}
 
-function renderAdminBracketPreview(matches){
- const count=Number(tournamentState.teamCount)||16;
- const first=count===8?'SF':count===32?'R16':'QF';
- const rounds=first==='SF'?['SF','FINAL']:first==='R16'?['R16','QF','SF','FINAL']:['QF','SF','FINAL'];
- const labels={R16:'1/8 FINAŁU',QF:'ĆWIERĆFINAŁY',SF:'PÓŁFINAŁY',FINAL:'WIELKI FINAŁ'};
- const counts={R16:8,QF:4,SF:2,FINAL:1};
- const byRound=r=>(matches||[]).filter(m=>m.round===r).sort((a,b)=>Number(a.index)-Number(b.index));
- const card=(m,r,i)=>{
-  const fallback=r==='R16'?['Zwycięzca grupy','Drugie miejsce grupy']:r==='QF'?['Zwycięzca 1/8 finału','Zwycięzca 1/8 finału']:r==='SF'?['Zwycięzca ćwierćfinału','Zwycięzca ćwierćfinału']:['Zwycięzca półfinału','Zwycięzca półfinału'];
-  return `<article class="bracket-match-card"><small>${labels[r]} ${i}</small><div class="bracket-team"><b>1</b><strong>${safe(m?.team1||fallback[0])}</strong></div><div class="bracket-team"><b>2</b><strong>${safe(m?.team2||fallback[1])}</strong></div></article>`;
- };
- const columns=rounds.map(r=>`<section class="bracket-round-column"><h3>${labels[r]}</h3><div class="bracket-round-matches">${Array.from({length:Math.max(counts[r],byRound(r).length)},(_,i)=>card(byRound(r).find(m=>Number(m.index)===i+1),r,i+1)).join('')}</div></section>`).join('');
- const third=`<section class="bracket-third-place"><article class="bracket-match-card"><small>MECZ O 3. MIEJSCE</small><div class="bracket-team"><b>1</b><strong>Przegrany półfinału 1</strong></div><div class="bracket-team"><b>2</b><strong>Przegrany półfinału 2</strong></div></article></section>`;
- const note=count===12?'<div class="bracket-format-note"><b>FORMAT 12 DRUŻYN</b><p>Po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze z 3. miejsc.</p></div>':'';
- return `<style>.admin-bracket-preview .bracket-board-dynamic{display:grid;grid-template-columns:repeat(${rounds.length},minmax(190px,1fr));gap:14px;align-items:stretch;overflow-x:auto;padding:8px 2px}.admin-bracket-preview .bracket-round-column{min-width:0}.admin-bracket-preview .bracket-round-column h3{text-align:center;color:#ffad24;font-size:12px;margin:0 0 12px}.admin-bracket-preview .bracket-round-matches{display:flex;flex-direction:column;justify-content:space-around;gap:12px;height:calc(100% - 28px)}.admin-bracket-preview .bracket-match-card{border:1px solid var(--line,#444);border-radius:9px;padding:10px;background:var(--panel,#17171c);min-width:0}.admin-bracket-preview .bracket-match-card>small{display:block;color:var(--muted,#aaa);font-size:9px;margin-bottom:8px}.admin-bracket-preview .bracket-team{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 0}.admin-bracket-preview .bracket-team+.bracket-team{border-top:1px solid var(--line,#444)}.admin-bracket-preview .bracket-team b{min-width:24px;text-align:center;border:1px solid #ffad24;border-radius:5px;padding:4px;color:#ffad24;font-size:9px}.admin-bracket-preview .bracket-team strong{font-size:10px;overflow-wrap:anywhere}.admin-bracket-preview .bracket-third-place{max-width:320px;margin:12px auto}.admin-bracket-preview .bracket-format-note{margin:8px 0;padding:12px;border:1px solid var(--line,#444);border-radius:8px}.admin-bracket-preview .bracket-format-note b{color:#ffad24}.admin-bracket-preview .bracket-format-note p{font-size:11px}.admin-bracket-preview .bracket-preview-caption{color:var(--muted,#aaa);font-size:11px;margin:8px 0}@media(max-width:850px){.admin-bracket-preview .bracket-board-dynamic{grid-template-columns:repeat(${rounds.length},minmax(170px,1fr))}}</style><div class="admin-bracket-preview"><div class="eyebrow">PODGLĄD ADMINISTRATORA · NIEPUBLIKOWANE</div><p class="bracket-preview-caption">Schemat dopasowany do formatu ${count} drużyn. Podgląd nie zapisuje ani nie publikuje drabinki.</p>${note}<div class="bracket-board bracket-board-dynamic" style="--bracket-columns:${rounds.length}">${columns}</div>${third}</div>`;
-}
 function bracketPreviewControls(matches){
- const ready=!!matches?.length;
- return `<div class="match-actions" style="margin:12px 0"><button class="smallbtn" id="toggleBracketPreview">PODGLĄD DRABINKI · TYLKO ADMIN</button></div><div id="adminBracketPreview" hidden>${ready?renderAdminBracketPreview(matches):'<p class="note">Nie można jeszcze wyliczyć podglądu. Sprawdź liczbę drużyn i przydział do grup.</p>'}</div>`;
+ return '<div class="match-actions" style="margin:12px 0"><a class="btn" href="admin-bracket-preview.html">OTWÓRZ PODGLĄD DRABINKI · OSOBNA STRONA</a></div>';
 }
 function renderPlayoffAdmin(groups){
  const ps=Array.isArray(tournamentState.playoffs)?tournamentState.playoffs:[];
- let draftPreview=[];try{if(ps.length)draftPreview=ps;else if(canFinishGroupStage())draftPreview=buildInitialPlayoffs();}catch(e){}
- if(!ps.length)return '<p class="note">Drabinka nie została opublikowana. Po zakończeniu fazy grupowej zostanie utworzona dla wszystkich użytkowników.</p>'+bracketPreviewControls(draftPreview);
+ if(!ps.length)return '<p class="note">Drabinka nie została opublikowana. Po zakończeniu fazy grupowej zostanie utworzona dla wszystkich użytkowników.</p>'+bracketPreviewControls(ps);
  const rounds=['R16','QF','SF','FINAL','THIRD'];
  const qualifierEditor=Number(tournamentState.teamCount)===12&&!tournamentState.playoffsClosed
   ? `<div class="panel"><p class="section-help"><b>AWANS Z 3. MIEJSC</b><br>Domyślnie system wybiera dwie drużyny na podstawie końcowej tabeli grupowej. Administrator może zmienić ten wybór przed rozegraniem ćwierćfinałów. Aktualnie: ${(tournamentState.playoffQualification?.thirdGroups||[]).join(' i ')||'wybór automatyczny'}.</p><div class="match-actions"><button class="smallbtn" id="editThirdPlaceQualifiers" ${ps.some(m=>['QF','R16'].includes(m.round)&&m.played)?'disabled':''}>EDYTUJ AWANS Z 3. MIEJSC</button></div></div>`
@@ -452,7 +434,6 @@ $("#tournamentAdmin").addEventListener("click",async e=>{try{
  if(e.target.closest("#editMvpAwards")){await editMvpAwards();return}
  if(e.target.closest("#editAudienceWinner")){await editAudienceWinner();return}
  if(e.target.closest("#editThirdPlaceQualifiers")){await editThirdPlaceQualifiers();return}
- if(e.target.closest("#toggleBracketPreview")){const preview=$("#adminBracketPreview");if(preview)preview.hidden=!preview.hidden;return}
  const pdate=e.target.closest("[data-playoff-date]");if(pdate){if(tournamentState.playoffsClosed)throw new Error('Faza pucharowa jest zamknięta.');const m=tournamentState.playoffs.find(x=>x.id===pdate.dataset.playoffDate);if(m)await editPlayoffDate(m);return}
  const pscore=e.target.closest("[data-playoff-score]");if(pscore){if(tournamentState.playoffsClosed)throw new Error('Faza pucharowa jest zamknięta.');const m=tournamentState.playoffs.find(x=>x.id===pscore.dataset.playoffScore);if(m)await editPlayoffScore(m);return}
  const resetPlayoff=e.target.closest("[data-reset-playoff-result]");if(resetPlayoff){const m=tournamentState.playoffs.find(x=>x.id===resetPlayoff.dataset.resetPlayoffResult);if(m)await resetPlayoffMatchResult(m);return}
