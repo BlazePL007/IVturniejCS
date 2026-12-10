@@ -1026,63 +1026,23 @@ body.iv-page-team-register .iv-inline-team-register-4{width:100% !important;marg
 body.iv-page-team-register .iv-inline-team-register-5{font-size:27px !important;margin:12px 0 !important}
 
 
-/* Graficzna drabinka fazy pucharowej — wygląd oparty na lokalnym assets.zip */
-.iv-page-bracket .public-playoffs{padding:22px!important}
-.iv-page-bracket .bracket-format-note{margin:0 0 24px;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.iv-page-bracket .bracket-format-note p{margin:10px 0;color:var(--text)}
-.iv-page-bracket .bracket-board{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,.85fr) minmax(190px,.9fr) minmax(160px,.85fr) minmax(180px,1fr);gap:16px;align-items:center;padding:8px 0 16px}
-.iv-page-bracket .bracket-side,.iv-page-bracket .bracket-mid,.iv-page-bracket .bracket-center{min-width:0}
-.iv-page-bracket .bracket-side h3,.iv-page-bracket .bracket-mid h3{text-align:center;color:var(--pale);font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:1px;margin:0 0 22px}
-.iv-page-bracket .bracket-side{display:flex;flex-direction:column;gap:38px}
-.iv-page-bracket .bracket-mid h3{margin-bottom:54px}
-.iv-page-bracket .bracket-match-card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:13px 12px;box-shadow:0 8px 24px #00000012}
-.iv-page-bracket .bracket-match-card>small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.5px;margin-bottom:10px}
-.iv-page-bracket .bracket-team{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 0}
-.iv-page-bracket .bracket-team+.bracket-team{border-top:1px solid var(--line)}
-.iv-page-bracket .bracket-team>b{display:grid;place-items:center;flex:0 0 38px;min-height:27px;padding:2px 3px;border:1px solid var(--pale);border-radius:6px;color:var(--pale);font-size:9px}
-.iv-page-bracket .bracket-team>strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere;min-width:0}
-.iv-page-bracket .bracket-team .table-team-cell{display:inline-flex;align-items:center;gap:7px;min-width:0}
-.iv-page-bracket .bracket-team .table-team-cell>span:last-child{overflow-wrap:anywhere}
-.iv-page-bracket .bracket-team .table-team-logo,.iv-page-bracket .bracket-team img.table-team-logo{width:26px;height:26px;min-width:26px;max-width:26px;object-fit:cover;border-radius:5px}
-.iv-page-bracket .bracket-placeholder{color:var(--muted);font-weight:600}
-.iv-page-bracket .bracket-advance{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:9px;font-weight:800;color:var(--pale)}
-.iv-page-bracket .bracket-center{display:flex;flex-direction:column;gap:14px;align-items:stretch}
-.iv-page-bracket .final-label{text-align:center;color:var(--pale);font:800 11px 'Barlow Condensed';letter-spacing:1.5px}
-.iv-page-bracket .bracket-match-card.is-final{border-color:var(--pale);padding:17px 13px}
-.iv-page-bracket .bracket-match-card.is-final>small{text-align:center;color:var(--pale)}
-.iv-page-bracket .bracket-match-card.third{text-align:center}
-.iv-page-bracket .bracket-match-card.third p{font-size:12px;margin:8px 0 2px;color:var(--muted)}
-.iv-page-bracket .bracket-waiting{padding:20px}
-.iv-page-bracket .playoff-schedule-dock{position:relative;width:100%;margin:26px 0 0;padding:18px 16px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #00000012}
-.iv-page-bracket .schedule-dock-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
-.iv-page-bracket .schedule-dock-heading h2{margin:2px 0 0;color:var(--text);font:800 19px 'Barlow Condensed',sans-serif;letter-spacing:1px}
-.iv-page-bracket .schedule-dock-heading .eyebrow{font-size:8px;letter-spacing:1.4px;color:var(--pale)}
-.iv-page-bracket .schedule-dock-hint{font-size:10px;color:var(--muted)}
-.iv-page-bracket .schedule-dock-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;padding:1px 2px 2px}
-.iv-page-bracket .schedule-match{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
-.iv-page-bracket .schedule-match small{font-size:8px;font-weight:800;letter-spacing:1px;color:var(--muted)}
-.iv-page-bracket .schedule-match strong{font-size:10px;line-height:1.35;color:var(--text)}
-.iv-page-bracket .schedule-match strong i{font-style:normal;color:var(--pale);padding:0 3px}
-.iv-page-bracket .schedule-match span,.iv-page-bracket .schedule-match>b{font-size:9px;color:var(--muted)}
-.iv-page-bracket .schedule-match>b{font-weight:700;color:var(--pale)}
-.iv-page-bracket .schedule-final{border-color:var(--pale)}
-@media(max-width:1050px){.iv-page-bracket .bracket-board{grid-template-columns:minmax(145px,1fr) minmax(135px,.8fr) minmax(155px,.9fr) minmax(135px,.8fr) minmax(145px,1fr);gap:10px}.iv-page-bracket .bracket-team>strong{font-size:10px}.iv-page-bracket .schedule-dock-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.iv-page-bracket .bracket-board{grid-template-columns:1fr 1fr;gap:14px}.iv-page-bracket .bracket-center{grid-column:1/-1;grid-row:2;max-width:420px;width:100%;justify-self:center}.iv-page-bracket .bracket-side.left{grid-column:1;grid-row:1}.iv-page-bracket .bracket-side.right{grid-column:2;grid-row:1}.iv-page-bracket .bracket-mid.left-mid{grid-column:1;grid-row:3}.iv-page-bracket .bracket-mid.right-mid{grid-column:2;grid-row:3}.iv-page-bracket .bracket-side{gap:16px}.iv-page-bracket .bracket-mid h3{margin-bottom:12px}.iv-page-bracket .bracket-side h3{margin-bottom:0}.iv-page-bracket .bracket-match-card{padding:10px}.iv-page-bracket .schedule-dock-heading{align-items:flex-start}.iv-page-bracket .schedule-dock-hint{max-width:125px;text-align:right;font-size:9px}.iv-page-bracket .schedule-dock-list{grid-template-columns:1fr;gap:7px}.iv-page-bracket .playoff-schedule-dock{margin-top:20px;padding:13px 10px}}
-
-
-/* Dynamiczna drabinka — liczba kolumn zależy od formatu turnieju */
-.iv-page-bracket .bracket-board-dynamic{display:grid;grid-template-columns:repeat(var(--bracket-columns,3),minmax(190px,1fr));gap:16px;align-items:stretch;overflow-x:auto;padding:8px 2px}
-.iv-page-bracket .bracket-round-column{min-width:0}
-.iv-page-bracket .bracket-round-column>h3{text-align:center;margin:0 0 12px;color:var(--pale);font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:1px}
-.iv-page-bracket .bracket-round-matches{display:flex;flex-direction:column;justify-content:space-around;gap:14px;height:calc(100% - 28px)}
-.iv-page-bracket .bracket-match-card{min-width:0}
-.iv-page-bracket .bracket-team.is-winner>strong{color:var(--pale)}
-.iv-page-bracket .bracket-team.is-winner>b{background:var(--pale);color:var(--bg)}
-.iv-page-bracket .bracket-match-date{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
-.iv-page-bracket .bracket-score{display:block;margin-top:4px;font-size:10px;color:var(--pale)}
-.iv-page-bracket .bracket-third-place{max-width:380px;margin:18px auto 0}
-.iv-page-bracket .bracket-format-note{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.iv-page-bracket .bracket-format-note>b{color:var(--pale)}
-.iv-page-bracket .bracket-format-note p{margin:6px 0 0;color:var(--muted);font-size:12px}
-@media(max-width:850px){.iv-page-bracket .bracket-board-dynamic{grid-template-columns:repeat(var(--bracket-columns,3),minmax(175px,1fr));overflow-x:auto}.iv-page-bracket .bracket-round-column{min-width:175px}}
-@media(max-width:600px){.iv-page-bracket .bracket-board-dynamic{gap:10px}.iv-page-bracket .bracket-match-card{padding:10px}.iv-page-bracket .bracket-team>strong{font-size:10px}}
+/* Wspólny układ drabinki — identyczny w każdym motywie; kolory pozostają motywowe. */
+.bracket-layout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:14px;margin:22px 0 28px;min-width:0}
+.bracket-column{display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
+.bracket-column>h3{text-align:center;color:var(--accent,#ffad24);font-family:Oswald,'Barlow Condensed',sans-serif;font-size:clamp(17px,2vw,27px);line-height:1.1;margin:0 0 8px;text-transform:uppercase}
+.bracket-match{min-width:0;padding:12px 10px;border:1px solid var(--line,rgba(255,173,36,.22));border-radius:11px;background:var(--panel,#17191b);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.bracket-match>small{display:block;color:var(--muted,#999);font-size:10px;font-weight:700;letter-spacing:.04em;margin-bottom:8px;text-transform:uppercase}
+.bracket-slot{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:34px;padding:5px 0;font-size:12px;font-weight:700;min-width:0}
+.bracket-slot+.bracket-slot{border-top:1px solid var(--line,rgba(255,173,36,.18))}
+.bracket-slot>b{flex:0 0 auto;min-width:24px;padding:4px 5px;text-align:center;border:1px solid var(--accent,#ffad24);border-radius:5px;color:var(--accent,#ffad24)}
+.bracket-slot .table-team-cell{min-width:0;flex:1;overflow:hidden}
+.bracket-slot .table-team-cell>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bracket-match-score{padding-top:7px;color:var(--accent,#ffad24);font-weight:800;font-size:12px;text-align:right}
+.bracket-third{margin-top:auto}
+.bracket-schedule{margin-top:24px;padding:16px;border:1px solid var(--line,rgba(255,173,36,.22));border-radius:12px;background:var(--panel,#17191b)}
+.bracket-schedule h2{margin:4px 0 14px}
+.bracket-schedule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.bracket-schedule-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px;border:1px solid var(--line,rgba(255,173,36,.18));border-radius:8px;background:rgba(0,0,0,.16);font-size:11px}
+.bracket-schedule-card small{color:var(--muted,#999)}.bracket-schedule-card strong{overflow-wrap:anywhere}.bracket-schedule-card strong span{color:var(--accent,#ffad24)}.bracket-schedule-card>b{color:var(--accent,#ffad24)}
+@media(max-width:850px){.bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr));overflow-x:auto;padding-bottom:10px}.bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bracket-schedule-grid{grid-template-columns:1fr}.bracket-schedule{padding:12px}}

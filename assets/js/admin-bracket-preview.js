@@ -8,8 +8,19 @@
   const labels={R16:'1/8 FINAŁU',QF:'ĆWIERĆFINAŁY',SF:'PÓŁFINAŁY',FINAL:'WIELKI FINAŁ'};
   const sizes={R16:8,QF:4,SF:2,FINAL:1};
   const source={R16:['Zwycięzca grupy','Drugie miejsce grupy'],QF:[count===12?'Zwycięzca grupy / awans z 3. miejsca':'Zwycięzca poprzedniej rundy','Zwycięzca poprzedniej rundy'],SF:['Zwycięzca ćwierćfinału','Zwycięzca ćwierćfinału'],FINAL:['Zwycięzca półfinału','Zwycięzca półfinału']};
-  $('#bracketBoard').innerHTML=rounds.map(r=>`<section class="admin-preview-round"><h3>${labels[r]}</h3>${Array.from({length:sizes[r]},(_,i)=>`<article class="admin-preview-match"><small>${labels[r]} ${i+1}</small><div><b>1</b><strong>${source[r][0]}</strong></div><div><b>2</b><strong>${source[r][1]}</strong></div></article>`).join('')}</section>`).join('')+(count===8?'':`<section class="admin-preview-third"><article class="admin-preview-match"><small>MECZ O 3. MIEJSCE</small><div><b>1</b><strong>Przegrany półfinału 1</strong></div><div><b>2</b><strong>Przegrany półfinału 2</strong></div></article></section>`);
-  if(count===12){$('#formatDescription').innerHTML='<div class="bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc. O tym, które zespoły z 3. miejsc awansują, decydują punkty, bilans rund i liczba wygranych rund.</p></div>';}else $('#formatDescription').innerHTML=`<p class="note">Format dla ${count} drużyn. Schemat rund pokazuje kolejność awansu do finału.</p>`;
+  const cards=(round,side)=>Array.from({length:sizes[round]},(_,i)=>({round,index:i})).filter(x=>round==='FINAL'||(round==='SF'?x.index===(side==='left'?0:1):(side==='left'?x.index<Math.ceil(sizes[round]/2):x.index>=Math.ceil(sizes[round]/2))));
+  const card=(round,index)=>`<article class="bracket-match"><small>${labels[round]} ${index+1}</small><div class="bracket-slot"><b>1</b><strong>${source[round][0]}</strong></div><div class="bracket-slot"><b>2</b><strong>${source[round][1]}</strong></div></article>`;
+  const col=(round,side)=>`<section class="bracket-column bracket-${round.toLowerCase()} bracket-${side}"><h3>${labels[round]}</h3>${cards(round,side).map(x=>card(round,x.index)).join('')}</section>`;
+  let html='';
+  if(count===32) html+=col('R16','left');
+  if(rounds.includes('QF')) html+=col('QF','left');
+  if(rounds.includes('SF')) html+=col('SF','left');
+  html+=`<section class="bracket-column bracket-final"><h3>WIELKI FINAŁ</h3>${card('FINAL',0)}<article class="bracket-match bracket-third"><small>MECZ O 3. MIEJSCE</small><div class="bracket-slot"><b>1</b><strong>Przegrany półfinału 1</strong></div><div class="bracket-slot"><b>2</b><strong>Przegrany półfinału 2</strong></div></article></section>`;
+  if(rounds.includes('SF')) html+=col('SF','right');
+  if(rounds.includes('QF')) html+=col('QF','right');
+  if(count===32) html+=col('R16','right');
+  $('#bracketBoard').innerHTML=html;
+  if(count===12){$('#formatDescription').innerHTML='<div class="bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsca. O tym, które zespoły z 3. miejsc awansują, decydują punkty, bilans rund i liczba wygranych rund.</p></div>';}else $('#formatDescription').innerHTML=`<div class="bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · ${count} DRUŻYN</div><p>Drabinka prowadzi od ${count===32?'1/8 finału':count===8?'półfinałów':'ćwierćfinałów'} do wielkiego finału.</p></div>`;
   $('#formatTitle').textContent=`SCHEMAT FAZY PUCHAROWEJ · ${count} DRUŻYN`;
   $('#formatCaption').textContent=`Liczba drużyn ustawiona w turnieju: ${count}. Podgląd nie wymaga zakończenia fazy grupowej.`;
  }
