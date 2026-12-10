@@ -315,3 +315,174 @@ body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
 .bracket-schedule-card small{color:var(--muted,#999)}.bracket-schedule-card strong{overflow-wrap:anywhere}.bracket-schedule-card strong span{color:var(--accent,#ffad24)}.bracket-schedule-card>b{color:var(--accent,#ffad24)}
 @media(max-width:850px){.bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr));overflow-x:auto;padding-bottom:10px}.bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bracket-schedule-grid{grid-template-columns:1fr}.bracket-schedule{padding:12px}}
+
+
+/* DRABINKA — wygląd zgodny z podglądem z assets.zip.
+   Zakres ograniczony do publicznej drabinki i prywatnego podglądu administratora. */
+body.iv-page-bracket,
+body.iv-page-admin{
+  --bg:#090b0e!important;
+  --panel:rgba(20,23,27,.94)!important;
+  --line:rgba(255,145,35,.22)!important;
+  --purple:#f07812!important;
+  --pale:#ffb15c!important;
+  --accent:#ffad24!important;
+  --cyan:#ff9b35!important;
+  --white:#f4f1eb!important;
+  --text:#f4f1eb!important;
+  --muted:#a6a19a!important;
+  --glass:rgba(19,22,26,.88)!important;
+  --glass-strong:rgba(13,16,19,.97)!important;
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket,
+body.iv-page-admin{
+  font-family:Inter,Arial,sans-serif!important;
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(190,86,16,.18),transparent 34%),
+    radial-gradient(ellipse at 5% 48%,rgba(120,65,25,.08),transparent 38%),
+    linear-gradient(145deg,#090b0e 0%,#101317 52%,#090b0e 100%)!important;
+}
+body.iv-page-bracket h1,
+body.iv-page-bracket h2,
+body.iv-page-bracket h3,
+body.iv-page-admin h1,
+body.iv-page-admin h2,
+body.iv-page-admin h3,
+body.iv-page-bracket .eyebrow,
+body.iv-page-admin .eyebrow{
+  font-family:'Barlow Condensed',Impact,sans-serif!important;
+  letter-spacing:.025em!important;
+}
+body.iv-page-bracket h1,
+body.iv-page-bracket h2,
+body.iv-page-admin h1,
+body.iv-page-admin h2{
+  color:#f4f1eb!important;
+  font-weight:800!important;
+  text-transform:uppercase!important;
+  letter-spacing:.005em!important;
+}
+body.iv-page-bracket .eyebrow,
+body.iv-page-admin .eyebrow{
+  color:#ffad55!important;
+  font-weight:800!important;
+  letter-spacing:.18em!important;
+}
+body.iv-page-bracket .panel,
+body.iv-page-admin .panel,
+body.iv-page-bracket .public-playoffs,
+body.iv-page-admin #previewApp .panel{
+  background:rgba(20,23,27,.94)!important;
+  border:1px solid rgba(255,145,35,.20)!important;
+  border-radius:16px!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
+}
+body.iv-page-bracket .bracket-format-note,
+body.iv-page-admin .bracket-format-note{
+  background:rgba(15,18,21,.78)!important;
+  border:1px solid rgba(255,145,35,.20)!important;
+  border-radius:16px!important;
+  padding:18px 22px!important;
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-format-note p,
+body.iv-page-admin .bracket-format-note p{
+  color:#d5d0c8!important;
+  font-family:Inter,Arial,sans-serif!important;
+  line-height:1.65!important;
+}
+body.iv-page-bracket .bracket-layout,
+body.iv-page-admin .bracket-layout{
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-column>h3,
+body.iv-page-admin .bracket-column>h3{
+  color:#ffad24!important;
+  font-family:'Barlow Condensed',Impact,sans-serif!important;
+  font-size:clamp(20px,2.1vw,30px)!important;
+  font-weight:800!important;
+  letter-spacing:.015em!important;
+  text-transform:uppercase!important;
+}
+body.iv-page-bracket .bracket-match,
+body.iv-page-admin .bracket-match{
+  background:#15191d!important;
+  border:1px solid rgba(255,145,35,.22)!important;
+  border-radius:11px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-match>small,
+body.iv-page-admin .bracket-match>small{
+  color:#a6a19a!important;
+  font-family:Inter,Arial,sans-serif!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:1.25px!important;
+}
+body.iv-page-bracket .bracket-slot,
+body.iv-page-admin .bracket-slot{
+  color:#f4f1eb!important;
+  font-family:Inter,Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+body.iv-page-bracket .bracket-slot+.bracket-slot,
+body.iv-page-admin .bracket-slot+.bracket-slot{
+  border-top:1px solid rgba(255,145,35,.18)!important;
+}
+body.iv-page-bracket .bracket-slot>b,
+body.iv-page-admin .bracket-slot>b{
+  border:1px solid #ffad55!important;
+  border-radius:6px!important;
+  color:#ffad55!important;
+  background:rgba(255,145,35,.045)!important;
+}
+body.iv-page-bracket .bracket-slot .table-team-cell,
+body.iv-page-admin .bracket-slot .table-team-cell{
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-match-score,
+body.iv-page-bracket .bracket-schedule-card>b,
+body.iv-page-bracket .bracket-schedule-card strong span,
+body.iv-page-admin .bracket-match-score{
+  color:#ffad24!important;
+}
+body.iv-page-bracket .bracket-schedule,
+body.iv-page-admin .bracket-schedule{
+  background:rgba(20,23,27,.94)!important;
+  border:1px solid rgba(255,145,35,.22)!important;
+  border-radius:12px!important;
+}
+body.iv-page-bracket .bracket-schedule-card,
+body.iv-page-admin .bracket-schedule-card{
+  background:rgba(8,10,12,.78)!important;
+  border:1px solid rgba(255,145,35,.18)!important;
+  border-radius:8px!important;
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-schedule-card small,
+body.iv-page-admin .bracket-schedule-card small,
+body.iv-page-bracket .note,
+body.iv-page-admin .note{
+  color:#a6a19a!important;
+}
+body.iv-page-admin .tag{
+  color:#ffad55!important;
+  background:rgba(255,145,35,.10)!important;
+  border:1px solid rgba(255,145,35,.25)!important;
+}
+body.iv-page-admin .topline h3#formatTitle{
+  color:#f4f1eb!important;
+  font-family:'Barlow Condensed',Impact,sans-serif!important;
+  font-size:clamp(28px,3vw,42px)!important;
+  font-weight:800!important;
+  letter-spacing:.01em!important;
+}
+body.iv-page-bracket .head p,
+body.iv-page-admin .head p,
+body.iv-page-bracket .note,
+body.iv-page-admin .note{
+  font-family:Inter,Arial,sans-serif!important;
+}
