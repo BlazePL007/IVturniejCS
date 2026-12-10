@@ -27,8 +27,8 @@
   if(pageKind==='bracket'){
    html+='<div class="public-playoffs">';
    html+='<div class="head"><div><div class="eyebrow">DECYDUJĄCE MECZE</div><h2>FAZA PUCHAROWA</h2><p>Drabinka turniejowa · BO3</p></div></div>';
-   if((Number(state.teamCount)===12||(state.groups||[]).length===3)&&!playoffMatches.length){
-    html+='<div class="panel bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>LEWA STRONA</strong></p><p>A1 vs B3/C3</p><p>C1 vs A2</p><p><strong>PRAWA STRONA</strong></p><p>B1 vs C3/A3</p><p>B2 vs C2</p><p class="note">Awansuje po dwie drużyny z każdej grupy oraz dwie zakwalifikowane drużyny z 3. miejsc.</p><p class="note">Po zakończeniu fazy grupowej i utworzeniu drabinki przez administratora schemat zostanie zastąpiony rzeczywistymi parami, terminami i wynikami.</p></div>';
+   if(Number(state.teamCount)===12||(state.groups||[]).length===3){
+    html+='<div class="panel bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc. O tym, które zespoły z 3. miejsc awansują, decydują punkty, bilans rund i liczba wygranych rund.</p><p class="note">Faza pucharowa pojawi się tutaj po zakończeniu fazy grupowej i utworzeniu drabinki przez administratora.</p></div>';
    }
    if(playoffMatches.length){
     html+='<div class="playoff-rounds">';
