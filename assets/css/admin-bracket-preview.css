@@ -1,0 +1,50 @@
+/* Układ prywatnej drabinki administratora — zgodny z lokalnym projektem podglądowym */
+*{box-sizing:border-box}
+#previewApp .panel{padding:22px!important}
+#previewApp .bracket-format-note{margin:0 0 24px;padding:18px 20px!important}
+#previewApp .bracket-format-note p{margin:10px 0}
+*{box-sizing:border-box}.preview-wrap{max-width:1500px!important;padding-top:28px!important;padding-bottom:30px!important}.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.theme-switch{display:flex;gap:8px;flex-wrap:wrap}.theme-switch button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:var(--panel);color:var(--text);font:700 11px Inter,sans-serif;letter-spacing:1px}.theme-switch button.active{border-color:var(--pale);color:var(--pale);box-shadow:0 0 0 1px var(--pale) inset}.bracket-format-note{margin:0 0 28px}.bracket-format-note p{margin:10px 0}.bracket-board{display:grid;grid-template-columns:minmax(190px,1fr) minmax(170px,.85fr) minmax(190px,.9fr) minmax(170px,.85fr) minmax(190px,1fr);gap:18px;align-items:center;padding:8px 0 16px}.bracket-side,.bracket-mid,.bracket-center{min-width:0}.bracket-side h3,.bracket-mid h3{text-align:center;color:var(--pale);font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:1px;margin:0 0 28px}.bracket-side{display:flex;flex-direction:column;gap:44px}.bracket-side h3{margin-bottom:0}.bracket-mid h3{margin-bottom:64px}.match-card{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:13px 12px;box-shadow:0 8px 24px #00000012}.match-card>small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.5px;margin-bottom:10px}.team{display:flex;align-items:center;gap:9px;min-height:42px;padding:5px 0}.team+ .team{border-top:1px solid var(--line)}.team b{display:grid;place-items:center;flex:0 0 30px;min-height:27px;border:1px solid var(--pale);border-radius:6px;color:var(--pale);font-size:10px}.team strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}.semifinal{min-height:130px}.bracket-center{display:flex;flex-direction:column;gap:14px;align-items:stretch}.final-label{text-align:center;color:var(--pale);font:800 11px 'Barlow Condensed';letter-spacing:1.5px}.final{border-color:var(--pale);padding:17px 13px}.final>small{text-align:center;color:var(--pale)}.third{text-align:center}.third p{font-size:12px;margin:8px 0 2px;color:var(--muted)}.preview-footnote{font-size:10px;color:var(--muted);margin:14px 0 0}.foot{margin-top:24px;color:var(--muted);font-size:10px;letter-spacing:1px}.iv-page-bracket{min-height:100vh}.public-playoffs{padding:22px!important}.public-playoffs>.head h2{margin-bottom:4px}@media(max-width:1050px){.bracket-board{grid-template-columns:minmax(150px,1fr) minmax(140px,.8fr) minmax(160px,.9fr) minmax(140px,.8fr) minmax(150px,1fr);gap:10px}.team strong{font-size:11px}}@media(max-width:760px){.preview-tools{align-items:flex-start;flex-direction:column}.bracket-board{grid-template-columns:1fr 1fr;gap:16px}.bracket-center{grid-column:1/-1;grid-row:2;max-width:420px;width:100%;justify-self:center}.left{grid-column:1;grid-row:1}.right{grid-column:2;grid-row:1}.left-mid{grid-column:1;grid-row:3}.right-mid{grid-column:2;grid-row:3}.bracket-side{gap:16px}.bracket-mid h3{margin-bottom:12px}.bracket-side h3{margin-bottom:0}.match-card{padding:10px}.team strong{font-size:10px}}
+/* Fix centrowania pod motywy GLASS 1 i GLASS 2 */
+body.iv-page-bracket > main.preview-wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:1500px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  float:none!important;
+}
+body.iv-page-bracket > main.preview-wrap > section,
+body.iv-page-bracket .public-playoffs{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.iv-page-bracket .preview-tools{
+  width:100%!important;
+  justify-content:space-between!important;
+}
+
+
+/* Terminarz jako drugie okno bezpośrednio pod graficzną drabinką */
+body.iv-page-bracket{padding-bottom:0!important}
+.playoff-schedule-dock{position:relative!important;z-index:auto;left:auto;bottom:auto;transform:none;width:100%;margin:26px 0 0;padding:18px 16px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #00000012}
+.schedule-dock-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.schedule-dock-heading h2{margin:2px 0 0;color:var(--text);font:800 19px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.schedule-dock-heading .eyebrow{font-size:8px;letter-spacing:1.4px;color:var(--pale)}
+.schedule-dock-hint{font-size:10px;color:var(--muted)}
+.schedule-dock-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;padding:1px 2px 2px}
+.schedule-match{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.schedule-match small{font-size:8px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.schedule-match strong{font-size:10px;line-height:1.35;color:var(--text)}
+.schedule-match strong i{font-style:normal;color:var(--pale);padding:0 3px}
+.schedule-match span,.schedule-match>b{font-size:9px;color:var(--muted)}
+.schedule-match>b{font-weight:700;color:var(--pale)}
+.schedule-final{border-color:var(--pale)}
+@media(max-width:1050px){.schedule-dock-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.playoff-schedule-dock{margin-top:20px;padding:13px 10px}.schedule-dock-heading{align-items:flex-start}.schedule-dock-heading h2{font-size:17px}.schedule-dock-hint{max-width:125px;text-align:right;font-size:9px}.schedule-dock-list{grid-template-columns:1fr;gap:7px}.schedule-match{padding:8px 9px}.schedule-match strong{font-size:10px}}
+
+#previewApp .bracket-board{width:100%;}
+#previewApp .bracket-side .match-card{width:100%;}
+#previewApp .playoff-schedule-dock{margin-top:24px!important}
+@media(max-width:760px){#previewApp .bracket-board{grid-template-columns:1fr 1fr!important}}

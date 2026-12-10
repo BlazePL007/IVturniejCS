@@ -1315,381 +1315,112 @@ main.wrap table td{
 @media(max-width:560px){.bracket-schedule-grid{grid-template-columns:1fr}.bracket-schedule{padding:12px}}
 
 
-/* DRABINKA — wygląd zgodny z podglądem z assets.zip.
-   Zakres ograniczony do publicznej drabinki i prywatnego podglądu administratora. */
-body.iv-page-bracket,
-body.iv-page-admin{
-  --bg:#090b0e!important;
-  --panel:rgba(20,23,27,.94)!important;
-  --line:rgba(255,145,35,.22)!important;
-  --purple:#f07812!important;
-  --pale:#ffb15c!important;
-  --accent:#ffad24!important;
-  --cyan:#ff9b35!important;
-  --white:#f4f1eb!important;
-  --text:#f4f1eb!important;
-  --muted:#a6a19a!important;
-  --glass:rgba(19,22,26,.88)!important;
-  --glass-strong:rgba(13,16,19,.97)!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket,
-body.iv-page-admin{
+
+
+/* DRABINKA — wariant kolorystyczny tego motywu. Układ i typografia wspólne. */
+body.iv-page-bracket, body.iv-page-admin{
+  --bracket-bg:#090b0e; --bracket-panel:rgba(20,23,27,.94); --bracket-line:rgba(255,145,35,.22);
+  --bracket-accent:#ffad24; --bracket-pale:#ffb15c; --bracket-muted:#a6a19a;
+  --bracket-text:#f4f1eb; --bracket-card:#15191d;
+  color:var(--bracket-text)!important;
   font-family:Inter,Arial,sans-serif!important;
-  background:
-    radial-gradient(ellipse at 82% 0%,rgba(190,86,16,.18),transparent 34%),
-    radial-gradient(ellipse at 5% 48%,rgba(120,65,25,.08),transparent 38%),
-    linear-gradient(145deg,#090b0e 0%,#101317 52%,#090b0e 100%)!important;
 }
-body.iv-page-bracket h1,
-body.iv-page-bracket h2,
-body.iv-page-bracket h3,
-body.iv-page-admin h1,
-body.iv-page-admin h2,
-body.iv-page-admin h3,
-body.iv-page-bracket .eyebrow,
-body.iv-page-admin .eyebrow{
+body.iv-page-bracket h1, body.iv-page-bracket h2, body.iv-page-bracket h3,
+body.iv-page-admin h1, body.iv-page-admin h2, body.iv-page-admin h3,
+body.iv-page-bracket .eyebrow, body.iv-page-admin .eyebrow,
+body.iv-page-bracket .bracket-column>h3, body.iv-page-admin .bracket-column>h3,
+body.iv-page-admin .bracket-side h3, body.iv-page-admin .bracket-mid h3,
+body.iv-page-admin .final-label{
   font-family:'Barlow Condensed',Impact,sans-serif!important;
+  text-transform:uppercase!important;
   letter-spacing:.025em!important;
 }
-body.iv-page-bracket h1,
-body.iv-page-bracket h2,
-body.iv-page-admin h1,
-body.iv-page-admin h2{
-  color:#f4f1eb!important;
-  font-weight:800!important;
-  text-transform:uppercase!important;
-  letter-spacing:.005em!important;
+body.iv-page-bracket .head h2, body.iv-page-admin .head h2,
+body.iv-page-admin #previewApp h3{color:var(--bracket-text)!important;font-weight:900!important}
+body.iv-page-bracket .eyebrow, body.iv-page-admin .eyebrow{color:var(--bracket-accent)!important;font-weight:900!important;letter-spacing:.18em!important}
+body.iv-page-bracket .panel, body.iv-page-admin .panel,
+body.iv-page-bracket .public-playoffs, body.iv-page-admin #previewApp .panel{
+  background:var(--bracket-panel)!important;border:1px solid var(--bracket-line)!important;
+  border-radius:16px!important;box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
 }
-body.iv-page-bracket .eyebrow,
-body.iv-page-admin .eyebrow{
-  color:#ffad55!important;
-  font-weight:800!important;
-  letter-spacing:.18em!important;
-}
-body.iv-page-bracket .panel,
-body.iv-page-admin .panel,
-body.iv-page-bracket .public-playoffs,
-body.iv-page-admin #previewApp .panel{
-  background:rgba(20,23,27,.94)!important;
-  border:1px solid rgba(255,145,35,.20)!important;
-  border-radius:16px!important;
-  box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
-}
-body.iv-page-bracket .bracket-format-note,
-body.iv-page-admin .bracket-format-note{
-  background:rgba(15,18,21,.78)!important;
-  border:1px solid rgba(255,145,35,.20)!important;
-  border-radius:16px!important;
-  padding:18px 22px!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-format-note p,
-body.iv-page-admin .bracket-format-note p{
-  color:#d5d0c8!important;
-  font-family:Inter,Arial,sans-serif!important;
-  line-height:1.65!important;
-}
-body.iv-page-bracket .bracket-layout,
-body.iv-page-admin .bracket-layout{
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-column>h3,
-body.iv-page-admin .bracket-column>h3{
-  color:#ffad24!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-size:clamp(20px,2.1vw,30px)!important;
-  font-weight:800!important;
-  letter-spacing:.015em!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .bracket-match,
-body.iv-page-admin .bracket-match{
-  background:#15191d!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:11px!important;
-  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-match>small,
-body.iv-page-admin .bracket-match>small{
-  color:#a6a19a!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:9px!important;
-  font-weight:800!important;
-  letter-spacing:1.25px!important;
-}
-body.iv-page-bracket .bracket-slot,
-body.iv-page-admin .bracket-slot{
-  color:#f4f1eb!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:12px!important;
-  font-weight:700!important;
-}
-body.iv-page-bracket .bracket-slot+.bracket-slot,
-body.iv-page-admin .bracket-slot+.bracket-slot{
-  border-top:1px solid rgba(255,145,35,.18)!important;
-}
-body.iv-page-bracket .bracket-slot>b,
-body.iv-page-admin .bracket-slot>b{
-  border:1px solid #ffad55!important;
-  border-radius:6px!important;
-  color:#ffad55!important;
-  background:rgba(255,145,35,.045)!important;
-}
-body.iv-page-bracket .bracket-slot .table-team-cell,
-body.iv-page-admin .bracket-slot .table-team-cell{
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-match-score,
-body.iv-page-bracket .bracket-schedule-card>b,
-body.iv-page-bracket .bracket-schedule-card strong span,
-body.iv-page-admin .bracket-match-score{
-  color:#ffad24!important;
-}
-body.iv-page-bracket .bracket-schedule,
-body.iv-page-admin .bracket-schedule{
-  background:rgba(20,23,27,.94)!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:12px!important;
-}
-body.iv-page-bracket .bracket-schedule-card,
-body.iv-page-admin .bracket-schedule-card{
-  background:rgba(8,10,12,.78)!important;
-  border:1px solid rgba(255,145,35,.18)!important;
-  border-radius:8px!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-schedule-card small,
-body.iv-page-admin .bracket-schedule-card small,
-body.iv-page-bracket .note,
-body.iv-page-admin .note{
-  color:#a6a19a!important;
-}
-body.iv-page-admin .tag{
-  color:#ffad55!important;
-  background:rgba(255,145,35,.10)!important;
-  border:1px solid rgba(255,145,35,.25)!important;
-}
-body.iv-page-admin .topline h3#formatTitle{
-  color:#f4f1eb!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-size:clamp(28px,3vw,42px)!important;
-  font-weight:800!important;
-  letter-spacing:.01em!important;
-}
-body.iv-page-bracket .head p,
-body.iv-page-admin .head p,
-body.iv-page-bracket .note,
-body.iv-page-admin .note{
-  font-family:Inter,Arial,sans-serif!important;
-}
-
-/* ============================================================
-   BRACKET VISUAL — wzor asset.zip (Barlow Condensed + Inter)
-   Zakres wyłącznie: publiczna drabinka i prywatny podgląd admina.
-   ============================================================ */
-body.iv-page-bracket .public-playoffs,
-body.iv-page-admin #previewApp > .panel{
-  background:#111519!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:16px!important;
-  color:#f4f1eb!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
-}
-body.iv-page-bracket .public-playoffs .head h2,
-body.iv-page-admin #previewApp #formatTitle,
-body.iv-page-admin > main h2{
-  color:#f4f1eb!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-weight:900!important;
-  letter-spacing:.005em!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .public-playoffs .head h2{font-size:clamp(34px,4vw,54px)!important;line-height:.98!important}
-body.iv-page-admin #previewApp #formatTitle{font-size:clamp(30px,3vw,44px)!important;line-height:1!important}
-body.iv-page-bracket .public-playoffs .head p,
-body.iv-page-admin #previewApp .note,
-body.iv-page-bracket .public-playoffs .note{
-  color:#a6a19a!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:11px!important;
-  line-height:1.65!important;
-}
-body.iv-page-bracket .bracket-format-note,
-body.iv-page-admin .bracket-format-note{
-  margin:16px 0 28px!important;
-  padding:20px 22px!important;
-  background:#111116!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:16px!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-format-note .eyebrow,
-body.iv-page-admin .bracket-format-note .eyebrow,
-body.iv-page-bracket .bracket-schedule .eyebrow,
-body.iv-page-admin .bracket-schedule .eyebrow{
-  color:#f0a326!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-size:10px!important;
-  font-weight:900!important;
-  letter-spacing:2px!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .bracket-format-note p,
-body.iv-page-admin .bracket-format-note p{
-  margin:12px 0!important;
-  color:#d5d0c8!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:15px!important;
-  font-weight:500!important;
-  line-height:1.65!important;
-}
-body.iv-page-bracket .bracket-format-note p strong,
-body.iv-page-admin .bracket-format-note p strong{color:#f4f1eb!important;font-weight:800!important}
-body.iv-page-bracket .bracket-layout,
-body.iv-page-admin .bracket-layout{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1fr)!important;
-  align-items:center!important;
-  gap:18px!important;
-  margin:22px 0 28px!important;
-  min-width:0!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-column,
-body.iv-page-admin .bracket-column{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:16px!important;min-width:0!important}
-body.iv-page-bracket .bracket-column>h3,
-body.iv-page-admin .bracket-column>h3{
-  margin:0 0 8px!important;
-  color:#ffad24!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-size:clamp(21px,2.1vw,30px)!important;
-  font-weight:900!important;
-  line-height:1.05!important;
-  letter-spacing:.015em!important;
-  text-align:center!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .bracket-match,
-body.iv-page-admin .bracket-match{
-  min-width:0!important;
-  padding:13px 12px!important;
-  background:#15191d!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:11px!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
-  color:#f4f1eb!important;
-}
-body.iv-page-bracket .bracket-match>small,
-body.iv-page-admin .bracket-match>small{
-  display:block!important;
-  margin-bottom:9px!important;
-  color:#a6a19a!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:9px!important;
-  font-weight:800!important;
-  letter-spacing:1.25px!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .bracket-slot,
-body.iv-page-admin .bracket-slot{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:9px!important;
-  min-width:0!important;
-  min-height:34px!important;
-  padding:5px 0!important;
-  color:#f4f1eb!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:12px!important;
-  font-weight:700!important;
-  line-height:1.35!important;
-}
-body.iv-page-bracket .bracket-slot+.bracket-slot,
-body.iv-page-admin .bracket-slot+.bracket-slot{border-top:1px solid rgba(255,145,35,.18)!important}
-body.iv-page-bracket .bracket-slot>b,
-body.iv-page-admin .bracket-slot>b{
-  display:grid!important;
-  place-items:center!important;
-  flex:0 0 30px!important;
-  min-width:30px!important;
-  min-height:27px!important;
-  padding:3px 4px!important;
-  border:1px solid #ffad55!important;
-  border-radius:6px!important;
-  background:rgba(255,145,35,.045)!important;
-  color:#ffad55!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:10px!important;
-  font-weight:800!important;
-}
-body.iv-page-bracket .bracket-slot>strong,
-body.iv-page-admin .bracket-slot>strong,
-body.iv-page-bracket .bracket-slot .table-team-cell,
-body.iv-page-admin .bracket-slot .table-team-cell{
-  min-width:0!important;
-  flex:1 1 auto!important;
-  overflow-wrap:anywhere!important;
-  color:#f4f1eb!important;
-  font-family:Inter,Arial,sans-serif!important;
-  font-size:12px!important;
-  font-weight:700!important;
-}
-body.iv-page-bracket .bracket-slot .table-team-cell{display:flex!important;align-items:center!important;gap:8px!important}
-body.iv-page-bracket .bracket-match-score,
-body.iv-page-admin .bracket-match-score{padding-top:7px!important;color:#ffad24!important;font-family:Inter,Arial,sans-serif!important;font-size:12px!important;font-weight:800!important;text-align:right!important}
-body.iv-page-bracket .bracket-final,
-body.iv-page-admin .bracket-final{align-items:stretch!important}
-body.iv-page-bracket .bracket-final .bracket-match,
-body.iv-page-admin .bracket-final .bracket-match{border-color:rgba(255,173,85,.48)!important}
-body.iv-page-bracket .bracket-third,
-body.iv-page-admin .bracket-third{margin-top:0!important}
-body.iv-page-bracket .bracket-schedule,
-body.iv-page-admin .bracket-schedule{
-  margin-top:24px!important;
-  padding:18px 16px 16px!important;
-  background:#111519!important;
-  border:1px solid rgba(255,145,35,.22)!important;
-  border-radius:12px!important;
-}
-body.iv-page-bracket .bracket-schedule h2,
-body.iv-page-admin .bracket-schedule h2{
-  margin:3px 0 14px!important;
-  color:#f4f1eb!important;
-  font-family:'Barlow Condensed',Impact,sans-serif!important;
-  font-size:clamp(30px,3.2vw,46px)!important;
-  font-weight:900!important;
-  letter-spacing:.01em!important;
-  line-height:1!important;
-  text-transform:uppercase!important;
-}
-body.iv-page-bracket .bracket-schedule-grid,
-body.iv-page-admin .bracket-schedule-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
-body.iv-page-bracket .bracket-schedule-card,
-body.iv-page-admin .bracket-schedule-card{
-  display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;
-  padding:11px!important;background:#090a0d!important;border:1px solid rgba(255,145,35,.18)!important;
-  border-radius:8px!important;color:#f4f1eb!important;font-family:Inter,Arial,sans-serif!important;font-size:11px!important;
-}
-body.iv-page-bracket .bracket-schedule-card small,
-body.iv-page-admin .bracket-schedule-card small{color:#a6a19a!important;font-size:9px!important;letter-spacing:.04em!important}
-body.iv-page-bracket .bracket-schedule-card strong,
-body.iv-page-admin .bracket-schedule-card strong{color:#f4f1eb!important;font-size:11px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
-body.iv-page-bracket .bracket-schedule-card strong span,
-body.iv-page-admin .bracket-schedule-card strong span,
-body.iv-page-bracket .bracket-schedule-card>b,
-body.iv-page-admin .bracket-schedule-card>b{color:#ffad24!important}
 body.iv-page-admin #previewApp .topline{align-items:center!important;gap:18px!important}
-body.iv-page-admin #previewApp .tag{color:#ffad55!important;background:rgba(255,145,35,.10)!important;border:1px solid rgba(255,145,35,.25)!important;border-radius:4px!important;font-family:Inter,Arial,sans-serif!important}
+body.iv-page-admin #previewApp .tag{color:var(--bracket-accent)!important;background:rgba(255,145,35,.10)!important;border:1px solid var(--bracket-line)!important;border-radius:4px!important;font:800 10px Inter,Arial,sans-serif!important}
+body.iv-page-bracket #formatDescription, body.iv-page-admin #formatDescription,
+body.iv-page-bracket .bracket-format-note, body.iv-page-admin .bracket-format-note{
+  background:rgba(8,12,22,.55)!important;border:1px solid var(--bracket-line)!important;
+  border-radius:16px!important;padding:18px 22px!important;color:var(--bracket-text)!important;
+}
+body.iv-page-bracket #formatDescription p, body.iv-page-admin #formatDescription p,
+body.iv-page-bracket .bracket-format-note p, body.iv-page-admin .bracket-format-note p{
+  color:var(--bracket-text)!important;font:500 14px/1.65 Inter,Arial,sans-serif!important;
+}
+body.iv-page-bracket .bracket-layout, body.iv-page-admin .bracket-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.88fr) minmax(0,.92fr) minmax(0,.88fr) minmax(0,1fr)!important;
+  align-items:center!important;gap:16px!important;min-width:0!important;margin:24px 0 28px!important;color:var(--bracket-text)!important;
+}
+body.iv-page-admin .bracket-side, body.iv-page-admin .bracket-mid, body.iv-page-admin .bracket-center{min-width:0!important}
+body.iv-page-admin .bracket-side{display:flex!important;flex-direction:column!important;gap:42px!important}
+body.iv-page-admin .bracket-side h3, body.iv-page-admin .bracket-mid h3{
+  margin:0 0 24px!important;text-align:center!important;color:var(--bracket-accent)!important;
+  font:900 clamp(19px,2vw,29px)/1.05 'Barlow Condensed',Impact,sans-serif!important;
+}
+body.iv-page-admin .bracket-center{display:flex!important;flex-direction:column!important;gap:13px!important;align-items:stretch!important}
+body.iv-page-admin .final-label{text-align:center!important;color:var(--bracket-accent)!important;font:900 12px 'Barlow Condensed',Impact,sans-serif!important;letter-spacing:.14em!important}
+body.iv-page-admin .match-card, body.iv-page-bracket .bracket-match{
+  min-width:0!important;padding:12px!important;background:var(--bracket-card)!important;
+  border:1px solid var(--bracket-line)!important;border-radius:11px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;color:var(--bracket-text)!important;
+}
+body.iv-page-admin .match-card>small, body.iv-page-bracket .bracket-match>small{
+  display:block!important;color:var(--bracket-muted)!important;font:800 9px Inter,Arial,sans-serif!important;
+  letter-spacing:1.2px!important;margin-bottom:8px!important;
+}
+body.iv-page-admin .team{display:flex!important;align-items:center!important;gap:9px!important;min-height:39px!important;padding:5px 0!important;color:var(--bracket-text)!important}
+body.iv-page-admin .team+.team{border-top:1px solid var(--bracket-line)!important}
+body.iv-page-admin .team b, body.iv-page-bracket .bracket-slot>b{
+  display:grid!important;place-items:center!important;flex:0 0 30px!important;min-width:30px!important;min-height:27px!important;
+  border:1px solid var(--bracket-pale)!important;border-radius:6px!important;background:transparent!important;
+  color:var(--bracket-pale)!important;font:800 10px Inter,Arial,sans-serif!important;
+}
+body.iv-page-admin .team strong, body.iv-page-bracket .bracket-slot, body.iv-page-bracket .bracket-slot>strong{
+  min-width:0!important;overflow-wrap:anywhere!important;color:var(--bracket-text)!important;
+  font:700 12px/1.35 Inter,Arial,sans-serif!important;
+}
+body.iv-page-admin .final{border-color:var(--bracket-pale)!important}
+body.iv-page-admin .final>small{text-align:center!important;color:var(--bracket-accent)!important}
+body.iv-page-admin .third{text-align:center!important}
+body.iv-page-admin .third p{color:var(--bracket-muted)!important;font:500 12px Inter,Arial,sans-serif!important}
+body.iv-page-bracket .bracket-column>h3{color:var(--bracket-accent)!important}
+body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid var(--bracket-line)!important}
+body.iv-page-bracket .bracket-match-score, body.iv-page-bracket .bracket-schedule-card>b,
+body.iv-page-bracket .bracket-schedule-card strong span{color:var(--bracket-accent)!important}
+body.iv-page-bracket .bracket-schedule, body.iv-page-admin .bracket-schedule,
+body.iv-page-admin .playoff-schedule-dock{background:var(--bracket-panel)!important;border:1px solid var(--bracket-line)!important;border-radius:12px!important}
+body.iv-page-bracket .bracket-schedule h2, body.iv-page-admin .bracket-schedule h2,
+body.iv-page-admin .schedule-dock-heading h2{font:900 clamp(30px,3.2vw,46px)/1 'Barlow Condensed',Impact,sans-serif!important;color:var(--bracket-text)!important}
+body.iv-page-bracket .bracket-schedule-card, body.iv-page-admin .bracket-schedule-card,
+body.iv-page-admin .schedule-match{background:rgba(5,8,14,.72)!important;border:1px solid var(--bracket-line)!important;border-radius:8px!important;color:var(--bracket-text)!important}
+body.iv-page-bracket .bracket-schedule-card small, body.iv-page-admin .bracket-schedule-card small,
+body.iv-page-admin .schedule-match small{color:var(--bracket-muted)!important}
+body.iv-page-bracket .bracket-schedule-card strong, body.iv-page-admin .bracket-schedule-card strong,
+body.iv-page-admin .schedule-match strong{color:var(--bracket-text)!important;font-family:Inter,Arial,sans-serif!important}
+body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>b{color:var(--bracket-accent)!important}
 @media(max-width:900px){
- body.iv-page-bracket .bracket-layout,body.iv-page-admin .bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr))!important;overflow-x:auto!important;padding-bottom:10px!important;gap:10px!important}
+ body.iv-page-bracket .bracket-layout,body.iv-page-admin .bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr))!important;overflow-x:auto!important;padding-bottom:10px!important}
+}
+@media(max-width:760px){
+ body.iv-page-admin .bracket-layout{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ body.iv-page-admin .bracket-center{grid-column:1/-1!important;grid-row:2!important;max-width:430px!important;width:100%!important;justify-self:center!important}
+ body.iv-page-admin .bracket-side.left{grid-column:1!important;grid-row:1!important}
+ body.iv-page-admin .bracket-side.right{grid-column:2!important;grid-row:1!important}
+ body.iv-page-admin .bracket-mid.left-mid{grid-column:1!important;grid-row:3!important}
+ body.iv-page-admin .bracket-mid.right-mid{grid-column:2!important;grid-row:3!important}
+ body.iv-page-admin .bracket-side{gap:16px!important}
+ body.iv-page-admin .bracket-side h3,body.iv-page-admin .bracket-mid h3{margin-bottom:10px!important}
  body.iv-page-bracket .bracket-schedule-grid,body.iv-page-admin .bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:560px){
- body.iv-page-bracket .bracket-format-note,body.iv-page-admin .bracket-format-note{padding:15px!important}
- body.iv-page-bracket .bracket-format-note p,body.iv-page-admin .bracket-format-note p{font-size:13px!important}
  body.iv-page-bracket .bracket-schedule-grid,body.iv-page-admin .bracket-schedule-grid{grid-template-columns:1fr!important}
- body.iv-page-bracket .bracket-schedule,body.iv-page-admin .bracket-schedule{padding:13px 10px!important}
+ body.iv-page-admin .bracket-layout{gap:10px!important}
+ body.iv-page-admin .team strong{font-size:10px!important}
 }
