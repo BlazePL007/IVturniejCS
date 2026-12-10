@@ -1,7 +1,7 @@
 /* Wspólny loader motywu dla publicznej drabinki i prywatnego podglądu admina.
    Odczytuje ten sam rekord site_settings, który zapisuje panel administratora. */
 (function () {
-  const VERSION = '20261210-3';
+  const VERSION = '20261210-4';
   const allowed = new Set(['default', 'glass', 'glass2']);
 
   window.__siteSupabaseClient = window.__siteSupabaseClient || (
