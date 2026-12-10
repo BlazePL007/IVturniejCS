@@ -293,3 +293,21 @@ body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
   body.iv-page-archive .tourney-content th,
   body.iv-page-archive .tourney-content td{font-size:11px!important;padding:8px 6px!important}
 }
+
+
+/* Graficzna drabinka — wspólne reguły dla motywów Glass */
+.iv-page-bracket .bracket-board-dynamic{display:grid;grid-template-columns:repeat(var(--bracket-columns,3),minmax(190px,1fr));gap:16px;align-items:stretch;overflow-x:auto;padding:8px 2px}
+.iv-page-bracket .bracket-round-column{min-width:0}
+.iv-page-bracket .bracket-round-column>h3{text-align:center;margin:0 0 12px;color:var(--pale,#ffad24);font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.iv-page-bracket .bracket-round-matches{display:flex;flex-direction:column;justify-content:space-around;gap:14px;height:calc(100% - 28px)}
+.iv-page-bracket .bracket-match-card{min-width:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.iv-page-bracket .bracket-team.is-winner>strong{color:var(--pale,#ffad24)}
+.iv-page-bracket .bracket-team.is-winner>b{background:var(--pale,#ffad24);color:var(--bg,#111)}
+.iv-page-bracket .bracket-match-date{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line,rgba(255,255,255,.15));font-size:9px;color:var(--muted,#aaa)}
+.iv-page-bracket .bracket-score{display:block;margin-top:4px;font-size:10px;color:var(--pale,#ffad24)}
+.iv-page-bracket .bracket-third-place{max-width:380px;margin:18px auto 0}
+.iv-page-bracket .bracket-format-note{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line,rgba(255,255,255,.15));border-radius:10px;background:var(--panel,rgba(20,20,25,.75));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.iv-page-bracket .bracket-format-note>b{color:var(--pale,#ffad24)}
+.iv-page-bracket .bracket-format-note p{margin:6px 0 0;color:var(--muted,#aaa);font-size:12px}
+@media(max-width:850px){.iv-page-bracket .bracket-board-dynamic{grid-template-columns:repeat(var(--bracket-columns,3),minmax(175px,1fr));overflow-x:auto}.iv-page-bracket .bracket-round-column{min-width:175px}}
+@media(max-width:600px){.iv-page-bracket .bracket-board-dynamic{gap:10px}.iv-page-bracket .bracket-match-card{padding:10px}}

@@ -14,6 +14,40 @@
   (state.matches||[]).filter(m=>m.group===g.name&&m.played).forEach(m=>{const a=rows.find(x=>x.id===m.team1Id),b=rows.find(x=>x.id===m.team2Id);if(!a||!b)return;a.M++;b.M++;const mapsA=(m.maps||[]).filter(x=>x.a!==null&&x.b!==null).reduce((s,x)=>s+(x.a>x.b?1:0),0);const mapsB=(m.maps||[]).filter(x=>x.a!==null&&x.b!==null).reduce((s,x)=>s+(x.b>x.a?1:0),0);if(mapsA>mapsB){a.W++;b.P++}else if(mapsB>mapsA){b.W++;a.P++}else{a.R++;b.R++}a.Pkt+=mapsA;b.Pkt+=mapsB;(m.maps||[]).forEach(x=>{a.rf+=fmt(x.a);a.ra+=fmt(x.b);b.rf+=fmt(x.b);b.ra+=fmt(x.a)})});
   rows.forEach(r=>{r.diff=r.rf-r.ra;const o=state.standingsOverrides?.[r.id];if(o){['M','W','R','P','rf','ra','Pkt'].forEach(k=>{if(o[k]!==undefined&&o[k]!==null)r[k]=fmt(o[k])});r.diff=r.rf-r.ra}});
   if(Array.isArray(state.playoffs)&&state.playoffs.length){rows.sort((a,b)=>b.Pkt-a.Pkt||b.diff-a.diff||b.rf-a.rf||a.name.localeCompare(b.name,'pl'));}return {name:g.name,rows};});}
+
+
+ function bracketStageLabel(round){return ({R16:'1/8 FINAŁU',QF:'ĆWIERĆFINAŁY',SF:'PÓŁFINAŁY',FINAL:'WIELKI FINAŁ',THIRD:'MECZ O 3. MIEJSCE'})[round]||round}
+ function bracketMatchCard(match,round,index,admin=false){
+  const m=match||{};
+  const sourceNames=round==='R16'?['Zwycięzca grupy','Drugie miejsce grupy']:
+   round==='QF'?['Zwycięzca 1/8 finału','Zwycięzca 1/8 finału']:
+   round==='SF'?['Zwycięzca ćwierćfinału','Zwycięzca ćwierćfinału']:
+   ['Zwycięzca półfinału','Zwycięzca półfinału'];
+  const name1=m.team1?currentTeamName(m.team1Id,m.team1):sourceNames[0];
+  const name2=m.team2?currentTeamName(m.team2Id,m.team2):sourceNames[1];
+  const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');
+  const winner=m.winnerName?`<div class="bracket-advance">AWANS: ${safe(currentTeamName(m.winnerId,m.winnerName))}</div>`:'';
+  const date=m.date?`${safe(m.date)}${m.time?' · '+safe(m.time):''}`:'Termin do ustalenia';
+  return `<article class="bracket-match-card ${round==='FINAL'?'is-final':''}"><small>${safe(bracketStageLabel(round))} ${index}</small><div class="bracket-team ${m.winnerId&&m.winnerId===m.team1Id?'is-winner':''}"><b>1</b><strong>${safe(name1)}</strong></div><div class="bracket-team ${m.winnerId&&m.winnerId===m.team2Id?'is-winner':''}"><b>2</b><strong>${safe(name2)}</strong></div>${winner}${admin?'':`<span class="bracket-match-date">${date}</span><b class="bracket-score">Wynik: ${score||'—'}</b>`}</article>`;
+ }
+ function renderGraphicalBracket(matches,state,admin=false){
+  const count=Number(state.teamCount)||16;
+  const first=count===8?'SF':count===32?'R16':'QF';
+  const rounds=first==='SF'?['SF','FINAL']:first==='R16'?['R16','QF','SF','FINAL']:['QF','SF','FINAL'];
+  const roundCounts={R16:8,QF:4,SF:2,FINAL:1};
+  const titles={R16:'1/8 FINAŁU',QF:'ĆWIERĆFINAŁY',SF:'PÓŁFINAŁY',FINAL:'WIELKI FINAŁ'};
+  const byRound=round=>matches.filter(m=>m.round===round).sort((a,b)=>Number(a.index)-Number(b.index));
+  const col=round=>{
+   const existing=byRound(round),total=Math.max(roundCounts[round]||1,existing.length);
+   return `<section class="bracket-round-column"><h3>${titles[round]}</h3><div class="bracket-round-matches">${Array.from({length:total},(_,i)=>bracketMatchCard(existing.find(m=>Number(m.index)===i+1),round,i+1,admin)).join('')}</div></section>`;
+  };
+  const third=byRound('THIRD')[0];
+  const thirdHtml=(rounds.includes('SF')&&(third||byRound('SF').some(m=>m.played)))?`<section class="bracket-third-place">${bracketMatchCard(third,'THIRD',1,admin)}</section>`:'';
+  const note=count===12?`<div class="bracket-format-note"><b>FORMAT 12 DRUŻYN</b><p>Do ćwierćfinałów awansuje po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc.</p></div>`:'';
+  const schedule=matches.filter(m=>m.round!=='THIRD').sort((a,b)=>rounds.indexOf(a.round)-rounds.indexOf(b.round)||Number(a.index)-Number(b.index));
+  const scheduleHtml=admin?'':`<section class="playoff-schedule-dock"><div class="schedule-dock-heading"><div><span class="eyebrow">TERMINARZ</span><h2>TERMINARZ I WYNIKI</h2></div><span class="schedule-dock-hint">Daty i wyniki z panelu administratora</span></div><div class="schedule-dock-list">${schedule.map(m=>{const score=(m.maps||[]).filter(v=>v&&v.a!==null&&v.b!==null).map(v=>`${v.a}:${v.b}`).join(' / ');return `<article class="schedule-match"><small>${safe(bracketStageLabel(m.round))} · BO3</small><strong>${safe(m.team1||'Do ustalenia')} VS ${safe(m.team2||'Do ustalenia')}</strong><span>${m.date?safe(m.date+' '+(m.time||'')):'Termin do ustalenia'}</span><b>Wynik: ${score||'—'}</b></article>`}).join('')}</div></section>`;
+  return `${note}<div class="bracket-board bracket-board-dynamic" style="--bracket-columns:${rounds.length}">${rounds.map(col).join('')}</div>${thirdHtml}${scheduleHtml}`;
+ }
  function render(state){
   const groups=calc(state);
   let html='';
@@ -26,18 +60,13 @@
    html+='<div class="public-playoffs">';
    html+='<div class="head"><div><div class="eyebrow">DECYDUJĄCE MECZE</div><h2>FAZA PUCHAROWA</h2><p>Drabinka turniejowa · BO3</p></div></div>';
    if(playoffMatches.length){
-    html+='<div class="playoff-rounds">';
-    order.filter(r=>playoffMatches.some(m=>m.round===r)).forEach(r=>{
-     html+=`<section class="panel playoff-round"><h3>${labels[r]}</h3><div class="results">`;
-     playoffMatches.filter(m=>m.round===r).sort((a,b)=>a.index-b.index).forEach(m=>{
-      const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');
-      html+=`<div class="result"><div><small>${m.date?safe(m.date+' · '+(m.time||'')):'Termin do ustalenia'}</small><strong class="result-teams">${teamCell(m.team1Id,currentTeamName(m.team1Id,m.team1)||'Oczekuje na drużynę')}<span class="versus">VS</span>${teamCell(m.team2Id,currentTeamName(m.team2Id,m.team2)||'Oczekuje na drużynę')}</strong>${m.winnerName?`<small>AWANS: ${safe(currentTeamName(m.winnerId,m.winnerName))}</small>`:''}</div><div class="result-scoreblock"><div class="scorebig">${score||'—'}</div>${mapNamesLine(m)}</div></div>`;
-     });
-     html+='</div></section>';
-    });
-    html+='</div>';
+    html+=renderGraphicalBracket(playoffMatches,state);
    }else{
-    html+='<div class="panel"><p class="note">Faza pucharowa pojawi się tutaj po zakończeniu fazy grupowej i utworzeniu drabinki przez administratora.</p></div>';
+    html+='<div class="panel bracket-waiting">';
+    if(Number(state.teamCount)===12){
+     html+='<div class="bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc.</p></div>';
+    }
+    html+='<p class="note">Graficzna drabinka i terminarz zostaną opublikowane po zakończeniu fazy grupowej.</p></div>';
    }
    html+='</div>';
    if(state.playoffsClosed&&finalStandings.length){
