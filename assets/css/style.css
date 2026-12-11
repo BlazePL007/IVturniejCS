@@ -1062,3 +1062,21 @@ body.iv-page-admin #previewApp .bracket-center>.final-label,
 body.iv-page-admin #previewApp .bracket-center .final>small {
   color:var(--pale)!important;
 }
+
+
+/* PUBLICZNA DRABINKA — tło sekcji z opisem formatu, zgodne z podglądem */
+body.iv-page-bracket .bracket-format-note{
+  display:block!important;
+  background:#0d0f13!important;
+  border:1px solid rgba(255,173,36,.22)!important;
+  border-radius:12px!important;
+  padding:18px 22px!important;
+  color:#f4f1eb!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+body.iv-page-bracket .bracket-format-note p{
+  color:#f4f1eb!important;
+}
+body.iv-page-bracket .bracket-format-note .note{
+  color:#a6a19a!important;
+}
