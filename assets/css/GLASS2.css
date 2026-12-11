@@ -1424,39 +1424,3 @@ body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>
  body.iv-page-admin .bracket-layout{gap:10px!important}
  body.iv-page-admin .team strong{font-size:10px!important}
 }
-
-
-/* DRABINKA — komplet selektorów publicznych i prywatnego podglądu admina · GLASS 2 */
-body.iv-page-bracket,body.iv-page-admin{--bracket-bg:#090b0e!important;--bracket-panel:#171a1e!important;--bracket-line:rgba(255,145,35,.48)!important;--bracket-accent:#ff9b35!important;--bracket-pale:#ffb15c!important;--bracket-muted:#b8afa4!important;--bracket-text:#f4f1eb!important;--bracket-card:#191d21!important}
-body.iv-page-admin .bracket-board{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(170px,.85fr) minmax(190px,.9fr) minmax(170px,.85fr) minmax(190px,1fr)!important;gap:18px!important;align-items:center!important;width:100%!important;min-width:0!important}
-body.iv-page-admin .bracket-side,body.iv-page-admin .bracket-mid,body.iv-page-admin .bracket-center{min-width:0!important}
-body.iv-page-admin .bracket-side{display:flex!important;flex-direction:column!important;gap:44px!important}
-body.iv-page-admin .bracket-side h3,body.iv-page-admin .bracket-mid h3,body.iv-page-admin .final-label{color:#ffad55!important}
-body.iv-page-admin .bracket-center{display:flex!important;flex-direction:column!important;gap:14px!important}
-body.iv-page-admin .match-card,body.iv-page-bracket .bracket-match{background:linear-gradient(145deg,#1b2024,#121619)!important;border:1px solid rgba(255,145,35,.48)!important;border-radius:11px!important;color:#f4f1eb!important;box-shadow:0 10px 26px rgba(0,0,0,.32)!important}
-body.iv-page-admin .match-card>small,body.iv-page-bracket .bracket-match>small{color:#b8afa4!important}
-body.iv-page-admin .team,body.iv-page-bracket .bracket-slot{color:#f4f1eb!important}
-body.iv-page-admin .team+.team,body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid rgba(255,145,35,.34)!important}
-body.iv-page-admin .team b,body.iv-page-bracket .bracket-slot>b{border:1px solid #ffb15c!important;color:#ffb15c!important;background:rgba(255,145,35,.09)!important}
-body.iv-page-admin .final,body.iv-page-bracket .bracket-final .bracket-match{border-color:#ffb15c!important;box-shadow:0 0 0 1px rgba(255,177,92,.12),0 10px 28px rgba(0,0,0,.32)!important}
-body.iv-page-admin .final>small,body.iv-page-admin .schedule-match strong i,body.iv-page-admin .schedule-match>b,body.iv-page-bracket .bracket-match-score,body.iv-page-bracket .bracket-schedule-card>b,body.iv-page-bracket .bracket-schedule-card strong span{color:#ffad55!important}
-body.iv-page-admin .playoff-schedule-dock,body.iv-page-admin .schedule-match,body.iv-page-bracket .bracket-schedule,body.iv-page-bracket .bracket-schedule-card{background:#121619!important;border:1px solid rgba(255,145,35,.4)!important;color:#f4f1eb!important}
-body.iv-page-admin .schedule-match strong,body.iv-page-bracket .bracket-schedule-card strong{color:#f4f1eb!important}
-@media(max-width:1050px){body.iv-page-admin .bracket-board{grid-template-columns:repeat(5,minmax(150px,1fr))!important;gap:10px!important;overflow-x:auto!important}}
-@media(max-width:760px){body.iv-page-admin .bracket-board{grid-template-columns:1fr 1fr!important;gap:16px!important;overflow:visible!important}body.iv-page-admin .bracket-center{grid-column:1/-1!important;grid-row:2!important;max-width:430px!important;width:100%!important;justify-self:center!important}body.iv-page-admin .bracket-side.left{grid-column:1!important;grid-row:1!important}body.iv-page-admin .bracket-side.right{grid-column:2!important;grid-row:1!important}body.iv-page-admin .bracket-mid.left-mid{grid-column:1!important;grid-row:3!important}body.iv-page-admin .bracket-mid.right-mid{grid-column:2!important;grid-row:3!important}body.iv-page-admin .bracket-side{gap:16px!important}}
-
-/* KOLOR NAGLOWKOW RUND — pobrany z bracket-preview.css; tylko kolor, bez zmian ukladu */
-body.iv-page-home .rounds .round>h3,
-body.iv-page-home .playoff-round>h3,
-body.iv-page-home #tournamentPublic .playoff-round>h3,
-body.iv-page-home .public-playoffs .bracket-column>h3,
-body.iv-page-bracket .rounds .round>h3,
-body.iv-page-bracket .playoff-round>h3,
-body.iv-page-bracket #tournamentPublic .playoff-round>h3,
-body.iv-page-bracket .public-playoffs .bracket-column>h3,
-body.iv-page-admin #previewApp .bracket-side>h3,
-body.iv-page-admin #previewApp .bracket-mid>h3,
-body.iv-page-admin #previewApp .bracket-center>.final-label,
-body.iv-page-admin #previewApp .bracket-center .final>small {
-  color:var(--pale)!important;
-}
