@@ -1424,3 +1424,19 @@ body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>
  body.iv-page-admin .bracket-layout{gap:10px!important}
  body.iv-page-admin .team strong{font-size:10px!important}
 }
+
+/* KOLOR NAGLOWKOW RUND — pobrany z bracket-preview.css; tylko kolor, bez zmian ukladu */
+body.iv-page-home .rounds .round>h3,
+body.iv-page-home .playoff-round>h3,
+body.iv-page-home #tournamentPublic .playoff-round>h3,
+body.iv-page-home .public-playoffs .bracket-column>h3,
+body.iv-page-bracket .rounds .round>h3,
+body.iv-page-bracket .playoff-round>h3,
+body.iv-page-bracket #tournamentPublic .playoff-round>h3,
+body.iv-page-bracket .public-playoffs .bracket-column>h3,
+body.iv-page-admin #previewApp .bracket-side>h3,
+body.iv-page-admin #previewApp .bracket-mid>h3,
+body.iv-page-admin #previewApp .bracket-center>.final-label,
+body.iv-page-admin #previewApp .bracket-center .final>small {
+  color:var(--pale)!important;
+}

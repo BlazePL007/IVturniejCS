@@ -1046,3 +1046,19 @@ body.iv-page-team-register .iv-inline-team-register-5{font-size:27px !important;
 .bracket-schedule-card small{color:var(--muted,#999)}.bracket-schedule-card strong{overflow-wrap:anywhere}.bracket-schedule-card strong span{color:var(--accent,#ffad24)}.bracket-schedule-card>b{color:var(--accent,#ffad24)}
 @media(max-width:850px){.bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr));overflow-x:auto;padding-bottom:10px}.bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bracket-schedule-grid{grid-template-columns:1fr}.bracket-schedule{padding:12px}}
+
+/* KOLOR NAGLOWKOW RUND — pobrany z bracket-preview.css; tylko kolor, bez zmian ukladu */
+body.iv-page-home .rounds .round>h3,
+body.iv-page-home .playoff-round>h3,
+body.iv-page-home #tournamentPublic .playoff-round>h3,
+body.iv-page-home .public-playoffs .bracket-column>h3,
+body.iv-page-bracket .rounds .round>h3,
+body.iv-page-bracket .playoff-round>h3,
+body.iv-page-bracket #tournamentPublic .playoff-round>h3,
+body.iv-page-bracket .public-playoffs .bracket-column>h3,
+body.iv-page-admin #previewApp .bracket-side>h3,
+body.iv-page-admin #previewApp .bracket-mid>h3,
+body.iv-page-admin #previewApp .bracket-center>.final-label,
+body.iv-page-admin #previewApp .bracket-center .final>small {
+  color:var(--pale)!important;
+}
