@@ -27,28 +27,64 @@
   if(pageKind==='bracket'){
    html+='<div class="public-playoffs">';
    html+='<div class="head"><div><div class="eyebrow">DECYDUJĄCE MECZE</div><h2>FAZA PUCHAROWA</h2><p>Drabinka turniejowa · BO3</p></div></div>';
-   if(Number(state.teamCount)===12||(state.groups||[]).length===3){
-    html+='<div class="panel bracket-format-note"><div class="eyebrow">SCHEMAT FAZY PUCHAROWEJ · 12 DRUŻYN</div><p><strong>Lewa strona:</strong> A1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy B lub C; C1 vs A2.</p><p><strong>Prawa strona:</strong> B1 vs najlepsza zakwalifikowana drużyna z 3. miejsca grupy A lub C; B2 vs C2.</p><p class="note">Do ćwierćfinałów awansują po dwie najlepsze drużyny z każdej grupy oraz dwie najlepsze drużyny z 3. miejsc. O tym, które zespoły z 3. miejsc awansują, decydują punkty, bilans rund i liczba wygranych rund.</p><p class="note">Faza pucharowa pojawi się tutaj po zakończeniu fazy grupowej i utworzeniu drabinki przez administratora.</p></div>';
-   }
-   if(playoffMatches.length){
-    const roundMatches=r=>playoffMatches.filter(m=>m.round===r).sort((a,b)=>(a.index||0)-(b.index||0));
-    const has=r=>roundMatches(r).length>0;
-    const matchCard=(m,r,i)=>{const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');return `<article class="bracket-match"><small>${labels[r]} ${i+1}${m.date?' · '+safe(m.date+' '+(m.time||'')):''}</small><div class="bracket-slot">${teamCell(m.team1Id,m.team1||'Oczekuje na drużynę')}<strong>${m.winnerId===m.team1Id?'AWANS':''}</strong></div><div class="bracket-slot">${teamCell(m.team2Id,m.team2||'Oczekuje na drużynę')}<strong>${m.winnerId===m.team2Id?'AWANS':''}</strong></div><div class="bracket-match-score">${score||'—'}${mapNamesLine(m)}</div></article>`;};
-    const roundCol=(r,side)=>{const arr=roundMatches(r);const half=Math.ceil(arr.length/2);const chosen=side==='left'?arr.slice(0,half):arr.slice(half);return `<section class="bracket-column bracket-${r.toLowerCase()} bracket-${side}"><h3>${labels[r]}</h3>${chosen.map(m=>matchCard(m,r,arr.indexOf(m))).join('')}</section>`;};
-    html+='<div class="bracket-layout">';
-    if(has('R16'))html+=roundCol('R16','left');
-    if(has('QF'))html+=roundCol('QF','left');
-    if(has('SF'))html+=roundCol('SF','left');
-    html+=`<section class="bracket-column bracket-final"><h3>WIELKI FINAŁ</h3>${roundMatches('FINAL').map((m,i)=>matchCard(m,'FINAL',i)).join('')}${has('THIRD')?roundMatches('THIRD').map((m,i)=>matchCard(m,'THIRD',i)).join(''):(has('SF')?'<article class="bracket-match bracket-third"><small>MECZ O 3. MIEJSCE</small><div class="bracket-slot">Przegrany półfinału 1</div><div class="bracket-slot">Przegrany półfinału 2</div></article>':'')}</section>`;
-    if(has('SF'))html+=roundCol('SF','right');
-    if(has('QF'))html+=roundCol('QF','right');
-    if(has('R16'))html+=roundCol('R16','right');
-    html+='</div><section class="bracket-schedule"><div class="eyebrow">TERMINARZ I WYNIKI</div><h2>TERMINARZ I WYNIKI</h2><div class="bracket-schedule-grid">';
-    order.filter(r=>has(r)).forEach(r=>roundMatches(r).forEach((m,i)=>{const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');html+=`<article class="bracket-schedule-card"><small>${labels[r]} · BO3</small><strong>${safe(m.team1||'Oczekuje')} <span>VS</span> ${safe(m.team2||'Oczekuje')}</strong><small>${safe(m.date||'Termin do ustalenia')} · ${safe(m.time||'—')}</small><b>Wynik: ${score||'—'}</b></article>`;}));
-    html+='</div></section>';
-   }else{
-    // Komunikat o oczekiwaniu na drabinkę znajduje się w panelu schematu powyżej.
-   }
+
+   // Terminarz i układ 12-zespołowej drabinki są widoczne od razu.
+   // Nazwy drużyn są tylko oznaczeniami miejsc/ścieżek i zostaną zastąpione
+   // rzeczywistymi zespołami pobranymi z bazy po zamknięciu fazy grupowej.
+   const planned={
+    QF:[
+     {index:1,team1:'A1',team2:'B3 / C3',date:'14.12.2026',time:'21:20'},
+     {index:2,team1:'C1',team2:'A2',date:'15.12.2026',time:'20:00'},
+     {index:3,team1:'B1',team2:'A3 / C3',date:'15.12.2026',time:'21:30'},
+     {index:4,team1:'B2',team2:'C2',date:'16.12.2026',time:'21:20'}
+    ],
+    SF:[
+     {index:1,team1:'Zwycięzca ćwierćfinału nr 1',team2:'Zwycięzca ćwierćfinału nr 2',date:'20.12.2026',time:'21:00'},
+     {index:2,team1:'Zwycięzca ćwierćfinału nr 3',team2:'Zwycięzca ćwierćfinału nr 4',date:'21.12.2026',time:'21:00'}
+    ],
+    THIRD:[
+     {index:1,team1:'Przegrany półfinału nr 1',team2:'Przegrany półfinału nr 2',date:'22.12.2026',time:'21:00'}
+    ],
+    FINAL:[
+     {index:1,team1:'Zwycięzca półfinału nr 1',team2:'Zwycięzca półfinału nr 2',date:'27.12.2026',time:'21:00'}
+    ]
+   };
+   const byKey=(r,i)=>planned[r]?.find(m=>Number(m.index)===Number(i))||{};
+   const liveMatches=playoffMatches.length>0;
+   const displayMatches=Object.entries(planned).flatMap(([round,items])=>items.map(plan=>{
+    const actual=playoffMatches.find(m=>m.round===round&&Number(m.index)===Number(plan.index));
+    return actual
+     ? {...plan,...actual,date:actual.date||plan.date,time:actual.time||plan.time}
+     : {...plan,round,maps:[]};
+   }));
+
+   const roundMatches=r=>displayMatches.filter(m=>m.round===r).sort((a,b)=>(a.index||0)-(b.index||0));
+   const has=r=>roundMatches(r).length>0;
+   const matchCard=(m,r,i)=>{
+    const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');
+    const team1=m.team1||'Oczekuje na drużynę',team2=m.team2||'Oczekuje na drużynę';
+    return `<article class="bracket-match"><small>${labels[r]} ${i+1}${m.date?' · '+safe(m.date+' '+(m.time||'')):''}</small><div class="bracket-slot">${teamCell(m.team1Id,team1)}<strong>${m.winnerId===m.team1Id&&m.winnerId?'AWANS':''}</strong></div><div class="bracket-slot">${teamCell(m.team2Id,team2)}<strong>${m.winnerId===m.team2Id&&m.winnerId?'AWANS':''}</strong></div><div class="bracket-match-score">${score||'—'}${mapNamesLine(m)}</div></article>`;
+   };
+   const roundCol=(r,side)=>{
+    const arr=roundMatches(r),half=Math.ceil(arr.length/2),chosen=side==='left'?arr.slice(0,half):arr.slice(half);
+    return `<section class="bracket-column bracket-${r.toLowerCase()} bracket-${side}"><h3>${labels[r]}</h3>${chosen.map(m=>matchCard(m,r,arr.indexOf(m))).join('')}</section>`;
+   };
+   html+='<div class="bracket-layout">';
+   if(has('R16'))html+=roundCol('R16','left');
+   if(has('QF'))html+=roundCol('QF','left');
+   if(has('SF'))html+=roundCol('SF','left');
+   html+=`<section class="bracket-column bracket-final"><h3>WIELKI FINAŁ</h3>${roundMatches('FINAL').map((m,i)=>matchCard(m,'FINAL',i)).join('')}${has('THIRD')?roundMatches('THIRD').map((m,i)=>matchCard(m,'THIRD',i)).join(''):(has('SF')?'<article class="bracket-match bracket-third"><small>MECZ O 3. MIEJSCE</small><div class="bracket-slot">Przegrany półfinału nr 1</div><div class="bracket-slot">Przegrany półfinału nr 2</div></article>':'')}</section>`;
+   if(has('SF'))html+=roundCol('SF','right');
+   if(has('QF'))html+=roundCol('QF','right');
+   if(has('R16'))html+=roundCol('R16','right');
+   html+='</div>';
+   html+='<section class="bracket-schedule"><div class="eyebrow">TERMINARZ</div><h2>TERMINARZ FAZY PUCHAROWEJ</h2><div class="bracket-schedule-grid">';
+   order.filter(r=>has(r)).forEach(r=>roundMatches(r).forEach((m,i)=>{
+    const score=(m.maps||[]).filter(x=>x&&x.a!==null&&x.b!==null).map(x=>`${x.a}:${x.b}`).join(' / ');
+    const isFinal=r==='FINAL';
+    html+=`<article class="bracket-schedule-card${isFinal?' schedule-final':''}"><small>${labels[r]} · BO3</small><strong>${safe(m.team1||'Oczekuje')} <span>VS</span> ${safe(m.team2||'Oczekuje')}</strong><small>${safe(m.date||'Termin do ustalenia')} · ${safe(m.time||'—')}</small><b>${liveMatches?'Wynik: '+(score||'—'):'Termin ustalony'}</b></article>`;
+   }));
+   html+='</div></section>';
    html+='</div>';
    if(state.playoffsClosed&&finalStandings.length){
     html+='<section class="panel final-standings"><div class="eyebrow">OFICJALNE WYNIKI</div><h2>KLASYFIKACJA KOŃCOWA</h2><ol class="final-standings-list">'+finalStandings.slice().sort((a,b)=>a.place-b.place).map(r=>`<li><span class="final-place">${fmt(r.place)}.</span><strong>${safe(r.name)}</strong>${r.place===1?'<span class="champion-tag">MISTRZ</span>':''}</li>`).join('')+'</ol></section>';
