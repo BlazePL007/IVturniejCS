@@ -175,8 +175,16 @@ async function loadTournament(){try{
  $("#tournamentTeamCount").value=String(tournamentState.teamCount||16)
  }catch(e){$("#tournamentAdmin").textContent="Błąd pobierania danych turnieju: "+e.message;say($("#tournamentStatus"),"Sprawdź konfigurację turnieju i tabelę tournament_registration w Supabase.","error")}}
 function canFinishGroupStage(){
- const expected=(tournamentState.teamCount||16)/4*6;
- return tournamentState.groups.length===(tournamentState.teamCount||16)/4 && tournamentState.groups.every(g=>g.teams?.length===4) && tournamentState.matches.filter(m=>m.stage==='group'||!m.stage).length===expected && tournamentState.matches.filter(m=>m.stage==='group'||!m.stage).every(m=>m.played && (m.maps||[]).length===2 && m.maps.every(x=>Number.isFinite(Number(x.a))&&Number.isFinite(Number(x.b))));
+ const teamCount=Number(tournamentState.teamCount||16);
+ const expectedGroups=teamCount/4;
+ const expectedMatches=expectedGroups*6;
+ const groupMatches=(tournamentState.matches||[]).filter(m=>m.stage==='group'||!m.stage);
+ const validScore=value=>value!==null&&value!==undefined&&String(value).trim()!==''&&Number.isFinite(Number(value));
+ return [8,12,16,32].includes(teamCount)
+  && (tournamentState.groups||[]).length===expectedGroups
+  && tournamentState.groups.every(g=>Array.isArray(g.teams)&&g.teams.length===4)
+  && groupMatches.length===expectedMatches
+  && groupMatches.every(m=>m.played===true&&Array.isArray(m.maps)&&m.maps.length===2&&m.maps.every(x=>x&&validScore(x.a)&&validScore(x.b)));
 }
 function playoffRoundLabel(round){return ({R16:'1/8 finału',QF:'Ćwierćfinały',SF:'Półfinały',FINAL:'Finał',THIRD:'Mecz o 3. miejsce'})[round]||round}
 
@@ -196,30 +204,29 @@ function renderPlayoffAdmin(groups){
 function makePlayoffMatch(round,index,a,b){return {id:`po_${round}_${index}_${Date.now()}`,stage:'playoff',round,index,team1Id:a.id,team1:a.name,team2Id:b.id,team2:b.name,maps:[{a:null,b:null},{a:null,b:null},{a:null,b:null}],played:false,winnerId:null,winnerName:null};}
 function buildInitialPlayoffs(){
  const standings=groupStats();
- const by=Object.fromEntries(standings.map(g=>[g.name.replace('Grupa ','').trim(),g.rows]));
- if(tournamentState.teamCount===8){return [makePlayoffMatch('SF',1,by.A[0],by.B[1]),makePlayoffMatch('SF',2,by.B[0],by.A[1])];}
+ const groupKey=name=>String(name||'').normalize('NFKC').trim().replace(/^grupa\\s*/i,'').toUpperCase();
+ const by=Object.fromEntries(standings.map(g=>[groupKey(g.name),g.rows]));
+ const requireTeams=(key,count)=>{const rows=by[key];if(!Array.isArray(rows)||rows.length<count||rows.slice(0,count).some(r=>!r||!r.id))throw new Error(`Nie można utworzyć drabinki: grupa ${key} nie ma kompletnych miejsc 1–${count}. Sprawdź przypisanie drużyn i wyniki.`);return rows;};
+ if(Number(tournamentState.teamCount)===8){const A=requireTeams('A',2),B=requireTeams('B',2);return [makePlayoffMatch('SF',1,A[0],B[1]),makePlayoffMatch('SF',2,B[0],A[1])];}
  if(Number(tournamentState.teamCount)===12){
-  const compare=(a,b)=>(b.Pkt-a.Pkt)||(b.diff-a.diff)||(b.rf-a.rf)||a.name.localeCompare(b.name,'pl');
-  const thirdPlaces=standings.map(g=>({...g.rows[2],group:g.name.replace(/^Grupa\\s+/i,'').trim(),groupPlace:3})).sort(compare);
+  const A=requireTeams('A',3),B=requireTeams('B',3),C=requireTeams('C',3);
+  const compare=(a,b)=>(Number(b.Pkt)-Number(a.Pkt))||(Number(b.diff)-Number(a.diff))||(Number(b.rf)-Number(a.rf))||String(a.name||'').localeCompare(String(b.name||''),'pl');
+  const thirdPlaces=[{...A[2],group:'A'},{...B[2],group:'B'},{...C[2],group:'C'}].sort(compare);
   const qualifiedThirds=thirdPlaces.slice(0,2);
-  if(qualifiedThirds.length!==2)throw new Error('Nie udało się ustalić dwóch najlepszych drużyn z 3. miejsc.');
+  if(qualifiedThirds.length!==2||qualifiedThirds.some(t=>!t.id))throw new Error('Nie udało się ustalić dwóch najlepszych drużyn z 3. miejsc. Sprawdź końcowe tabele grup.');
   const thirdByGroup=Object.fromEntries(qualifiedThirds.map(t=>[t.group,t]));
-  const a1=by.A?.[0],a2=by.A?.[1],b1=by.B?.[0],b2=by.B?.[1],c1=by.C?.[0],c2=by.C?.[1];
-  const aThird=thirdByGroup.A,bThird=thirdByGroup.B,cThird=thirdByGroup.C;
-  const leftOpponent=bThird||cThird;
-  const rightOpponent=aThird||cThird;
-  if(!a1||!a2||!b1||!b2||!c1||!c2||!leftOpponent||!rightOpponent||leftOpponent.id===rightOpponent.id)
-   throw new Error('Nie można ułożyć drabinki 12 drużyn według ustalonego schematu.');
-  // Schemat: lewa strona A1–(B3/C3), C1–A2;
-  // prawa strona B1–(A3/C3), B2–C2.
+  const leftOpponent=thirdByGroup.B||thirdByGroup.C;
+  const rightOpponent=thirdByGroup.A||thirdByGroup.C;
+  if(!leftOpponent||!rightOpponent||leftOpponent.id===rightOpponent.id)throw new Error('Nie można przypisać dwóch różnych drużyn z 3. miejsc do schematu drabinki 12 drużyn.');
+  // Ustalony schemat: A1–(B3/C3), C1–A2, B1–(A3/C3), B2–C2.
   return [
-   makePlayoffMatch('QF',1,a1,leftOpponent),
-   makePlayoffMatch('QF',2,c1,a2),
-   makePlayoffMatch('QF',3,b1,rightOpponent),
-   makePlayoffMatch('QF',4,b2,c2)
+   makePlayoffMatch('QF',1,A[0],leftOpponent),
+   makePlayoffMatch('QF',2,C[0],A[1]),
+   makePlayoffMatch('QF',3,B[0],rightOpponent),
+   makePlayoffMatch('QF',4,B[1],C[1])
   ];
  }
- if(tournamentState.teamCount===16){return [makePlayoffMatch('QF',1,by.A[0],by.B[1]),makePlayoffMatch('QF',2,by.B[0],by.A[1]),makePlayoffMatch('QF',3,by.C[0],by.D[1]),makePlayoffMatch('QF',4,by.D[0],by.C[1])];}
+ if(Number(tournamentState.teamCount)===16){return [makePlayoffMatch('QF',1,by.A[0],by.B[1]),makePlayoffMatch('QF',2,by.B[0],by.A[1]),makePlayoffMatch('QF',3,by.C[0],by.D[1]),makePlayoffMatch('QF',4,by.D[0],by.C[1])];}
  const out=[];const pairs=[['A','B'],['B','A'],['C','D'],['D','C'],['E','F'],['F','E'],['G','H'],['H','G']];pairs.forEach((p,i)=>out.push(makePlayoffMatch('R16',i+1,by[p[0]][0],by[p[1]][1])));return out;
 }
 async function editThirdPlaceQualifiers(){
