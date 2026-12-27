@@ -20,18 +20,19 @@
   const {data:teamsData,error:teamsError}=await db.from('teams').select('id,name,logo_url').eq('status','approved');
   if(teamsError)throw teamsError;
   const teams=new Map((teamsData||[]).map(team=>[String(team.id),team]));
-  const qfLoserIds=new Set((Array.isArray(state.playoffs)?state.playoffs:[])
-   .filter(match=>match?.round==='QF'&&match?.loserId!=null)
-   .map(match=>String(match.loserId)));
-  const standings=(Array.isArray(state.finalStandings)?state.finalStandings:[])
-   .map(row=>qfLoserIds.has(String(row.teamId??row.id))?{...row,place:5,placeLabel:'5.–8.'}:row)
+  const topFour=(Array.isArray(state.finalStandings)?state.finalStandings:[])
+   .filter(row=>Number(row.place)>=1&&Number(row.place)<=4)
    .sort((a,b)=>Number(a.place)-Number(b.place));
+  const manualRows=Array.isArray(state.manualFinalStandings)?state.manualFinalStandings:[];
+  const total=Math.max(4,Number(state.teamCount)||16);
+  const manualComplete=state.manualFinalStandingsPublished===true&&manualRows.length===total-4&&manualRows.every((row,index)=>Number(row.place)===index+5&&row.teamId!=null);
+  const standings=manualComplete?[...topFour,...manualRows].sort((a,b)=>Number(a.place)-Number(b.place)):topFour;
   const mvp=totals(state,'mvpEntries');
   const audience=totals(state,'audienceEntries');
   const maps=(Array.isArray(state.mapStats)?state.mapStats:[]).slice().sort((a,b)=>(Number(b.count)||0)-(Number(a.count)||0)||String(a.name||'').localeCompare(String(b.name||''),'pl'));
   let html='';
   html+=`<section class="panel final-results-section"><div class="eyebrow">KLASYFIKACJA DRUŻYN</div><h2>KOŃCOWE MIEJSCA</h2>`;
-  html+=standings.length?`<ol class="final-team-ranking">${standings.map(row=>{const team=teams.get(String(row.teamId));const name=team?.name||row.name||'Nieznana drużyna';return `<li class="final-team-row"><span class="final-rank-number">${esc(row.placeLabel||(`${Number(row.place)}.`))}</span>${teamLogo(team)}<strong>${esc(name)}</strong>${Number(row.place)===1?'<span class="champion-tag">MISTRZ</span>':''}</li>`;}).join('')}</ol>`:'<p class="note">Brak zapisanej klasyfikacji końcowej.</p>';
+  html+=topFour.length?`<ol class="final-team-ranking">${standings.map(row=>{const team=teams.get(String(row.teamId));const name=team?.name||row.name||'Nieznana drużyna';return `<li class="final-team-row"><span class="final-rank-number">${Number(row.place)}.</span>${teamLogo(team)}<strong>${esc(name)}</strong>${Number(row.place)===1?'<span class="champion-tag">MISTRZ</span>':''}</li>`;}).join('')}</ol>${manualComplete?'':'<p class="note final-pending-manual-standings">Miejsca 5–'+total+' będą dostępne po wpisaniu i opublikowaniu klasyfikacji przez organizatora.</p>'}`:'<p class="note">Brak zapisanej klasyfikacji końcowej.</p>';
   html+='</section>';
   html+=`<section class="panel final-results-section"><div class="eyebrow">WYRÓŻNIENIE INDYWIDUALNE</div><h2>KLASYFIKACJA MVP</h2>${rankRows(mvp,'MVP')}</section>`;
   html+=`<section class="panel final-results-section"><div class="eyebrow">GŁOSOWANIE WIDZÓW</div><h2>NAGRODA PUBLICZNOŚCI</h2>${rankRows(audience,'pkt.')}</section>`;
