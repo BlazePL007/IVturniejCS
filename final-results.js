@@ -20,7 +20,12 @@
   const {data:teamsData,error:teamsError}=await db.from('teams').select('id,name,logo_url').eq('status','approved');
   if(teamsError)throw teamsError;
   const teams=new Map((teamsData||[]).map(team=>[String(team.id),team]));
-  const standings=(Array.isArray(state.finalStandings)?state.finalStandings:[]).slice().sort((a,b)=>Number(a.place)-Number(b.place));
+  const qfLoserIds=new Set((Array.isArray(state.playoffs)?state.playoffs:[])
+   .filter(match=>match?.round==='QF'&&match?.loserId!=null)
+   .map(match=>String(match.loserId)));
+  const standings=(Array.isArray(state.finalStandings)?state.finalStandings:[])
+   .map(row=>qfLoserIds.has(String(row.teamId??row.id))?{...row,place:5,placeLabel:'5.–8.'}:row)
+   .sort((a,b)=>Number(a.place)-Number(b.place));
   const mvp=totals(state,'mvpEntries');
   const audience=totals(state,'audienceEntries');
   const maps=(Array.isArray(state.mapStats)?state.mapStats:[]).slice().sort((a,b)=>(Number(b.count)||0)-(Number(a.count)||0)||String(a.name||'').localeCompare(String(b.name||''),'pl'));
