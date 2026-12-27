@@ -1,0 +1,553 @@
+/* BLAZEPL007 — MODERN GLASS ESPORTS THEME
+   Warstwa wizualna. Nie zmienia logiki aplikacji ani integracji Supabase. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#070a12;--panel:rgba(17,23,39,.72);--line:rgba(176,196,230,.14);
+ --purple:#8b5cf6;--pale:#c4b5fd;--white:#f4f7ff;--muted:#9aa8c2;
+ --cyan:#67e8f9;--green:#4ade80;--red:#fb7185;
+ --glass:rgba(15,22,38,.68);--glass-strong:rgba(13,19,33,.88);
+ --shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{
+ background:
+  radial-gradient(ellipse at 12% -8%,rgba(96,61,190,.25),transparent 38%),
+  radial-gradient(ellipse at 92% 18%,rgba(26,146,180,.14),transparent 34%),
+  linear-gradient(145deg,#070a12 0%,#0b1020 48%,#080d17 100%)!important;
+ color:var(--white)!important;font-family:'DM Sans',Inter,Arial,sans-serif!important;
+ min-height:100vh;letter-spacing:.005em;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+.wrap{max-width:1320px!important;padding-left:28px!important;padding-right:28px!important}
+h1,h2,h3,h4,.brand,.eyebrow{font-family:'Space Grotesk',sans-serif!important}
+h1,h2,h3{letter-spacing:-.045em!important}
+h2{font-size:clamp(2rem,4vw,3.2rem)!important;line-height:1.04!important}
+h3{font-size:clamp(1.25rem,2.4vw,1.8rem)!important}
+p{line-height:1.7}
+.eyebrow{color:var(--cyan)!important;letter-spacing:.17em!important;font-size:10px!important}
+.dot{box-shadow:0 0 15px var(--cyan);background:var(--cyan)!important}
+
+/* Translucent floating navigation */
+#site-navbar{position:sticky;top:0;z-index:1000}
+.site-nav,nav.site-nav{
+ height:auto!important;min-height:76px;padding:10px 0!important;
+ background:rgba(7,11,21,.58)!important;
+ border-bottom:1px solid rgba(188,204,238,.13)!important;
+ backdrop-filter:blur(24px) saturate(160%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+ box-shadow:0 10px 40px rgba(0,0,0,.18)!important;
+}
+.site-nav:after{content:"";position:absolute;left:5%;right:5%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(103,232,249,.42),rgba(167,139,250,.45),transparent)}
+.site-nav .inner{min-height:54px;gap:22px}
+.brand{font-size:14px!important;font-weight:800!important;letter-spacing:.08em;white-space:nowrap}
+.brand small{font-family:'DM Sans',sans-serif!important;color:#91a1bd!important;letter-spacing:.16em!important;font-size:8px!important}
+.brand .logo{width:44px!important;height:44px!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(139,92,246,.9),rgba(34,211,238,.65))!important;padding:2px;box-shadow:0 0 28px rgba(139,92,246,.28)!important}
+.brand .logo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.navlinks{gap:5px!important;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:10px!important;font-weight:800!important;letter-spacing:.075em;padding:11px 12px;border:1px solid transparent;border-radius:11px;color:#b8c5dc!important}
+.navlinks a:hover,.navlinks a:focus-visible{color:#fff!important;background:rgba(255,255,255,.075);border-color:rgba(170,190,230,.14);transform:translateY(-1px)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-toggle{display:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:white;border-radius:12px;padding:10px 13px;font-size:18px}
+.btn,button.btn,input[type=submit]{
+ border:1px solid rgba(196,181,253,.28)!important;border-radius:12px!important;
+ background:linear-gradient(135deg,#7954e8,#5b6fe8 58%,#328da9)!important;
+ color:#fff!important;padding:12px 18px!important;font-size:11px!important;
+ font-weight:800!important;letter-spacing:.07em!important;
+ box-shadow:0 9px 26px rgba(91,91,220,.2),inset 0 1px rgba(255,255,255,.2)!important;
+ transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+.btn:hover,button.btn:hover,input[type=submit]:hover{filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 14px 34px rgba(91,91,220,.3)!important}
+.btn.ghost{background:rgba(255,255,255,.055)!important;border:1px solid rgba(183,199,230,.2)!important;box-shadow:inset 0 1px rgba(255,255,255,.06)!important}
+.btn.ghost:hover{background:rgba(255,255,255,.11)!important}
+
+/* Page composition */
+main.wrap{padding-top:38px!important;padding-bottom:72px!important}
+section{margin-bottom:34px}
+.hero{padding:76px 0 56px!important;gap:54px!important;min-height:480px}
+.hero h1{font-size:clamp(3.1rem,7vw,6.6rem)!important;line-height:.93!important;max-width:760px}
+.hero h1 span{background:linear-gradient(100deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero .lead{max-width:650px;color:#aab8d0!important;font-size:clamp(15px,1.5vw,18px)!important}
+.hero-art{position:relative}
+.hero-art:before{content:"";position:absolute;inset:8% 4%;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.15));filter:blur(55px);z-index:0}
+.hero-banner-img{position:relative;z-index:1;border:1px solid rgba(185,202,240,.2)!important;border-radius:24px!important;box-shadow:0 30px 90px rgba(0,0,0,.45)!important}
+.head{align-items:flex-end!important;gap:24px;margin-bottom:26px!important}
+.head p,.note{color:var(--muted)!important}
+.panel,.card,.info-hero,.team-card,.stat-card,.match-card,.archive-card{
+ background:linear-gradient(145deg,rgba(24,33,54,.78),rgba(13,19,33,.76))!important;
+ border:1px solid rgba(176,196,230,.15)!important;border-radius:20px!important;
+ box-shadow:var(--shadow),inset 0 1px rgba(255,255,255,.055)!important;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.panel{padding:24px!important}
+.panel:hover,.team-card:hover,.stat-card:hover{border-color:rgba(103,232,249,.28)!important}
+.info-hero{position:relative;overflow:hidden}
+.info-hero:after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:rgba(103,232,249,.1);filter:blur(30px);pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.teamlist{gap:14px}
+.team-card{transition:transform .22s ease,border-color .22s ease}
+.team-card:hover{transform:translateY(-3px)}
+footer{border-top:1px solid var(--line)!important;background:rgba(7,11,21,.48)!important;backdrop-filter:blur(16px)}
+.foot{padding-top:24px!important;padding-bottom:24px!important;color:#8796b2!important;font-size:10px!important;letter-spacing:.1em}
+
+/* Inputs, dialogs, tables and status */
+input,select,textarea{
+ color:#eef3ff!important;background:rgba(5,10,20,.62)!important;
+ border:1px solid rgba(166,187,224,.22)!important;border-radius:11px!important;
+ padding:12px 14px!important;outline:none!important;box-shadow:inset 0 1px 5px rgba(0,0,0,.18)!important;
+}
+input:focus,select:focus,textarea:focus{border-color:rgba(103,232,249,.62)!important;box-shadow:0 0 0 3px rgba(103,232,249,.1)!important}
+label{color:#aab8d0!important;font-size:10px!important;letter-spacing:.1em;font-weight:800}
+table{border-collapse:separate!important;border-spacing:0!important;overflow:hidden;border-radius:14px}
+th{background:rgba(103,232,249,.08)!important;color:#c7d7f0!important}
+td,th{border-color:rgba(176,196,230,.12)!important}
+tr:hover td{background:rgba(255,255,255,.025)}
+.status{border-radius:10px}
+.ui-modal-backdrop{backdrop-filter:blur(12px)!important;background:rgba(2,5,12,.76)!important}
+.ui-modal{background:linear-gradient(145deg,#18223a,#0d1424)!important;border:1px solid rgba(176,196,230,.2)!important;border-radius:20px!important;box-shadow:0 30px 100px #000!important}
+.hidden{display:none!important}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:3px}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(139,92,246,.55) rgba(255,255,255,.04)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.025)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),#2795ac);border-radius:20px}
+
+/* Responsive navigation and layout */
+@media(max-width:1100px){
+ .site-nav .inner{flex-wrap:wrap}
+ .nav-toggle{display:block!important;margin-left:auto}
+ .navlinks{display:none!important;order:3;width:100%;padding:12px 0 5px;flex-direction:column;align-items:stretch!important;gap:4px!important}
+ .menu-open .navlinks{display:flex!important}
+ .navlinks a{padding:12px 14px!important;background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.05)}
+ .nav-actions{margin-left:0}
+}
+@media(max-width:760px){
+ .wrap{padding-left:17px!important;padding-right:17px!important}
+ main.wrap{padding-top:24px!important}
+ .hero{grid-template-columns:1fr!important;padding:48px 0 34px!important;gap:26px!important}
+ .hero h1{font-size:clamp(3rem,15vw,5rem)!important}
+ .hero-art{max-width:100%}
+ .head{align-items:flex-start!important;flex-direction:column}
+ .panel{padding:18px!important;border-radius:16px!important}
+ .actions .btn{flex:1 1 100%}
+ .nav-actions{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ARCHIVE READABILITY PATCH — readable edition labels and metadata */
+.archive-edition-card,
+.archive-edition-head,
+.archive-edition-card-main,
+.archive-edition-meta,
+.archive-format-tag{
+  color:#f3f5fa!important;
+}
+.archive-edition-card .eyebrow,
+.archive-edition-head .eyebrow,
+.archive-edition-card-main .eyebrow{
+  display:block!important;
+  color:#fff!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+  opacity:1!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
+}
+.archive-edition-meta,
+.archive-edition-head .note{
+  color:#e0e7f1!important;
+  opacity:1!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.65!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.7)!important;
+}
+.archive-format-tag{
+  color:#fff!important;
+  opacity:1!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.65)!important;
+}
+.archive-edition-card{min-height:82px}
+.archive-back{
+  color:#fff!important;
+  font-weight:800!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
+}
+.tourney-accordion>summary,
+.tourney-accordion .archive-section-title{
+  color:#f7f8fb!important;
+  opacity:1!important;
+}
+.archive-edition-card:focus-visible,
+.archive-back:focus-visible{
+  outline:2px solid currentColor!important;
+  outline-offset:3px!important;
+}
+
+
+
+/* =========================================================
+   NAVBAR — JEDEN, RÓWNY UKŁAD NA WSZYSTKICH PODSTRONACH
+   Odstępy wzorowane na widoku Archiwum. Bez wyjątków dla
+   Drabinki, Drużyn, FACEIT ani stanu zalogowania.
+   ========================================================= */
+@media(min-width:1101px){
+  .site-nav .inner{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    gap:clamp(8px,1vw,14px)!important;
+  }
+  .site-nav .brand{
+    flex:0 0 auto!important;
+    min-width:max-content!important;
+    margin-right:clamp(2px,.35vw,7px)!important;
+  }
+  .site-nav .navlinks{
+    display:flex!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(2px,.35vw,6px)!important;
+    white-space:nowrap!important;
+  }
+  .site-nav .navlinks a{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+    padding:11px clamp(6px,.55vw,9px)!important;
+    font-size:clamp(9px,.72vw,11px)!important;
+  }
+  .site-nav .nav-actions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:8px!important;
+    margin-left:clamp(4px,.6vw,10px)!important;
+  }
+}
+
+/* =========================================================
+   ARCHIWUM: SZERSZA TABELA BEZ POZIOMEGO SCROLLA
+   Dotyczy wyłącznie podstrony archive.html.
+   ========================================================= */
+body.iv-page-archive main.wrap,
+body.iv-page-archive main.wrap > section,
+body.iv-page-archive #archiveContent,
+body.iv-page-archive #archiveContent > .panel{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+body.iv-page-archive main.wrap{
+  width:min(96vw,1780px)!important;
+  max-width:1780px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.iv-page-archive .table-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+}
+body.iv-page-archive .tourney-content{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+body.iv-page-archive .tourney-content table{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  table-layout:fixed!important;
+}
+body.iv-page-archive .tourney-content th,
+body.iv-page-archive .tourney-content td{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+/* Tabela drużyn: więcej miejsca na rezerwowych i długie składy. */
+body.iv-page-archive .tourney-content th:nth-child(1),
+body.iv-page-archive .tourney-content td:nth-child(1){width:17%!important}
+body.iv-page-archive .tourney-content th:nth-child(2),
+body.iv-page-archive .tourney-content td:nth-child(2){width:12%!important}
+body.iv-page-archive .tourney-content th:nth-child(3),
+body.iv-page-archive .tourney-content td:nth-child(3){width:48%!important}
+body.iv-page-archive .tourney-content th:nth-child(4),
+body.iv-page-archive .tourney-content td:nth-child(4){width:23%!important}
+@media(max-width:760px){
+  body.iv-page-archive main.wrap{width:100%!important;max-width:100%!important}
+  body.iv-page-archive .tourney-content th,
+  body.iv-page-archive .tourney-content td{font-size:11px!important;padding:8px 6px!important}
+}
+
+
+/* Wspólny układ drabinki — identyczny w każdym motywie; kolory pozostają motywowe. */
+.bracket-layout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:14px;margin:22px 0 28px;min-width:0}
+.bracket-column{display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0}
+.bracket-column>h3{text-align:center;color:var(--accent,#ffad24);font-family:Oswald,'Barlow Condensed',sans-serif;font-size:clamp(17px,2vw,27px);line-height:1.1;margin:0 0 8px;text-transform:uppercase}
+.bracket-match{min-width:0;padding:12px 10px;border:1px solid var(--line,rgba(255,173,36,.22));border-radius:11px;background:var(--panel,#17191b);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.bracket-match>small{display:block;color:var(--muted,#999);font-size:10px;font-weight:700;letter-spacing:.04em;margin-bottom:8px;text-transform:uppercase}
+.bracket-slot{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:34px;padding:5px 0;font-size:12px;font-weight:700;min-width:0}
+.bracket-slot+.bracket-slot{border-top:1px solid var(--line,rgba(255,173,36,.18))}
+.bracket-slot>b{flex:0 0 auto;min-width:24px;padding:4px 5px;text-align:center;border:1px solid var(--accent,#ffad24);border-radius:5px;color:var(--accent,#ffad24)}
+.bracket-slot .table-team-cell{min-width:0;flex:1;overflow:hidden}
+.bracket-slot .table-team-cell>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bracket-match-score{padding-top:7px;color:var(--accent,#ffad24);font-weight:800;font-size:12px;text-align:right}
+.bracket-third{margin-top:auto}
+.bracket-schedule{margin-top:24px;padding:16px;border:1px solid var(--line,rgba(255,173,36,.22));border-radius:12px;background:var(--panel,#17191b)}
+.bracket-schedule h2{margin:4px 0 14px}
+.bracket-schedule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.bracket-schedule-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px;border:1px solid var(--line,rgba(255,173,36,.18));border-radius:8px;background:rgba(0,0,0,.16);font-size:11px}
+.bracket-schedule-card small{color:var(--muted,#999)}.bracket-schedule-card strong{overflow-wrap:anywhere}.bracket-schedule-card strong span{color:var(--accent,#ffad24)}.bracket-schedule-card>b{color:var(--accent,#ffad24)}
+@media(max-width:850px){.bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr));overflow-x:auto;padding-bottom:10px}.bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bracket-schedule-grid{grid-template-columns:1fr}.bracket-schedule{padding:12px}}
+
+
+
+
+/* DRABINKA — wariant kolorystyczny tego motywu. Układ i typografia wspólne. */
+body.iv-page-bracket, body.iv-page-admin{
+  --bracket-bg:#0b1020; --bracket-panel:rgba(18,25,43,.94); --bracket-line:rgba(167,139,250,.24);
+  --bracket-accent:#b9a7f4; --bracket-pale:#c4b5fd; --bracket-muted:#9aa8c2;
+  --bracket-text:#f4f7ff; --bracket-card:#111a2b;
+  color:var(--bracket-text)!important;
+  font-family:Inter,Arial,sans-serif!important;
+}
+body.iv-page-bracket h1, body.iv-page-bracket h2, body.iv-page-bracket h3,
+body.iv-page-admin h1, body.iv-page-admin h2, body.iv-page-admin h3,
+body.iv-page-bracket .eyebrow, body.iv-page-admin .eyebrow,
+body.iv-page-bracket .bracket-column>h3, body.iv-page-admin .bracket-column>h3,
+body.iv-page-admin .bracket-side h3, body.iv-page-admin .bracket-mid h3,
+body.iv-page-admin .final-label{
+  font-family:'Barlow Condensed',Impact,sans-serif!important;
+  text-transform:uppercase!important;
+  letter-spacing:.025em!important;
+}
+body.iv-page-bracket .head h2, body.iv-page-admin .head h2,
+body.iv-page-admin #previewApp h3{color:var(--bracket-text)!important;font-weight:900!important}
+body.iv-page-bracket .eyebrow, body.iv-page-admin .eyebrow{color:var(--bracket-accent)!important;font-weight:900!important;letter-spacing:.18em!important}
+body.iv-page-bracket .panel, body.iv-page-admin .panel,
+body.iv-page-bracket .public-playoffs, body.iv-page-admin #previewApp .panel{
+  background:var(--bracket-panel)!important;border:1px solid var(--bracket-line)!important;
+  border-radius:16px!important;box-shadow:0 18px 50px rgba(0,0,0,.24)!important;
+}
+body.iv-page-admin #previewApp .topline{align-items:center!important;gap:18px!important}
+body.iv-page-admin #previewApp .tag{color:var(--bracket-accent)!important;background:rgba(139,92,246,.10)!important;border:1px solid var(--bracket-line)!important;border-radius:4px!important;font:800 10px Inter,Arial,sans-serif!important}
+body.iv-page-bracket #formatDescription, body.iv-page-admin #formatDescription,
+body.iv-page-bracket .bracket-format-note, body.iv-page-admin .bracket-format-note{
+  background:rgba(8,12,22,.55)!important;border:1px solid var(--bracket-line)!important;
+  border-radius:16px!important;padding:18px 22px!important;color:var(--bracket-text)!important;
+}
+body.iv-page-bracket #formatDescription p, body.iv-page-admin #formatDescription p,
+body.iv-page-bracket .bracket-format-note p, body.iv-page-admin .bracket-format-note p{
+  color:var(--bracket-text)!important;font:500 14px/1.65 Inter,Arial,sans-serif!important;
+}
+body.iv-page-bracket .bracket-layout, body.iv-page-admin .bracket-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.88fr) minmax(0,.92fr) minmax(0,.88fr) minmax(0,1fr)!important;
+  align-items:center!important;gap:16px!important;min-width:0!important;margin:24px 0 28px!important;color:var(--bracket-text)!important;
+}
+body.iv-page-admin .bracket-side, body.iv-page-admin .bracket-mid, body.iv-page-admin .bracket-center{min-width:0!important}
+body.iv-page-admin .bracket-side{display:flex!important;flex-direction:column!important;gap:42px!important}
+body.iv-page-admin .bracket-side h3, body.iv-page-admin .bracket-mid h3{
+  margin:0 0 24px!important;text-align:center!important;color:var(--bracket-accent)!important;
+  font:900 clamp(19px,2vw,29px)/1.05 'Barlow Condensed',Impact,sans-serif!important;
+}
+body.iv-page-admin .bracket-center{display:flex!important;flex-direction:column!important;gap:13px!important;align-items:stretch!important}
+body.iv-page-admin .final-label{text-align:center!important;color:var(--bracket-accent)!important;font:900 12px 'Barlow Condensed',Impact,sans-serif!important;letter-spacing:.14em!important}
+body.iv-page-admin .match-card, body.iv-page-bracket .bracket-match{
+  min-width:0!important;padding:12px!important;background:var(--bracket-card)!important;
+  border:1px solid var(--bracket-line)!important;border-radius:11px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;color:var(--bracket-text)!important;
+}
+body.iv-page-admin .match-card>small, body.iv-page-bracket .bracket-match>small{
+  display:block!important;color:var(--bracket-muted)!important;font:800 9px Inter,Arial,sans-serif!important;
+  letter-spacing:1.2px!important;margin-bottom:8px!important;
+}
+body.iv-page-admin .team{display:flex!important;align-items:center!important;gap:9px!important;min-height:39px!important;padding:5px 0!important;color:var(--bracket-text)!important}
+body.iv-page-admin .team+.team{border-top:1px solid var(--bracket-line)!important}
+body.iv-page-admin .team b, body.iv-page-bracket .bracket-slot>b{
+  display:grid!important;place-items:center!important;flex:0 0 30px!important;min-width:30px!important;min-height:27px!important;
+  border:1px solid var(--bracket-pale)!important;border-radius:6px!important;background:transparent!important;
+  color:var(--bracket-pale)!important;font:800 10px Inter,Arial,sans-serif!important;
+}
+body.iv-page-admin .team strong, body.iv-page-bracket .bracket-slot, body.iv-page-bracket .bracket-slot>strong{
+  min-width:0!important;overflow-wrap:anywhere!important;color:var(--bracket-text)!important;
+  font:700 12px/1.35 Inter,Arial,sans-serif!important;
+}
+body.iv-page-admin .final{border-color:var(--bracket-pale)!important}
+body.iv-page-admin .final>small{text-align:center!important;color:var(--bracket-accent)!important}
+body.iv-page-admin .third{text-align:center!important}
+body.iv-page-admin .third p{color:var(--bracket-muted)!important;font:500 12px Inter,Arial,sans-serif!important}
+body.iv-page-bracket .bracket-column>h3{color:var(--bracket-accent)!important}
+body.iv-page-bracket .bracket-slot+.bracket-slot{border-top:1px solid var(--bracket-line)!important}
+body.iv-page-bracket .bracket-match-score, body.iv-page-bracket .bracket-schedule-card>b,
+body.iv-page-bracket .bracket-schedule-card strong span{color:var(--bracket-accent)!important}
+body.iv-page-bracket .bracket-schedule, body.iv-page-admin .bracket-schedule,
+body.iv-page-admin .playoff-schedule-dock{background:var(--bracket-panel)!important;border:1px solid var(--bracket-line)!important;border-radius:12px!important}
+body.iv-page-bracket .bracket-schedule h2, body.iv-page-admin .bracket-schedule h2,
+body.iv-page-admin .schedule-dock-heading h2{font:900 clamp(30px,3.2vw,46px)/1 'Barlow Condensed',Impact,sans-serif!important;color:var(--bracket-text)!important}
+body.iv-page-bracket .bracket-schedule-card, body.iv-page-admin .bracket-schedule-card,
+body.iv-page-admin .schedule-match{background:rgba(5,8,14,.72)!important;border:1px solid var(--bracket-line)!important;border-radius:8px!important;color:var(--bracket-text)!important}
+body.iv-page-bracket .bracket-schedule-card small, body.iv-page-admin .bracket-schedule-card small,
+body.iv-page-admin .schedule-match small{color:var(--bracket-muted)!important}
+body.iv-page-bracket .bracket-schedule-card strong, body.iv-page-admin .bracket-schedule-card strong,
+body.iv-page-admin .schedule-match strong{color:var(--bracket-text)!important;font-family:Inter,Arial,sans-serif!important}
+body.iv-page-admin .schedule-match strong i, body.iv-page-admin .schedule-match>b{color:var(--bracket-accent)!important}
+@media(max-width:900px){
+ body.iv-page-bracket .bracket-layout,body.iv-page-admin .bracket-layout{grid-template-columns:repeat(5,minmax(155px,1fr))!important;overflow-x:auto!important;padding-bottom:10px!important}
+}
+@media(max-width:760px){
+ body.iv-page-admin .bracket-layout{grid-template-columns:1fr 1fr!important;gap:14px!important}
+ body.iv-page-admin .bracket-center{grid-column:1/-1!important;grid-row:2!important;max-width:430px!important;width:100%!important;justify-self:center!important}
+ body.iv-page-admin .bracket-side.left{grid-column:1!important;grid-row:1!important}
+ body.iv-page-admin .bracket-side.right{grid-column:2!important;grid-row:1!important}
+ body.iv-page-admin .bracket-mid.left-mid{grid-column:1!important;grid-row:3!important}
+ body.iv-page-admin .bracket-mid.right-mid{grid-column:2!important;grid-row:3!important}
+ body.iv-page-admin .bracket-side{gap:16px!important}
+ body.iv-page-admin .bracket-side h3,body.iv-page-admin .bracket-mid h3{margin-bottom:10px!important}
+ body.iv-page-bracket .bracket-schedule-grid,body.iv-page-admin .bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ body.iv-page-bracket .bracket-schedule-grid,body.iv-page-admin .bracket-schedule-grid{grid-template-columns:1fr!important}
+ body.iv-page-admin .bracket-layout{gap:10px!important}
+ body.iv-page-admin .team strong{font-size:10px!important}
+}
+
+/* KOLOR NAGLOWKOW RUND — pobrany z bracket-preview.css; tylko kolor, bez zmian ukladu */
+body.iv-page-home .rounds .round>h3,
+body.iv-page-home .playoff-round>h3,
+body.iv-page-home #tournamentPublic .playoff-round>h3,
+body.iv-page-home .public-playoffs .bracket-column>h3,
+body.iv-page-bracket .rounds .round>h3,
+body.iv-page-bracket .playoff-round>h3,
+body.iv-page-bracket #tournamentPublic .playoff-round>h3,
+body.iv-page-bracket .public-playoffs .bracket-column>h3,
+body.iv-page-admin #previewApp .bracket-side>h3,
+body.iv-page-admin #previewApp .bracket-mid>h3,
+body.iv-page-admin #previewApp .bracket-center>.final-label,
+body.iv-page-admin #previewApp .bracket-center .final>small {
+  color:var(--pale)!important;
+}
+
+
+/* PUBLICZNA DRABINKA — tło sekcji z opisem formatu, zgodne z podglądem */
+body.iv-page-bracket .bracket-format-note{
+  display:block!important;
+  background:rgba(8,12,22,.55)!important;
+  border:1px solid var(--bracket-line,rgba(167,139,250,.24))!important;
+  border-radius:16px!important;
+  padding:18px 22px!important;
+  color:var(--bracket-text,#f4f7ff)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025),0 8px 24px rgba(0,0,0,.18)!important;
+}
+body.iv-page-bracket .bracket-format-note p{
+  color:var(--bracket-text,#f4f7ff)!important;
+}
+body.iv-page-bracket .bracket-format-note .note{
+  color:var(--bracket-muted,#9aa8c2)!important;
+}
+
+
+/* FIX 13.12.2026 — publiczna drabinka: bez podwójnych ramek i nakładania nagłówków */
+body.iv-page-bracket #tournamentPublic{
+  box-sizing:border-box!important; width:100%!important; max-width:100%!important;
+  min-width:0!important; overflow:hidden!important; padding:clamp(14px,2vw,24px)!important;
+}
+body.iv-page-bracket #tournamentPublic .public-playoffs{
+  box-sizing:border-box!important; position:relative!important; inset:auto!important;
+  display:block!important; width:100%!important; max-width:100%!important; min-width:0!important;
+  margin:0!important; padding:0!important; border:0!important; border-radius:0!important;
+  background:transparent!important; box-shadow:none!important; overflow:visible!important;
+}
+body.iv-page-bracket #tournamentPublic .public-playoffs>.head{
+  position:relative!important; inset:auto!important; display:flex!important; align-items:flex-start!important;
+  justify-content:space-between!important; flex-wrap:wrap!important; gap:12px!important;
+  width:100%!important; min-width:0!important; margin:0 0 24px!important; padding:0!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  transform:none!important; float:none!important; clear:both!important;
+}
+body.iv-page-bracket #tournamentPublic .public-playoffs>.head>div{min-width:0!important;}
+body.iv-page-bracket #tournamentPublic .public-playoffs>.head h2{
+  margin:2px 0 5px!important; max-width:100%!important; line-height:1.02!important;
+  overflow-wrap:anywhere!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-layout{
+  box-sizing:border-box!important; display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important; gap:clamp(7px,1.15vw,14px)!important;
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  margin:18px 0 28px!important; padding:0!important; overflow:visible!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-column{
+  box-sizing:border-box!important; display:flex!important; flex-direction:column!important;
+  justify-content:center!important; gap:14px!important; width:100%!important;
+  max-width:100%!important; min-width:0!important; overflow:visible!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-column>h3{
+  box-sizing:border-box!important; display:block!important; width:100%!important;
+  min-width:0!important; min-height:2.2em!important; margin:0 0 5px!important;
+  padding:0 2px!important; text-align:center!important; line-height:1.05!important;
+  font-size:clamp(14px,1.65vw,25px)!important; overflow-wrap:anywhere!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-match{
+  box-sizing:border-box!important; display:block!important; position:relative!important;
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  margin:0!important; padding:10px!important; overflow:hidden!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-match>small{
+  display:block!important; max-width:100%!important; line-height:1.35!important;
+  white-space:normal!important; overflow-wrap:anywhere!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-slot{
+  box-sizing:border-box!important; width:100%!important; min-width:0!important; gap:5px!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-slot .table-team-cell,
+body.iv-page-bracket #tournamentPublic .bracket-slot>strong{
+  min-width:0!important; overflow:hidden!important; text-overflow:ellipsis!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-schedule{
+  box-sizing:border-box!important; position:relative!important; width:100%!important;
+  max-width:100%!important; min-width:0!important; margin:30px 0 0!important;
+  padding:clamp(12px,1.6vw,18px)!important; overflow:hidden!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-schedule h2{
+  max-width:100%!important; line-height:1.05!important; overflow-wrap:anywhere!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-schedule-grid{
+  box-sizing:border-box!important; display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:9px!important; width:100%!important; max-width:100%!important; min-width:0!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-schedule-card{
+  box-sizing:border-box!important; min-width:0!important; max-width:100%!important;
+  overflow:hidden!important; overflow-wrap:anywhere!important;
+}
+body.iv-page-bracket #tournamentPublic .bracket-schedule-card strong,
+body.iv-page-bracket #tournamentPublic .bracket-schedule-card small{
+  min-width:0!important; max-width:100%!important; overflow-wrap:anywhere!important;
+}
+@media(max-width:1050px){
+ body.iv-page-bracket #tournamentPublic .bracket-layout{grid-template-columns:repeat(5,minmax(125px,1fr))!important; overflow-x:auto!important; overscroll-behavior-x:contain!important; padding:0 0 10px!important;}
+ body.iv-page-bracket #tournamentPublic .bracket-schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:650px){
+ body.iv-page-bracket #tournamentPublic{padding:12px!important;}
+ body.iv-page-bracket #tournamentPublic .public-playoffs>.head{margin-bottom:18px!important;}
+ body.iv-page-bracket #tournamentPublic .bracket-layout{grid-template-columns:repeat(5,minmax(145px,1fr))!important;}
+ body.iv-page-bracket #tournamentPublic .bracket-schedule-grid{grid-template-columns:1fr!important;}
+ body.iv-page-bracket #tournamentPublic .bracket-schedule{padding:12px!important;}
+}
